@@ -37,13 +37,21 @@ New 2.4 projects start with a versioned `scene-plan.json`. Write the source, nar
 
 For English system labels, explicitly set `storyboard.project.language: "en"`; `"zh"` or omission keeps Chinese labels. This setting is independent of the library interface language, authored text, fonts and TTS language. It does not authorize translating the script or captions. Recheck localized note lengths and rendered frames before delivery. See [rendered UI language](references/storyboard-schema.md#rendered-ui-language).
 
+## Write and review narration
+
+Read [narration writing and review](references/narration-writing.md) before drafting or revising narration. Default to concise, easy-to-understand speech: explain the subject to one listener in everyday language. Preserve source facts, necessary conditions, numeric scope, uncertainty and the creator's position. Respect an explicit tone or verbatim-script request; keep approved scripts, recorded narration and fixed series endings intact outside the requested revision.
+
+Plan a continuous explanation before distributing it across scenes. Use concrete actions, clear references and necessary causal links; explain unfamiliar terms briefly, remove empty introductions and repeated summaries, and avoid forced slang or invented personal experience. Let pictures support the explanation while keeping key spoken claims and their conditions understandable. Review the exported `script.md` in scene order without its headings, then check each scene against its source and visual intent. Adopt corrections in `scene-plan.json`, re-export and carry the same narration into the storyboard; legacy projects retain their existing authoring route.
+
+This is Agent-owned editorial work within the existing script/storyboard review. In `fast`, self-review and continue; in `review`, include spoken clarity and factual fidelity in the same creator review. Add no separate confirmation, approval artifact, writing-skill dependency or automatic TTS audition. Existing revision approvals and full playback review still apply; text review alone does not establish natural audio delivery.
+
 ## Give the creator an entry and a next action
 
 Lead each creator handoff with the current result, a directly openable review link and one concrete next action. Use absolute Markdown file links for local documents and media. Keep the project directory, duration and material QA findings after this primary entry so the creator can resume later.
 
 | Current handoff | Primary entry | Creator's next action |
 | --- | --- | --- |
-| Script and scene review requested | Link the current exported `scene-review.md` and the narration in `script.md`; legacy projects use their existing readable script | Check the narration and visual intent, then reply with approval or scene-specific edits |
+| Script and scene review requested | Link the current exported `scene-review.md` and the narration in `script.md`; legacy projects use their existing readable script | Check factual conditions, spoken clarity and visual intent, then reply with approval or scene-specific edits |
 | Video or visual master ready | Start `review:player`, verify its actual `/session` and share the working loopback URL | Watch the candidate and pause to mark an issue, or give timecoded feedback in this conversation |
 | Revised shot ready | Share the player URL and the actual latest clip, with a concise account of downstream timecode and subtitle changes | Play the revision and confirm or request changes; after confirming in the player, return to this conversation and say to continue |
 | Revised full video ready | Share the player URL for the current full candidate | Watch the full revision before deciding delivery approval |

@@ -102,7 +102,9 @@ Output: `content-brief.md` and a selected Style Pack.
 
 ## Stage 03 — Script and storyboard draft
 
+- Before drafting or revising narration, read [narration writing and review](narration-writing.md). Default to concise, natural everyday speech while preserving source facts, necessary conditions, numeric scope and uncertainty. Establish a continuous explanation across scenes; preserve explicit verbatim requirements, approved scripts, matching recordings and fixed series endings outside the requested revision.
 - Before timing details, author the versioned `scene-plan.json` and export `script.md` and `scene-review.md`. For a legacy project without this contract, write the script directly.
+- Review the exported narration continuously without scene headings, then compare each scene with its source and visual intent. Adopt edits in the scene plan, re-export and synchronize the storyboard; legacy projects keep their script/storyboard route. Complete this Agent-owned editorial pass before handoff or production without creating another editable narration source.
 - For current 2.4 projects and legacy 2.3 projects, decide the visible explanation before styling it: one claim per scene, then `compare`, `sequence`, `network`, `change`, sourced `metric`, `media`, or a short `statement`. Specify the actual subjects and relationships in `visual` and the layer/connection graph. Follow the [image provenance and visual-kind rules](../SKILL.md#content-first-video-logic-for-new-projects): generated illustration subjects are diagram content, not real source evidence. A sequence of differently colored text cards does not fulfill this stage.
 - A document-only project may use document-derived diagrams. Real website footage is used only when the creator provides a URL or screenshot; a diagram must declare `representation: diagram`. Numeric scenes must record a source location in `visual.source`.
 - Replace proposed scene IDs in `shot-map.md` with the stable IDs used by the storyboard. Give each key claim one visible shot job and name the document-derived text, graphic or source-listed image that makes it understandable.
@@ -116,6 +118,7 @@ Output: the scene plan and its two exports for plan-based projects, or the autho
 ## Stage 04 — Review contract
 
 - Review claims, scene jobs, reading order, timing and Style Pack fit.
+- Include factual fidelity, necessary conditions, spoken clarity and cross-scene continuity in this same script/storyboard review. In `fast`, the Agent self-reviews and continues; in `review`, the creator checks them at the existing gate. No separate narration approval, report or TTS audition is required; actual audio delivery remains part of full playback review.
 - Compare `shot-map.md` with the storyboard: every key claim should point to an existing scene, and the scene should visibly do the job listed. Review open gaps for the selected route before rendering.
 - Confirm every beat target exists and every scene has enough final hold time.
 - After the creator approves, create `storyboard.json` with `project.status`
