@@ -17,6 +17,7 @@ import {layoutCheckpoints} from '../src/layout/checkpoints.ts';
 
 import {OUTPUT_PURPOSES, loadHandoffConfig} from './lib/output-purpose.mjs';
 import {resolveBrand} from './lib/branding.mjs';
+import {prepareMediaAssets} from './lib/media-server.mjs';
 
 const args = process.argv.slice(2);
 let executionMode = 'fast';
@@ -57,16 +58,9 @@ if (!timing) throw new Error(`不存在 scene id：${sceneId}`);
 
 const style = StylePackSchema.parse(JSON.parse(fs.readFileSync(path.join(styleRoot, storyboard.style.id, 'style.json'), 'utf8')));
 const motion = MotionPackSchema.parse(JSON.parse(fs.readFileSync(path.join(styleRoot, storyboard.style.id, 'motion.json'), 'utf8')));
-const hydrated = structuredClone(storyboard);
-for (const scene of hydrated.scenes) {
-  for (const layer of scene.layers) {
-    if (!layer.asset) continue;
-    const file = path.resolve(path.dirname(storyboardPath), layer.asset);
-    const mime = {'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.gif': 'image/gif'}[path.extname(file).toLowerCase()];
-    if (!mime) throw new Error(`代表镜头暂不支持该素材类型：${file}`);
-    layer.assetDataUri = `data:${mime};base64,${fs.readFileSync(file).toString('base64')}`;
-  }
-}
+const mediaAssets = await prepareMediaAssets(storyboard, storyboardPath);
+try {
+const hydrated = mediaAssets.storyboard;
 const audioTiming = audioConfigPath ? checkAudioInput(storyboardPath, audioConfigPath) : undefined;
 const audioRuntime = loadAudioRuntime(audioConfigPath, audioTiming);
 const hasAudio = Boolean(audioRuntime?.voiceoverDataUri || audioRuntime?.musicDataUri || audioRuntime?.sfx?.length);
@@ -129,4 +123,7 @@ if (purpose) {
   fs.writeFileSync(path.join(reviewDir, 'clip-timing.json'), JSON.stringify({sceneId, sourceStartFrame: start, sourceEndFrameInclusive: end, fps: storyboard.project.fps, hasAudio, reviewOnly: true, frames, ...(layoutQa ? {layoutQa} : {})}, null, 2));
   console.log(`SHOT PREVIEW ${outputPath} (${timing.scene.durationFrames / storyboard.project.fps}s)`);
   console.log(`REVIEW FRAMES ${reviewDir}`);
+}
+} finally {
+  await mediaAssets.close();
 }

@@ -1,5 +1,5 @@
 import React from 'react';
-import {Img, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
+import {Img, OffthreadVideo, interpolate, spring, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {StoryboardBeat, StoryboardLayer, StoryboardScene} from '../schemas/storyboard';
 import {getBeatProgress} from '../motion/beat-progress';
 import type {StyleTokens} from '../styles/style-loader';
@@ -170,6 +170,34 @@ export function RenderLayer({layer, scene, tokens}: RenderLayerProps) {
           <Img src={layer.assetDataUri} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
         ) : (
           <div style={{padding: 32, fontSize: 24, color: tokens.muted}}>Missing screenshot asset</div>
+        )}
+        {layer.label ? (
+          <div style={{position: 'absolute', left: 16, top: 14, padding: '6px 10px', background: tokens.accent, color: tokens.paper, fontSize: 14, letterSpacing: 1}}>
+            {layer.label}
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  if (layer.type === 'video') {
+    return (
+      <div style={{
+        ...sharedStyle, background: tokens.paper, border: tokens.surfaceBorder,
+        borderRadius: tokens.surfaceRadius, boxShadow: tokens.surfaceShadow,
+        overflow: 'hidden', fontFamily: tokens.bodyFont
+      }}>
+        {layer.assetDataUri ? (
+          <OffthreadVideo
+            src={layer.assetDataUri}
+            startFrom={Math.round((layer.trimStartSec ?? 0) * fps)}
+            endAt={layer.trimEndSec !== undefined ? Math.round(layer.trimEndSec * fps) : undefined}
+            playbackRate={layer.playbackRate ?? 1}
+            muted={layer.muted !== false}
+            style={{width: '100%', height: '100%', objectFit: layer.fit ?? 'contain'}}
+          />
+        ) : (
+          <div style={{padding: 32, fontSize: 24, color: tokens.muted}}>Missing video asset</div>
         )}
         {layer.label ? (
           <div style={{position: 'absolute', left: 16, top: 14, padding: '6px 10px', background: tokens.accent, color: tokens.paper, fontSize: 14, letterSpacing: 1}}>

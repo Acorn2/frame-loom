@@ -1,6 +1,7 @@
 import {compareAssetIssues} from './lib/compare-assets.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
+import {spawnSync} from 'node:child_process';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {AssetManifestSchema} from '../src/schemas/asset-manifest.ts';
@@ -8,6 +9,26 @@ import {ProjectInputSchema} from '../src/schemas/project-input.ts';
 import {StoryboardSchema} from '../src/schemas/storyboard.ts';
 import {resolvePaletteEvidence} from './lib/project-palette.mjs';
 import {generatedAssetIssues} from './lib/illustrations.mjs';
+import {VIDEO_MIMES} from './lib/media-server.mjs';
+
+function probeVideoAsset(filePath) {
+  const result = spawnSync('ffprobe', [
+    '-v', 'error', '-show_entries', 'format=duration:stream=codec_type,width,height,duration', '-of', 'json', filePath
+  ], {encoding: 'utf8'});
+  if (result.error?.code === 'ENOENT') return {error: '找不到 ffprobe，无法校验视频素材。'};
+  if (result.status !== 0) return {error: `视频素材不可读：${result.stderr.trim() || path.basename(filePath)}`};
+  let parsed;
+  try { parsed = JSON.parse(result.stdout); } catch { return {error: `无法解析视频元数据：${path.basename(filePath)}`}; }
+  const videoStream = (parsed.streams ?? []).find((stream) => stream.codec_type === 'video');
+  if (!videoStream || !(Number(videoStream.width) > 0) || !(Number(videoStream.height) > 0)) {
+    return {error: `视频素材缺少有效视频流：${path.basename(filePath)}`};
+  }
+  const durationSec = Number(videoStream.duration ?? parsed.format?.duration);
+  if (!Number.isFinite(durationSec) || durationSec <= 0) {
+    return {error: `无法读取视频素材有效时长：${path.basename(filePath)}`};
+  }
+  return {width: Number(videoStream.width), height: Number(videoStream.height), durationSec};
+}
 
 function isInsideDirectory(directory, candidate) {
   const relative = path.relative(directory, candidate);
@@ -64,20 +85,20 @@ export function validateAssets(storyboardPath, manifestPath) {
     }
   }
 
-  const mediaLayers = storyboard.scenes.flatMap((scene) => scene.layers.filter((layer) => ['screenshot', 'object'].includes(layer.type)));
+  const mediaLayers = storyboard.scenes.flatMap((scene) => scene.layers.filter((layer) => ['screenshot', 'object', 'video'].includes(layer.type)));
   const visibleMediaLayers = storyboard.scenes.flatMap((scene) => {
     if (storyboard.schemaVersion === '2.2' && scene.purpose !== 'media') return [];
-    return scene.layers.filter((layer) => ['screenshot', 'object'].includes(layer.type));
+    return scene.layers.filter((layer) => ['screenshot', 'object', 'video'].includes(layer.type));
   });
   if (projectInput?.inputMode === 'document') {
     const generated = new Set(manifest.assets.filter(asset => asset.generation).map(asset => path.resolve(path.dirname(resolvedManifest), asset.path)));
     const canIllustrate = projectInput.illustrationPolicy === 'generated-subjects-v1';
     if (mediaLayers.some(layer => !canIllustrate || layer.type !== 'object' || !layer.asset || !generated.has(path.resolve(path.dirname(resolvedStoryboard), layer.asset)))
-      || manifest.assets.some(asset => ['image', 'screenshot'].includes(asset.type) && asset.usage !== 'palette-reference' && (!canIllustrate || !asset.generation))) {
-      issues.push('project-input.inputMode 为 document：不能使用图片或截图，除显式生图策略下已登记的生成主体；真实素材需选择 document-images。');
+      || manifest.assets.some(asset => ['image', 'screenshot', 'video'].includes(asset.type) && asset.usage !== 'palette-reference' && (!canIllustrate || !asset.generation))) {
+      issues.push('project-input.inputMode 为 document：不能使用图片或截图（含视频素材），除显式生图策略下已登记的生成主体；真实素材需选择 document-images。');
     }
   } else if (projectInput?.inputMode === 'document-images' && visibleMediaLayers.length === 0) {
-    issues.push('project-input.inputMode 为 document-images：分镜至少需要一个可见的图片或截图镜头；Storyboard 2.2 请使用 media purpose。');
+    issues.push('project-input.inputMode 为 document-images：分镜至少需要一个可见的图片、截图或视频镜头；Storyboard 2.2 请使用 media purpose。');
   }
   issues.push(...generatedAssetIssues(path.dirname(resolvedStoryboard), storyboard, manifest, projectInput));
 
@@ -117,10 +138,12 @@ export function validateAssets(storyboardPath, manifestPath) {
       issues.push(`manifest asset 不存在或为空：${asset.path}`);
     }
   }
+  const probedVideos = new Map();
   for (const scene of storyboard.scenes) {
     issues.push(...compareAssetIssues(scene, path.dirname(resolvedStoryboard)));
+    const sceneDurationSec = scene.durationFrames / storyboard.project.fps;
     for (const layer of scene.layers) {
-      if (!['screenshot', 'object'].includes(layer.type) || !layer.asset) continue;
+      if (!['screenshot', 'object', 'video'].includes(layer.type) || !layer.asset) continue;
       const layerAssetPath = path.resolve(path.dirname(resolvedStoryboard), layer.asset);
       const asset = assetsByPath.get(path.normalize(layerAssetPath));
       if (!asset) {
@@ -131,6 +154,35 @@ export function validateAssets(storyboardPath, manifestPath) {
         issues.push(`scene ${scene.id}, layer ${layer.id}: screenshot 在 asset-manifest.json 中登记为 ${asset.type}：${asset.path}`);
       } else if (layer.type === 'object' && asset.type !== 'image') {
         issues.push(`scene ${scene.id}, layer ${layer.id}: object 在 asset-manifest.json 中必须登记为 image：${asset.path}`);
+      } else if (layer.type === 'video') {
+        if (asset.type !== 'video') {
+          issues.push(`scene ${scene.id}, layer ${layer.id}: video 在 asset-manifest.json 中必须登记为 video：${asset.path}`);
+        } else if (!Object.hasOwn(VIDEO_MIMES, path.extname(layerAssetPath).toLowerCase())) {
+          issues.push(`scene ${scene.id}, layer ${layer.id}: 不支持的视频素材扩展名（仅支持 .mp4/.mov/.webm）：${asset.path}`);
+        } else if (fs.existsSync(layerAssetPath) && fs.statSync(layerAssetPath).isFile() && fs.statSync(layerAssetPath).size > 0) {
+          let meta = probedVideos.get(layerAssetPath);
+          if (!meta) {
+            meta = probeVideoAsset(layerAssetPath);
+            probedVideos.set(layerAssetPath, meta);
+          }
+          if (meta.error) {
+            issues.push(`scene ${scene.id}, layer ${layer.id}: ${meta.error}`);
+          } else {
+            const trimStart = layer.trimStartSec ?? 0;
+            const trimEnd = layer.trimEndSec ?? meta.durationSec;
+            const rate = layer.playbackRate ?? 1;
+            if (trimStart >= meta.durationSec) {
+              issues.push(`scene ${scene.id}, layer ${layer.id}: trimStartSec (${trimStart}s) 超出视频总时长 (${meta.durationSec.toFixed(2)}s)。`);
+            } else if (layer.trimEndSec !== undefined && layer.trimEndSec > meta.durationSec + 0.05) {
+              issues.push(`scene ${scene.id}, layer ${layer.id}: trimEndSec (${layer.trimEndSec}s) 超出视频总时长 (${meta.durationSec.toFixed(2)}s)。`);
+            } else {
+              const availableSec = Math.max(0, Math.min(trimEnd, meta.durationSec) - trimStart) / rate;
+              if (availableSec + 0.05 < sceneDurationSec) {
+                issues.push(`scene ${scene.id}, layer ${layer.id}: 视频可用片段时长 (${availableSec.toFixed(2)}s) 短于镜头时长 (${sceneDurationSec.toFixed(2)}s)，请缩短镜头、调整 trimStartSec/playbackRate 或更换素材。`);
+              }
+            }
+          }
+        }
       }
     }
   }

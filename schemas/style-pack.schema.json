@@ -212,7 +212,8 @@
               "metric",
               "screenshot",
               "object",
-              "callout"
+              "callout",
+              "video"
             ]
           }
         },

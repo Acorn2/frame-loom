@@ -6087,7 +6087,8 @@
                     "metric",
                     "screenshot",
                     "object",
-                    "callout"
+                    "callout",
+                    "video"
                   ]
                 },
                 "text": {
@@ -6164,6 +6165,22 @@
                     "contain",
                     "cover"
                   ]
+                },
+                "trimStartSec": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "trimEndSec": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "muted": {
+                  "type": "boolean"
+                },
+                "playbackRate": {
+                  "type": "number",
+                  "minimum": 0.25,
+                  "maximum": 4
                 },
                 "state": {
                   "type": "string",

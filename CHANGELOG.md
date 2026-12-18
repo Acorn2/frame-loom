@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- 新增受控混合视频素材层（`layer.type: "video"`，支持本地 `.mp4` / `.mov` / `.webm` 录屏或 AI 短片片段、`trimStartSec` / `trimEndSec` / `playbackRate` / 默认 `muted`、`ffprobe` 时长覆盖校验、回环只读 Range HTTP 服务、`OffthreadVideo` 确定性逐帧渲染与分场缓存复用）。
 - 新增三条视觉故事公开样片（`examples/visual-stories/`：产品操作、AI 插画科普与数据纵轴对比），更新中英文 README 首屏展示与本地试跑入口；补充[让观众看清对象、操作和数字变化](references/visual-stories.md)。
 - 新增选题与编导复核流程（`review:content`、`content-brief.md` 策划模板与 `scene-plan.json` 的 `evidence` 证据核验），附同材料改稿对照样例（`examples/content-planning/`）。
 - 新增风格驱动的动作编排系统（`plan:motion`、`motionPolicy: style-directed-v1`、九套风格动作偏好、`continuous-v1` 连续运动及跨镜承接 `carry` / `growthDots`），附九套风格动作样片（`examples/style-motion/`）。

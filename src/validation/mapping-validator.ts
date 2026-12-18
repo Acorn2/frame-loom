@@ -10,8 +10,8 @@ const mappingIssue = (scene: StoryboardScene, message: string, severity: Mapping
   path: `scene ${scene.id}.mapping`, message, severity
 });
 
-const CONTENT_LAYER_TYPES = new Set(['node', 'card', 'metric', 'screenshot', 'annotation', 'object', 'callout']);
-const SEMANTIC_CONTENT_TYPES = new Set(['node', 'card', 'metric', 'screenshot', 'object']);
+const CONTENT_LAYER_TYPES = new Set(['node', 'card', 'metric', 'screenshot', 'annotation', 'object', 'callout', 'video']);
+const SEMANTIC_CONTENT_TYPES = new Set(['node', 'card', 'metric', 'screenshot', 'object', 'video']);
 const UNUSED_LAYOUT_FIELDS = ['x', 'y', 'width', 'height', 'rotate', 'rotationDegrees', 'replacementGroup', 'visibleFrom', 'visibleUntil', 'state', 'target', 'color'];
 
 function validateSemanticScene(scene: StoryboardScene): MappingIssue[] {
@@ -25,7 +25,7 @@ function validateSemanticScene(scene: StoryboardScene): MappingIssue[] {
   const primary = scene.layers.filter((layer) => SEMANTIC_CONTENT_TYPES.has(layer.type));
   const nodes = primary.filter((layer) => layer.type === 'node' || layer.type === 'card');
   const metrics = primary.filter((layer) => layer.type === 'metric');
-  const media = primary.filter((layer) => layer.type === 'screenshot' || layer.type === 'object');
+  const media = primary.filter((layer) => layer.type === 'screenshot' || layer.type === 'object' || layer.type === 'video');
   const expectedTemplate = visual.kind === 'statement' ? 'statement'
     : visual.kind === 'sequence' || visual.kind === 'network' ? 'graph-explainer'
       : visual.kind === 'change' || visual.kind === 'media' ? 'interaction-flow' : 'metric-grid';
@@ -40,7 +40,7 @@ function validateSemanticScene(scene: StoryboardScene): MappingIssue[] {
   for (const layer of scene.layers) {
     if (UNUSED_LAYOUT_FIELDS.some((field) => field in layer && !(scene.shot?.id === 'media-before-after' && ['width','height','fit'].includes(field)) && !(['product-showcase', 'annotated-image', 'scene-narrative'].includes(scene.shot?.id ?? '') && field === 'fit') && !(scene.shot?.id === 'ai-stream-response' && field === 'state'))) issues.push(mappingIssue(scene, `layer ${layer.id} 含语义版式不会读取的坐标或状态字段。`, 'error'));
     const allowed = visual.kind === 'statement' ? ['label']
-      : visual.kind === 'media' ? ['screenshot', 'object']
+      : visual.kind === 'media' ? ['screenshot', 'object', 'video']
         : visual.kind === 'metric' ? ['metric'] : ['node', 'card'];
     if (!allowed.includes(layer.type)) issues.push(mappingIssue(scene, `${visual.kind} 画面不能显示 ${layer.type} 图层。`, 'error'));
     if (layer.glyph && !['node', 'card', 'metric'].includes(layer.type)) issues.push(mappingIssue(scene, `glyph 只能用于语义主体：${layer.id}。`, 'error'));

@@ -12,12 +12,12 @@ FrameLoom 坚持 **Coding Agent + 确定性代码渲染** 路线，服务需要�
 - 范围：九套可选风格、57 个注册场景配方、逐场计划与选题复核、风格动作编排、瑞士蓝 9:16 竖屏栏目、时码审片返工、按单交付、豆包 Seed TTS 3.0 与双语在线配方库。
 - 发布核对清单见 [v0.5.0 发布说明草稿](references/release-notes-v0.5.md)。
 
-## 阶段一｜v0.5.x 体验收口与混合媒体（规划中）
+## 阶段一｜v0.5.x 体验收口与混合媒体（进行中）
 
-1. **混合视频素材层（`video` layer）**
-   - 在受控图层与 `asset-manifest.json` 中增加本地 MP4 片段支持（声明 `trimStart`、`trimEnd`、`muted` 与来源许可，通过 `ffprobe` 校验时长与解码）。
-   - 支持把真实产品操作录屏与 AI 生成的短 B-roll 片段无缝纳入现有镜头、字幕与布局 QA 体系。
-2. **统一 CLI 入口与 `SKILL.md` 瘦身**
+1. **混合视频素材层（`video` layer）** —— *已落地基础闭环（待随下版本提交）*
+   - 已在受控图层与 `asset-manifest.json` 中支持本地 `.mp4` / `.mov` / `.webm` 片段（`trimStartSec`、`trimEndSec`、`playbackRate`、`muted` 与 `fit`），并通过 `ffprobe` 校验视频流与可用时长覆盖。
+   - 已通过回环只读 Range HTTP 服务与 Remotion `OffthreadVideo` 接入整片渲染、分场缓存、局部预览（`preview:shot`）与 `LayoutDiagnostics` 实测 QA。
+2. **统一 CLI 入口与 `SKILL.md` 瘦身**（下一步）
    - 将零散的高频脚本收口为少量语义清晰的子命令（`init` / `plan` / `produce` / `review` / `deliver` / `status`），底层现有 `npm run` 脚本保持向后兼容。
    - 将 [SKILL.md](SKILL.md) 精简为核心状态机路由与不可违背红线，把细则按阶段下沉到按需加载的 `references/`，降低 Agent 上下文负担与试错成本。
 

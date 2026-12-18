@@ -91,7 +91,7 @@ function validateLayer(
   if (!CAPABILITY_MANIFEST.layers.includes(layer.type)) {
     issues.push(issue(`scene ${scene.id}, layer ${layer.id}`, `未知 layer type "${layer.type}"。`));
   }
-  if (style && !style.supports.layers.includes(layer.type)) {
+  if (style && !style.supports.layers.includes(layer.type) && !(layer.type === 'video' && style.supports.layers.includes('screenshot'))) {
     issues.push(issue(`scene ${scene.id}, layer ${layer.id}`, `Style Pack "${style.id}" 不支持 layer type "${layer.type}"。`));
   }
   if (layer.visibleFrom !== undefined && layer.visibleUntil !== undefined && layer.visibleUntil <= layer.visibleFrom) {
@@ -106,7 +106,7 @@ function validateLayer(
   if (layer.type === 'object' && !layer.asset) {
     issues.push(issue(`scene ${scene.id}, layer ${layer.id}`, 'object 必须声明有来源的 asset 路径。'));
   }
-  if (layer.type === 'screenshot' || layer.type === 'object') {
+  if (layer.type === 'screenshot' || layer.type === 'object' || layer.type === 'video') {
     if (!layer.asset) {
       issues.push(issue(`scene ${scene.id}, layer ${layer.id}`, `${layer.type} 必须声明 asset 路径。`));
     } else if (storyboardPath) {

@@ -19,6 +19,7 @@ import {resolveBrand} from './lib/branding.mjs';
 import {renderCover} from './render-cover.mjs';
 import {renderWithSceneCache} from './lib/scene-cache.mjs';
 import {outputBoundary} from './lib/project-files.mjs';
+import {fingerprintStoryboardMedia, prepareMediaAssets} from './lib/media-server.mjs';
 
 const args = process.argv.slice(2);
 let force = false;
@@ -135,23 +136,6 @@ function parseFile(schema, filePath, label) {
   return result.data;
 }
 
-function assetMime(filePath) {
-  const extension = path.extname(filePath).toLowerCase();
-  return ({'.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.svg': 'image/svg+xml'})[extension] ?? 'application/octet-stream';
-}
-
-function hydrateStoryboardAssets(value) {
-  const hydrated = structuredClone(value);
-  for (const scene of hydrated.scenes) {
-    for (const layer of scene.layers) {
-      if (!['screenshot', 'object'].includes(layer.type) || !layer.asset) continue;
-      const assetPath = path.resolve(path.dirname(resolvedInput), layer.asset);
-      layer.assetDataUri = `data:${assetMime(assetPath)};base64,${fs.readFileSync(assetPath).toString('base64')}`;
-    }
-  }
-  return hydrated;
-}
-
 const styleDirectory = path.join(styleRoot, storyboard.style.id);
 const style = parseFile(StylePackSchema, path.join(styleDirectory, 'style.json'), 'style.json');
 const motion = parseFile(MotionPackSchema, path.join(styleDirectory, 'motion.json'), 'motion.json');
@@ -165,7 +149,9 @@ if (branding && productionLock && hashValue(branding.evidence) !== hashValue(pro
 if (branding && productionLock && !force && (fs.existsSync(`${resolvedOutput}.cover.png`) || fs.existsSync(`${resolvedOutput}.cover.png.render.json`))) {
   throw new Error('同源封面或记录已存在，未覆盖；确认目标后使用 --force。');
 }
-const hydratedStoryboard = hydrateStoryboardAssets(storyboard);
+const mediaAssets = await prepareMediaAssets(storyboard, resolvedInput);
+try {
+const hydratedStoryboard = mediaAssets.storyboard;
 const audioRuntime = loadAudioRuntime(audioConfigPath, audioTiming);
 const hasAudio = Boolean(audioRuntime?.voiceoverDataUri || audioRuntime?.musicDataUri || audioRuntime?.sfx?.length);
 if (outputPurpose === 'in-project-video' && !audioRuntime?.voiceoverDataUri) {
@@ -232,9 +218,12 @@ await renderToVerifiedOutput({
     if (layoutQa) inputProps.renderProfile.layoutQa = layoutQa;
     inspectOutput(stagedVideo, storyboard, {expectAudio: hasAudio});
     if (hashValue(JSON.parse(fs.readFileSync(resolvedInput, 'utf8'))) !== originalHash) throw new Error('分镜在渲染期间变化，未发布候选视频。');
-    if (hashValue(hydrateStoryboardAssets(storyboard)) !== hashValue(hydratedStoryboard)) throw new Error('素材在渲染期间变化，未发布候选视频。');
+    if (fingerprintStoryboardMedia(storyboard, resolvedInput) !== mediaAssets.assetFingerprint) throw new Error('素材在渲染期间变化，未发布候选视频。');
     if (hashValue(loadAudioRuntime(audioConfigPath, audioTiming) ?? null) !== hashValue(audioRuntime ?? null)) throw new Error('音频或字幕在渲染期间变化，未发布候选视频。');
     if (productionLock && resolveProductionLock(storyboard, projectRoot, path.dirname(resolvedInput)).lock.hash !== productionLock.hash) throw new Error('输入或渲染实现已在渲染期间变化，未发布候选视频。');
   }
 });
 console.log(`Rendered: ${resolvedOutput}`);
+} finally {
+  await mediaAssets.close();
+}

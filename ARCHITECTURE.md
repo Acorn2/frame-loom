@@ -6,6 +6,10 @@ FrameLoom 把语义决策与确定性渲染分开。Agent 读取来源、拆分�
 
 [数据流](#数据流) · [镜头契约](#24-视频模板与镜头配方) · [主风格策略](#主风格镜头策略) · [布局检查](#内容优先布局与实测) · [音频交付](#语音资产派生时间与交付)
 
+## 混合视频素材层
+
+2.3/2.4 的 `media` 镜头支持受控的 `video` 图层（本地 `.mp4` / `.mov` / `.webm`），通过 `trimStartSec`、`trimEndSec`、`playbackRate`、`muted`（默认静音）与 `fit` 声明片段行为。`validate:assets` 除检查 `asset-manifest.json` 登记与路径边界外，通过 `ffprobe` 核验视频流与可用时长是否覆盖当前镜头。渲染与单镜预览通过回环地址只读 Range HTTP 服务（`scripts/lib/media-server.mjs`）提供视频字节给 Remotion `OffthreadVideo`，避免把大视频编入 `inputProps` JSON；分场缓存键按视频内容 SHA-256 归一化，跨渲染稳定命中且在文件变化时失效。
+
 ## [瑞士蓝竖屏栏目](references/mobile-production.md)
 
 现有语义镜头用可选的 `scene.mobile` 选择手机布局。静态渲染分支读取原有图层、素材、连线和动作。旧分镜不迁移。

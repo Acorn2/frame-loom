@@ -10,7 +10,7 @@ export const VISUAL_KINDS = ['statement', 'compare', 'sequence', 'network', 'cha
 export const VISUAL_GLYPHS = ['document', 'search', 'map', 'list', 'person', 'timeline', 'video', 'quote', 'spark', 'database', 'chart', 'link'] as const;
 export const SCENE_PURPOSES = ['opening', 'claim', 'process', 'evidence', 'media', 'closing'] as const;
 export const TEMPLATE_IDS = ['statement', 'graph-explainer', 'metric-grid', 'interaction-flow'] as const;
-export const LAYER_TYPES = ['node', 'card', 'label', 'annotation', 'metric', 'screenshot', 'object', 'callout'] as const;
+export const LAYER_TYPES = ['node', 'card', 'label', 'annotation', 'metric', 'screenshot', 'object', 'callout', 'video'] as const;
 export const ACTION_IDS = ['enter', 'reveal', 'draw', 'focus', 'highlight', 'count', 'camera-push', 'rotate', 'set-state', 'dock', 'demote', 'trace', 'tape'] as const;
 export const TRANSITION_IDS = ['fade', 'slide', 'paper-wipe', 'carry'] as const;
 export const OVERLAP_TRANSITION_IDS = ['overlap-fade', 'overlap-slide', 'overlap-carry', 'overlap-blinds', 'overlap-push-stack', 'overlap-line-carry', 'overlap-ink', 'overlap-barn-door'] as const;
@@ -66,6 +66,10 @@ export const StoryboardLayerSchema = z.object({
   glyph: VisualGlyphSchema.optional(),
   target: z.string().min(1).optional(),
   fit: z.enum(['contain', 'cover']).optional(),
+  trimStartSec: z.number().nonnegative().optional(),
+  trimEndSec: z.number().positive().optional(),
+  muted: z.boolean().optional(),
+  playbackRate: z.number().min(0.25).max(4).optional(),
   state: NodeStateSchema.optional(),
   replacementGroup: z.string().min(1).optional(),
   visibleFrom: z.number().nonnegative().optional(),
@@ -153,6 +157,18 @@ export const StoryboardSchema = z.object({
   scenes: z.array(StoryboardSceneSchema).min(1).max(1000)
 }).strict().superRefine((board, ctx) => {
   for (const [i, scene] of board.scenes.entries()) {
+    for (const [j, layer] of scene.layers.entries()) {
+      const hasVideoControls = layer.trimStartSec !== undefined || layer.trimEndSec !== undefined || layer.muted !== undefined || layer.playbackRate !== undefined;
+      if (hasVideoControls && layer.type !== 'video') {
+        ctx.addIssue({code: 'custom', path: ['scenes', i, 'layers', j], message: 'trimStartSec、trimEndSec、muted 和 playbackRate 仅适用于 video 图层。'});
+      }
+      if (layer.type === 'video' && layer.trimEndSec !== undefined && layer.trimEndSec <= (layer.trimStartSec ?? 0)) {
+        ctx.addIssue({code: 'custom', path: ['scenes', i, 'layers', j, 'trimEndSec'], message: 'trimEndSec 必须晚于 trimStartSec。'});
+      }
+    }
+    if (scene.visual?.mediaFocus && scene.layers.some(l => l.type === 'video')) {
+      ctx.addIssue({code: 'custom', path: ['scenes', i, 'visual', 'mediaFocus'], message: 'video 图层暂不支持静态图 mediaFocus，请使用视频自身裁剪或独立镜头。'});
+    }
     if (!scene.mobile) continue;
     const fail = (message: string) => ctx.addIssue({code: 'custom', path: ['scenes', i, 'mobile'], message});
     const kind = scene.visual?.kind;

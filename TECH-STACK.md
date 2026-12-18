@@ -4,6 +4,10 @@
 
 运行版本与依赖以 [package.json](package.json) 和锁文件为准。本文说明当前实现选型；带日期的扩展段落保留当时范围。
 
+## 混合视频素材层
+
+基于 Node.js 原生 `node:http` 回环只读 Range 服务、`ffprobe` 元数据探查与 Remotion 内置 `OffthreadVideo` 实现本地视频片段逐帧确定性渲染，不增加外部 npm 依赖。
+
 ## [瑞士蓝竖屏栏目](references/mobile-production.md)
 
 使用 Remotion 原生组件和现有字幕时间驱动聚焦，FFmpeg 按帧提取 360 × 640 的复核图，不增加依赖。

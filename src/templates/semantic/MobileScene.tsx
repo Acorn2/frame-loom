@@ -1,7 +1,6 @@
 import React from 'react';
 import {semanticTextTiming} from './text-timing';
-import {useVideoConfig} from 'remotion';
-import {AbsoluteFill, Img} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, useVideoConfig} from 'remotion';
 import {PhoneCaption} from '../../audio/CaptionOverlay';
 import type {StoryboardScene} from '../../schemas/storyboard';
 import type {StyleTokens} from '../../styles/style-loader';
@@ -51,10 +50,12 @@ export function MobileScene({scene, tokens, frame, caption}: {
     {media && <div data-layout-media data-layout-focused={panel === undefined ? undefined : true}
       style={{position:'absolute',top:238,left:0,width:1080,height:814,overflow:'hidden',background:accent}}>
       <div style={{position:'absolute',inset:0,clipPath:`inset(0 ${(1-reveal)*100}% 0 0)`}}>
-        {image.assetDataUri && <Img src={image.assetDataUri} style={panel === undefined
-          ? {width:'100%',height:'100%',objectFit:'contain'}
-          : {position:'absolute',width:2160,height:2160,left:-(panel%2)*1080,top:-Math.floor(panel/2)*1080-126,
-            transformOrigin:`${(panel%2)*1080+540}px ${Math.floor(panel/2)*1080+540}px`,transform:`scale(${zoom})`}}/>}
+        {image.assetDataUri && (image.type === 'video'
+          ? <OffthreadVideo src={image.assetDataUri} startFrom={Math.round((image.trimStartSec ?? 0) * fps)} endAt={image.trimEndSec !== undefined ? Math.round(image.trimEndSec * fps) : undefined} playbackRate={image.playbackRate ?? 1} muted={image.muted !== false} style={{width:'100%',height:'100%',objectFit:image.fit ?? 'contain'}} />
+          : <Img src={image.assetDataUri} style={panel === undefined
+            ? {width:'100%',height:'100%',objectFit:'contain'}
+            : {position:'absolute',width:2160,height:2160,left:-(panel%2)*1080,top:-Math.floor(panel/2)*1080-126,
+              transformOrigin:`${(panel%2)*1080+540}px ${Math.floor(panel/2)*1080+540}px`,transform:`scale(${zoom})`}}/>)}
       </div>
     </div>}
     <div data-layout-title style={{position:'absolute',top:(media?1094:282)+36*(1-titleIn),left:74,width:865,

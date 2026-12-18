@@ -1,6 +1,6 @@
 import React from 'react';
 import {MobileScene} from './MobileScene';
-import {AbsoluteFill, Img, useCurrentFrame, useVideoConfig} from 'remotion';
+import {AbsoluteFill, Img, OffthreadVideo, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {StoryboardLayer, StoryboardScene} from '../../schemas/storyboard';
 import type {StyleTokens} from '../../styles/style-loader';
 import {captionTextStyle} from '../../audio/caption-style';
@@ -332,8 +332,8 @@ function MetricVisual({scene, tokens, frame, scale}: {scene: StoryboardScene; to
   </div>;
 }
 
-function MediaVisual({scene, tokens, frame, scale, width, height}: {scene: StoryboardScene; tokens: StyleTokens; frame: number; scale: number; width: number; height: number}) {
-  const layer = scene.layers.find((item) => item.type === 'screenshot' || item.type === 'object');
+function MediaVisual({scene, tokens, frame, fps, scale, width, height}: {scene: StoryboardScene; tokens: StyleTokens; frame: number; fps: number; scale: number; width: number; height: number}) {
+  const layer = scene.layers.find((item) => item.type === 'screenshot' || item.type === 'object' || item.type === 'video');
   if (!layer) return null;
   const beat = scene.beats.find((item) => item.target === layer.id && ['enter', 'reveal'].includes(item.action));
   const progress = beat ? entranceProgress({frame, start: beat.start, duration: beat.duration, tokens, easing: beat.action === 'reveal' ? tokens.motionRules.reveal.easing : undefined}) : 1;
@@ -341,8 +341,12 @@ function MediaVisual({scene, tokens, frame, scale, width, height}: {scene: Story
   const focusProgress = focus ? 1 - (1 - clamp((frame - focus.start) / focus.duration)) ** 3 : 0;
   const family = styleLanguage(tokens.id);
   const padding = tokens.layoutPolicy ? 0 : (family === 'notes' ? 38 : 25) * scale;
+  const videoStyle: React.CSSProperties = {maxWidth: '100%', maxHeight: '100%', width: '100%', height: '100%', objectFit: layer.fit ?? 'contain'};
   return <div data-layout-media style={{...surface(tokens, false, 0), ...entranceStyle(progress, tokens, scale), height: '100%', padding, boxSizing: 'border-box', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', position: 'relative', rotate: !tokens.layoutPolicy && family === 'notes' ? '-1.5deg' : undefined, border: tokens.layoutPolicy ? 'none' : family === 'swiss' ? `3px solid ${tokens.accent}` : family === 'blueprint' ? `2px solid ${tokens.accentAlt}` : tokens.surfaceBorder, ...(tokens.layoutPolicy ? {background: 'transparent', boxShadow: 'none'} : {})}}>
-    {layer.assetDataUri ? focus ? <FocusedMedia src={layer.assetDataUri} focus={focus} frame={frame} width={width - (tokens.layoutPolicy ? 0 : 50 * scale)} height={height - (tokens.layoutPolicy ? 0 : 50 * scale)} /> : <Img src={layer.assetDataUri} style={{maxWidth: '100%', maxHeight: '100%', width: '100%', height: '100%', objectFit: layer.fit ?? 'contain'}} /> : null}
+    {layer.assetDataUri ? layer.type === 'video'
+      ? <OffthreadVideo src={layer.assetDataUri} startFrom={Math.round((layer.trimStartSec ?? 0) * fps)} endAt={layer.trimEndSec !== undefined ? Math.round(layer.trimEndSec * fps) : undefined} playbackRate={layer.playbackRate ?? 1} muted={layer.muted !== false} style={videoStyle} />
+      : focus ? <FocusedMedia src={layer.assetDataUri} focus={focus} frame={frame} width={width - (tokens.layoutPolicy ? 0 : 50 * scale)} height={height - (tokens.layoutPolicy ? 0 : 50 * scale)} />
+        : <Img src={layer.assetDataUri} style={videoStyle} /> : null}
     {focus ? <span style={{position: 'absolute', left: 24 * scale, bottom: 16 * scale, fontSize: 21 * scale, fontWeight: 700, color: tokens.ink, opacity: focusProgress}}>{focus.label}</span> : null}
   </div>;
 }
@@ -382,7 +386,7 @@ export function SemanticScene({scene, tokens, appearance, showSceneCaptions, ext
           : <NetworkVisual scene={scene} tokens={stageTokens} frame={frame} scale={scale} width={bodyWidth} height={bodyHeight} />
           : visual.kind === 'change' ? <ChangeVisual scene={scene} tokens={stageTokens} frame={frame} scale={scale} />
             : visual.kind === 'metric' ? <MetricVisual scene={scene} tokens={stageTokens} frame={frame} scale={scale} />
-              : <MediaVisual scene={scene} tokens={tokens} frame={frame} scale={scale} width={bodyWidth} height={bodyHeight} />;
+              : <MediaVisual scene={scene} tokens={tokens} frame={frame} fps={fps} scale={scale} width={bodyWidth} height={bodyHeight} />;
   const kindLabel = ui.kindLabels[visual.kind];
   return <AbsoluteFill style={{background: appearance?.background ?? tokens.background, color: appearance?.stageInk ?? tokens.ink, fontFamily: tokens.bodyFont, overflow: 'hidden', ...background(tokens, scale), ...transitionStyle(scene, frame, overlapOutFrames, chapterTransitionOut)}}>
     <div style={{position: 'absolute', left: tokens.safeArea.left, top: tokens.safeArea.top, width: contentWidth, height: contentHeight}}>

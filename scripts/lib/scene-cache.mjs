@@ -5,6 +5,7 @@ import {spawnSync} from 'node:child_process';
 import {getSceneTimeline} from '../../src/timeline/scene-timeline.ts';
 import {LAYOUT_LOG_PREFIX} from '../../src/layout/diagnostics.ts';
 import {hashValue} from './production-lock.mjs';
+import {normalizeMediaUrlForCache} from './media-server.mjs';
 
 const fileHash = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 function ffmpeg(args) {
@@ -28,8 +29,12 @@ export function sceneCacheKey({inputProps, composition, timing, layoutFrames}) {
   const {status: _status, ...project} = storyboard.project;
   const {storyboardHash: _boardHash, planHash: _planHash, hash: _hash, ...implementation} = renderProfile.productionLock;
   const captions = audioRuntime?.captions?.filter(cue => cue.endSec * project.fps > timing.startFrame && cue.startSec * project.fps < timing.endFrame);
+  const normalizedScene = {
+    ...timing.scene,
+    layers: timing.scene.layers.map(layer => layer.assetDataUri ? {...layer, assetDataUri: normalizeMediaUrlForCache(layer.assetDataUri)} : layer)
+  };
   return hashValue({version: 1, platform: process.platform, arch: process.arch,
-    scene: timing.scene, startFrame: timing.startFrame, project, schemaVersion: storyboard.schemaVersion,
+    scene: normalizedScene, startFrame: timing.startFrame, project, schemaVersion: storyboard.schemaVersion,
     style: storyboard.style, font: storyboard.font, palette: storyboard.palette, layoutPolicy: storyboard.layoutPolicy,
     styleTokens, implementation, composition: {width: composition.width, height: composition.height, fps: composition.fps, durationInFrames: composition.durationInFrames},
     profile: {brand: renderProfile.brand, purpose: renderProfile.purpose, showReviewMarker: renderProfile.showReviewMarker, font: renderProfile.font, facecamRightFraction: renderProfile.facecamRightFraction, subtitleBottomFraction: renderProfile.subtitleBottomFraction},
