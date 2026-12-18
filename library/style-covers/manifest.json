@@ -4,39 +4,39 @@
     {
       "id": "retro-zine",
       "source": "examples/scenario-directions/previews/editorial.mp4",
-      "sourceSha256": "7d4cd10449774f7fc58d834529295438ff46572148673a7ef28448d42d4f6f98",
-      "timeSec": 4.5,
+      "sourceSha256": "5b287b5ab3df942078851d73934c2593b9c04811c18f3a397fbc54a970b004b7",
+      "timeSec": 5,
       "width": 960,
       "height": 540
     },
     {
       "id": "signal",
-      "source": "examples/template-families/previews/signal-semantic.mp4",
-      "sourceSha256": "37e317a2a037f31cff0a8ca60cca61ebc35d0a8102f2cfef11c22731ae0d0e0f",
-      "timeSec": 4.5,
+      "source": "examples/style-motion/previews/signal.mp4",
+      "sourceSha256": "8cf6c435ab8279c890fc3b7eff26bd20c4e59cd9b2fc40037300bec8544a9b0e",
+      "timeSec": 2.5,
       "width": 960,
       "height": 540
     },
     {
       "id": "scatterbrain",
-      "source": "examples/template-families/previews/scatterbrain-semantic.mp4",
-      "sourceSha256": "21d63cfa13788fab6501b25a8ab3389557394b2e5fc3cd7c90160bfdc861d2dd",
-      "timeSec": 4.5,
+      "source": "examples/style-motion/previews/scatterbrain.mp4",
+      "sourceSha256": "7dc60d71332e09344e4313a72cfc4871adf153e79e958c3b324ae1007219ac4a",
+      "timeSec": 13.5,
       "width": 960,
       "height": 540
     },
     {
       "id": "archive-grid",
-      "source": "examples/template-families/previews/archive-grid-semantic.mp4",
-      "sourceSha256": "0d7c13d7c1954efd70da4c1d773b568ae6ec8b331d0ab234597f642be94d8436",
-      "timeSec": 4.5,
+      "source": "examples/style-motion/previews/archive-grid.mp4",
+      "sourceSha256": "61952deb0d5cc11da184c666973ab2c81ba53e8f1a817e9a8dfc375a6b7796ad",
+      "timeSec": 2.6,
       "width": 960,
       "height": 540
     },
     {
       "id": "signal-noir",
       "source": "examples/scenario-directions/previews/mechanism.mp4",
-      "sourceSha256": "e37ff04914c1461653264e164034887ff12cf3ee7608eb7c3673dcee211fa03f",
+      "sourceSha256": "eeb7ee8137645e528ed93372b3b0b32b293dbd3b301fb6f63e6e6fb7f36321af",
       "timeSec": 4.5,
       "width": 960,
       "height": 540
@@ -44,7 +44,7 @@
     {
       "id": "studio-frame",
       "source": "examples/scenario-directions/previews/product.mp4",
-      "sourceSha256": "e8ca37beadf5b8e030ae59dc31deed7799169b7302ab60638e302855c4bf8447",
+      "sourceSha256": "e7b6a14e68997ce76f8b82e0a913387972c95d027a71433e9043dbf6b7cf4398",
       "timeSec": 4.5,
       "width": 960,
       "height": 540
@@ -52,7 +52,7 @@
     {
       "id": "whiteboard",
       "source": "examples/template-families/previews/whiteboard-original.mp4",
-      "sourceSha256": "e39d6e757ee9347ece3418a5cecf1991358f6bd1491b382a5f435fc1b2f744ed",
+      "sourceSha256": "94ffe955dc550ea036c1b7c71fc90facd8849df4a16621b321a8e4db12476e0a",
       "timeSec": 16.1,
       "width": 960,
       "height": 540
@@ -60,7 +60,7 @@
     {
       "id": "annotated-reasoning",
       "source": "examples/illustration-directions/previews/annotated.mp4",
-      "sourceSha256": "f72e7dcca1080290c79896896f7f18327ca6299eb8d4ec646d368ebae89ff820",
+      "sourceSha256": "13bc70a90d09c4afb1e518ab9937e04e3316d940f3dbf491f270161977cbd0cf",
       "timeSec": 2.433333333333333,
       "width": 960,
       "height": 540
@@ -68,7 +68,7 @@
     {
       "id": "editorial-typography",
       "source": "examples/illustration-directions/previews/narrative.mp4",
-      "sourceSha256": "1fac7d521836bc3ac7fef1b71efdad19d1cffc0ba484a1d3e004d5280eaf8a0a",
+      "sourceSha256": "ed9e7ca57557c2fb872e4cd83eae593d292f3d969a834e0b7823d3c9c0324b3a",
       "timeSec": 3.966666666666667,
       "width": 960,
       "height": 540

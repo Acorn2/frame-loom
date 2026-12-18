@@ -36,9 +36,9 @@ function planningStatus(project) {
     if (adopted && plan.scenes.length === 1 && plan.scenes[0].id === 'series-ending' && !fs.existsSync(final)) {
       return agent('本期内容待编排', `系列 ${adopted.series.id} · ${adopted.series.version}，当期用途 ${adopted.outputPurpose}。在固定结尾前编写本期内容；角色及来源见 asset-manifest.json。`, planFile);
     }
-    if (!plan.scenes.length) return agent('待编写逐场计划', '按场景填写来源、旁白、画面意图和观众要看清的变化。', planFile);
+    if (!plan.scenes.length) return agent('待编写逐场计划', '按材料核对选题与依据，再按场景填写来源、旁白、画面意图和观众要看清的变化。', planFile);
     if (stalePlanDocuments(project, plan).length) return agent('逐场计划待导出', '运行 export:scene-plan 更新讲稿与逐场审阅表。', planFile);
-    if (!fs.existsSync(file) || !readJson(file).scenes?.length) return agent('逐场计划已导出', '按审阅表中的场景 ID 编排分镜。', artifact(project, 'scene-review.md'));
+    if (!fs.existsSync(file) || !readJson(file).scenes?.length) return agent('逐场计划已导出', '运行 review:content 复核讲稿，再按审阅表中的场景 ID 编排分镜。', artifact(project, 'scene-review.md'));
     const [issue] = checkScenePlan(project, readJson(file));
     if (issue) return agent('逐场计划与分镜待同步', issue.path + ' ' + issue.message, file);
   }

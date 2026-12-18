@@ -326,7 +326,7 @@ const detailView = createDetailView({
 function showDetail(item, isStyle = false) {
   stylePlayback?.stop();
   shotPlayback?.stop();
-  let sample = {...(isStyle ? item : recipePreview(item, state.style, state.canvas)), previewNote: `${(isStyle && item.role === 'primary') || (!isStyle && (item.id.startsWith('illustrated-') || item.id === 'whiteboard-board')) ? `此组合样片使用 ${catalog.fonts.find(font => font.id === (isStyle ? item.recommendedFont : catalog.styles.find(style => style.id === state.style)?.recommendedFont))?.name ?? '推荐字体'}` : '此样片使用风格原始字体'}，展示构图与动效。所选全片字体用于实际制作，可在风格页查看字体组合样片。`};
+  let sample = {...(isStyle ? item : recipePreview(item, state.style, state.canvas)), previewNote: `${isStyle || item.id.startsWith('illustrated-') || item.id === 'whiteboard-board' ? `此组合样片使用 ${catalog.fonts.find(font => font.id === (isStyle ? item.recommendedFont : catalog.styles.find(style => style.id === state.style)?.recommendedFont))?.name ?? '推荐字体'}` : '此样片使用风格原始字体'}，展示构图与动效。所选全片字体用于实际制作，可在风格页查看字体组合样片。`};
   const variant = sample.previewVariants?.find(v => v.id === item.variantId);
   if (variant) sample = {...sample, poster: variant.poster, video: variant.video, previewStatus: variant.previewStatus};
   detailView.show(sample, isStyle);

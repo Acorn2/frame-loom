@@ -254,3 +254,66 @@ describe('built-in TTS provider requests', () => {
     expect(fetch).toHaveBeenCalledTimes(1);
   });
 });
+
+describe('Doubao Seed TTS 3.0 HTTP', () => {
+  const config = {schemaVersion: '1.0', enabled: true, provider: 'doubao', apiVersion: 'v3',
+    model: 'doubao-seed-tts-3.0', format: 'mp3', voiceType: 'voice/a', apiKeyEnv: 'TEST_SEED_KEY',
+    instructions: '轻松自然', speedRatio: 1.05};
+  const ready = {event: 'ready'};
+  const chunk = {event: 'audio', audio: 'AQI='};
+  const final = {event: 'final', is_final: true, reason: 'TTS_STREAM_FINAL_REASON_CLOSED'};
+  function simulate(events, status = 200) {
+    vi.stubEnv('TEST_SEED_KEY', 'test-only');
+    const fetch = vi.fn(async () => new globalThis.Response(events.map(e => JSON.stringify(e)).join('\r\n'), {status}));
+    vi.stubGlobal('fetch', fetch);
+    return fetch;
+  }
+
+  it('uses key-only auth, decodes each chunk and keeps timing in seconds', async () => {
+    vi.stubEnv('VOLC_TTS_RESOURCE_ID', 'seed-tts-2.0');
+    vi.stubEnv('VOLC_TTS_ENDPOINT', 'https://invalid.example');
+    const fetch = simulate([ready, chunk, {event: 'alignment', words: [{word: '十堰', startTime: 0, endTime: 0.42}]},
+      {event: 'audio', audio: 'Aw=='}, final]);
+    const outputPath = path.join(outputDir, 'voice.mp3');
+    const profile = path.join(outputDir, 'profile.json');
+    fs.writeFileSync(profile, JSON.stringify(config));
+    expect(inspectTtsProfile(profile).status).toBe('ready');
+    const result = await synthesizeSpeech({config, text: '十堰', outputPath});
+    const [url, options] = fetch.mock.calls[0];
+    expect(url).toBe('https://voice.cn-beijing.volces.com/api/v3/text-to-speech/voice%2Fa/streaming');
+    expect(options.headers).toEqual({'X-Api-Key': 'test-only', 'Content-Type': 'application/json', 'X-Request-Id': expect.any(String)});
+    expect(JSON.parse(options.body)).toEqual({text: '十堰', model_id: config.model, enable_subtitle: true,
+      output_format: {format: 'mp3', sample_rate: 24000, bit_rate: 160000},
+      voice_settings: {speed: 1.05, volume: 1, instructions: ['轻松自然']}});
+    expect(fs.readFileSync(outputPath)).toEqual(Buffer.from([1, 2, 3]));
+    expect(result.speechWords).toEqual([{text: '十堰', startSec: 0, endSec: 0.42}]);
+  });
+
+  it.each([
+    [[{event: 'error', error: {code: 'forbidden', message: 'sensitive'}}], 403, /403 · forbidden/],
+    [[ready, chunk], 200, /不完整/],
+    [[chunk, final], 200, /顺序/],
+    [[ready, chunk, final, chunk], 200, /顺序/],
+    [[ready, {event: 'audio', audio: 'XX=='}, final], 200, /片段/],
+    [[ready, chunk, {event: 'alignment', words: [{}]}, final], 200, /时间戳/]
+  ])('rejects invalid streams without writing partial audio (%#)', async (events, status, message) => {
+    const fetch = simulate(events, status);
+    const outputPath = path.join(outputDir, 'voice.mp3');
+    const result = synthesizeSpeech({config, text: '测试', outputPath});
+    await expect(result).rejects.toThrow(message);
+    await expect(result).rejects.not.toThrow(/sensitive/);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fs.existsSync(outputPath)).toBe(false);
+  });
+
+  it('blocks legacy overrides and missing named credentials before sending', async () => {
+    for (const extra of [{resourceIdEnv: 'OLD'}, {format: 'wav'}, {requestBody: {}}, {apiVersion: 'generic'}]) {
+      expect(TtsConfigSchema.safeParse({...config, ...extra}).success).toBe(false);
+    }
+    const fetch = simulate([]);
+    vi.stubEnv('TEST_SEED_KEY', '');
+    vi.stubEnv('VOLC_TTS_API_KEY', 'other');
+    await expect(synthesizeSpeech({config, text: '测试', outputPath: path.join(outputDir, 'test.mp3')})).rejects.toThrow(/TEST_SEED_KEY/);
+    expect(fetch).not.toHaveBeenCalled();
+  });
+});

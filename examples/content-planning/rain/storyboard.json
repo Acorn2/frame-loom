@@ -1,0 +1,489 @@
+{
+  "schemaVersion": "2.4",
+  "style": {
+    "id": "archive-grid",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-sans-sc",
+    "version": "2.005"
+  },
+  "shotRecipes": [
+    {
+      "id": "paper-title",
+      "version": "1.2.0"
+    },
+    {
+      "id": "compare-reveal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "concept-matrix",
+      "version": "1.2.0"
+    },
+    {
+      "id": "document-write",
+      "version": "1.2.0"
+    },
+    {
+      "id": "list-reveal",
+      "version": "1.2.0"
+    }
+  ],
+  "layoutPolicy": "content-first-v1",
+  "project": {
+    "title": "明天有雨，备双份货吗？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 40.8,
+    "durationFrames": 1224,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "template": "statement",
+      "purpose": "opening",
+      "title": "明天有雨，备双份货吗？",
+      "primaryClaim": "先决定是否凭天气多备一倍的货。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "只提出明天的订货选择，暂不展示客流。",
+        "representation": "diagram",
+        "source": "虚构示例 · 假设备货情境"
+      },
+      "shot": {
+        "id": "paper-title",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1"
+        }
+      },
+      "narration": "明天又要下雨了。换你开这家店，会多备一倍的货吗？",
+      "durationFrames": 162,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "明天有雨，"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "备双份货吗？"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 10,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 32,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-0-0",
+          "text": "明天又要下雨了。换你开这家店",
+          "start": 0,
+          "end": 99.22727272727273
+        },
+        {
+          "id": "caption-0-1",
+          "text": "会多备一倍的货吗？",
+          "start": 99.22727272727273,
+          "end": 162
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "template": "metric-grid",
+      "purpose": "process",
+      "title": "小店的两天记录 · 示例",
+      "primaryClaim": "同一家店，两天的客流差多少？",
+      "visual": {
+        "kind": "compare",
+        "explanation": "先露出雨天人数，再放上晴天人数，暂时不显示星期。",
+        "representation": "diagram",
+        "source": "小店客流示例 · 两天的客流记录"
+      },
+      "shot": {
+        "id": "compare-reveal",
+        "version": "1.0.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1"
+          ]
+        }
+      },
+      "narration": "看这组示例。下雨那天来了八十个人，天晴那天只有四十个人。雨天的客人正好多了一倍。",
+      "durationFrames": 252,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "node",
+          "text": "80 人",
+          "label": "雨天",
+          "glyph": "document"
+        },
+        {
+          "id": "i1",
+          "type": "node",
+          "text": "40 人",
+          "label": "晴天",
+          "glyph": "document"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 28,
+          "duration": 21
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 101,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-1-0",
+          "text": "看这组示例。下雨那天来了八十个人",
+          "start": 0,
+          "end": 106.7945205479452
+        },
+        {
+          "id": "caption-1-1",
+          "text": "天晴那天只有四十个人",
+          "start": 106.7945205479452,
+          "end": 175.97808219178083
+        },
+        {
+          "id": "caption-1-2",
+          "text": "雨天的客人正好多了一倍",
+          "start": 175.97808219178083,
+          "end": 252
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "template": "statement",
+      "purpose": "process",
+      "title": "翻到日期这一列 · 示例",
+      "primaryClaim": "两个日子的天气和星期都不同。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "把星期与原来的两列客流上下对齐，让观众判断哪一项也变了。",
+        "representation": "diagram",
+        "source": "小店客流示例 · 还差一个条件"
+      },
+      "shot": {
+        "id": "concept-matrix",
+        "version": "1.2.0",
+        "variant": "bento-light-up",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2",
+            "i3"
+          ]
+        }
+      },
+      "narration": "可你再看日期。下雨那天是周六，天晴那天却是周一。换哪天来比更合适？",
+      "durationFrames": 252,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "text": "周末",
+          "label": "周六"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "text": "工作日",
+          "label": "周一"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "text": "80 人",
+          "label": "雨天"
+        },
+        {
+          "id": "i3",
+          "type": "card",
+          "text": "40 人",
+          "label": "晴天"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 18,
+          "duration": 21
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 36,
+          "duration": 21
+        },
+        {
+          "id": "i3-enter",
+          "target": "i3",
+          "action": "enter",
+          "start": 54,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-2-0",
+          "text": "可你再看日期。下雨那天是周六",
+          "start": 0,
+          "end": 111.6327868852459
+        },
+        {
+          "id": "caption-2-1",
+          "text": "天晴那天却是周一。换哪天来比更合适？",
+          "start": 111.6327868852459,
+          "end": 252
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "template": "statement",
+      "purpose": "process",
+      "title": "都选周六，差多少人？ · 示例",
+      "primaryClaim": "同为周六的两天只差两人。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "保留雨天周六，换入晴天周六的记录，再框出差值。",
+        "representation": "diagram",
+        "source": "小店客流示例 · 都选周六，再比一次"
+      },
+      "shot": {
+        "id": "document-write",
+        "motionDetail": "continuous-v1",
+        "version": "1.2.0",
+        "effects": [
+          {
+            "id": "scan-bracket-sweep",
+            "target": "item3"
+          }
+        ],
+        "slots": {
+          "blocks": [
+            "item1",
+            "item2",
+            "item3"
+          ]
+        }
+      },
+      "narration": "再找一个晴天的周六。那天来了七十八个人，跟下雨的周六只差两个人。",
+      "durationFrames": 252,
+      "layers": [
+        {
+          "id": "item1",
+          "type": "card",
+          "text": "进店人数　80 人",
+          "label": "第一个周六　雨天"
+        },
+        {
+          "id": "item2",
+          "type": "card",
+          "text": "进店人数　78 人",
+          "label": "第二个周六　晴天"
+        },
+        {
+          "id": "item3",
+          "type": "card",
+          "text": "同为周末，天气不同",
+          "label": "两天相差 2 人"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "item1-reveal",
+          "target": "item1",
+          "action": "reveal",
+          "start": 0,
+          "duration": 39
+        },
+        {
+          "id": "item2-reveal",
+          "target": "item2",
+          "action": "reveal",
+          "start": 44,
+          "duration": 38
+        },
+        {
+          "id": "item3-reveal",
+          "target": "item3",
+          "action": "reveal",
+          "start": 142,
+          "duration": 36
+        },
+        {
+          "id": "motion-3",
+          "target": "item3",
+          "action": "highlight",
+          "start": 178,
+          "duration": 14
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-3-0",
+          "text": "再找一个晴天的周六。那天来了七十八个人",
+          "start": 0,
+          "end": 157.8305084745763
+        },
+        {
+          "id": "caption-3-1",
+          "text": "跟下雨的周六只差两个人",
+          "start": 157.8305084745763,
+          "end": 252
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "template": "statement",
+      "purpose": "closing",
+      "title": "要备双份货吗？ · 示例",
+      "primaryClaim": "只凭这三天无法判断天气的影响，先核对比较的是哪两天。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "按顺序列出两次比较，再把最后一行留给最初的备货决定。",
+        "representation": "diagram",
+        "source": "小店客流示例 · 这三天能说明什么？"
+      },
+      "shot": {
+        "id": "list-reveal",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2"
+          ]
+        }
+      },
+      "narration": "光凭这三天，我可不敢把备货量翻倍。下次再听到“翻倍了”，先问一句，拿哪天跟哪天比的？",
+      "durationFrames": 306,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "node",
+          "text": "相差 40 人",
+          "label": "周六和周一",
+          "glyph": "document"
+        },
+        {
+          "id": "i1",
+          "type": "node",
+          "text": "相差 2 人",
+          "label": "两个周六",
+          "glyph": "document"
+        },
+        {
+          "id": "i2",
+          "type": "node",
+          "text": "拿哪天跟哪天比的？",
+          "label": "下单前先问",
+          "glyph": "document"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 29,
+          "duration": 20
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 220,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-4-0",
+          "text": "光凭这三天，我可不敢把备货量翻倍",
+          "start": 0,
+          "end": 126.288
+        },
+        {
+          "id": "caption-4-1",
+          "text": "下次再听到“翻倍了”，先问一句",
+          "start": 126.288,
+          "end": 236.38400000000004
+        },
+        {
+          "id": "caption-4-2",
+          "text": "拿哪天跟哪天比的？",
+          "start": 236.38400000000004,
+          "end": 306
+        }
+      ]
+    }
+  ]
+}

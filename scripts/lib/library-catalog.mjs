@@ -78,7 +78,7 @@ export function previewFingerprint() {
     ...[...new Set(libraryPreviewFixtures().filter(item => item.recipeId.startsWith('illustrated-') || item.recipeId === 'whiteboard-board').map(item => path.dirname(path.join(projectRoot, item.source))))].flatMap(directory => [path.join(directory, 'asset-manifest.json'), ...illustrationFiles(directory)]),
     ...['annotated-reasoning', 'editorial-typography'].flatMap(id => ['asset-manifest.json', 'project-input.json', 'source.md', 'source-imagegen-requests.json'].map(file => path.join(projectRoot, 'examples/text-led-video', id, file))),
     ...['annotated-image', 'scene-narrative'].flatMap(id => ['asset-manifest.json', 'project-input.json', 'source.md', 'source-imagegen-requests.json', 'source-imagegen-bytes.json'].map(file => path.join(projectRoot, 'examples/shot-recipes', id, file))),
-    path.join(projectRoot, 'scripts/lib/library-assets.mjs'), path.join(projectRoot, 'scripts/render-library-previews.mjs'), path.join(projectRoot, 'scripts/lib/library-catalog.mjs'), path.join(projectRoot, 'package-lock.json')];
+    path.join(projectRoot, 'examples/style-motion/compose.mjs'), path.join(projectRoot, 'scripts/lib/library-assets.mjs'), path.join(projectRoot, 'scripts/render-library-previews.mjs'), path.join(projectRoot, 'scripts/lib/library-catalog.mjs'), path.join(projectRoot, 'package-lock.json')];
   for (const input of [...new Set([...inputs, ...previewRuntimeFiles(projectRoot)])].sort()) {hash.update(path.relative(projectRoot, input)); hash.update(fs.readFileSync(input));}
   return hash.digest('hex');
 }

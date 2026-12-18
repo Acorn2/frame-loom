@@ -2,7 +2,7 @@ import type {Shot} from '../../schemas/shot-recipe';
 import type {StoryboardScene, StoryboardBeat, StoryboardLayer} from '../../schemas/storyboard';
 import {overlaps} from '../../layout/scene-layout';
 import {isImageLedShot, type ImageCrop} from './schema';
-import {imageCropAt} from './layout';
+import {imageCropAt, imagePlacement} from './layout';
 export function imageLedAllowed(shot: Shot, beat: StoryboardBeat, scene: StoryboardScene): string[] {
   if (!isImageLedShot(shot)) return [];
   if (shot.id === 'annotated-image' && scene.connections.some(c => c.id === beat.target)) return ['draw'];
@@ -26,6 +26,23 @@ export function validateImageLed(scene: StoryboardScene, shot: Shot, fps: number
     if (Object.keys(layer).some(k => !fields.includes(k))) fail('图层不接受隐藏状态或未显示内容。');
     if (e.kind === 'image' ? !layer.asset || (layer.fit && layer.fit !== 'contain') || e.underline : Boolean(e.crop)) fail('源图必须声明本地 asset；取景只适用于图片，下划线只适用于文字。');
     if (e.kind === 'image' && (e.width < 120 || e.height < 120 || e.fontSize !== 40 || e.bodySize !== 30 || e.weight !== 'regular' || e.align !== 'left' || e.color !== 'ink')) fail('图片区域至少120px，文字样式仅用于文字节点，图片说明固定24px。');
+    if (e.carry) {
+      if (e.kind !== 'image' || e.entrance || entry(id).duration < Math.ceil(fps / 2)) fail('承接图片至少需要半秒，不能重复入场。');
+      for (let frame = 0; frame < end(entry(id)); frame++) {
+        const box = imagePlacement(scene, shot, id, frame);
+        for (const other of shot.slots.items) {
+          if (other === id || frame < entry(other).start) continue;
+          if (overlaps(box, imagePlacement(scene, shot, other, frame), 3)) fail('图片移位时遮挡了 ' + other + '，请错开出现时间。');
+        }
+      }
+    }
+    if (e.parts) {
+      const focuses = shot.focus.filter(f => f.target === id);
+      if (e.kind !== 'image' || focuses.length !== 1 || !e.parts.some(p => p.hinge || p.turn || p.travel.some(Boolean))) fail('图集需要一个图片取景节拍和至少一个可动部件。');
+      const b = scene.beats.find(b => b.id === focuses[0]!.trigger);
+      if (!b || e.parts.some(p => p.cycles * Math.ceil(fps / 4) > b.duration)) fail('分层动作过快，每个周期至少四分之一秒。');
+      if (scene.connections.some(link => link.from === id && scene.beats.some(d => d.target === link.id && d.start < end(b!)))) fail('部件落定后再标注。');
+    }
     if (e.crop && !validCrop(e.crop)) fail('取景范围必须位于源图内。');
     if (e.underline) {
       const beats = scene.beats.filter(b => b.target === id && b.action === 'highlight');
@@ -37,7 +54,7 @@ export function validateImageLed(scene: StoryboardScene, shot: Shot, fps: number
   const lastEnd = new Map<string, number>();
   for (const f of shot.focus) {
     const beat = scene.beats.find(b => b.id === f.trigger);
-    if (!beat || beat.target !== f.target || beat.action !== 'focus' || shot.elements[f.target]?.kind !== 'image' || used.has(f.trigger) || beat.start < Math.max(end(entry(f.target)), lastEnd.get(f.target) ?? 0)) fail('取景需要唯一 focus，源图先落定，同图阶段按顺序且不能重叠。');
+    if (!beat || beat.target !== f.target || beat.action !== 'focus' || shot.elements[f.target]?.kind !== 'image' || used.has(f.trigger) || beat.start < Math.max(shot.elements[f.target]!.carry ? 0 : end(entry(f.target)), lastEnd.get(f.target) ?? 0)) fail('取景需要唯一 focus，源图先落定，同图阶段按顺序且不能重叠。');
     if (!validCrop(f.crop)) fail('取景范围必须位于源图内。');
     used.add(f.trigger); lastEnd.set(f.target, end(beat));
   }

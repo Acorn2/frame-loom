@@ -1,0 +1,1257 @@
+{
+  "schemaVersion": "2.4",
+  "style": {
+    "id": "retro-zine",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-serif-sc",
+    "version": "2.003"
+  },
+  "layoutPolicy": "content-first-v1",
+  "shotRecipes": [
+    {
+      "id": "editorial-explainer",
+      "version": "1.2.0"
+    },
+    {
+      "id": "odometer-roll",
+      "version": "1.2.0"
+    }
+  ],
+  "palette": {
+    "schemaVersion": "1.1",
+    "source": "custom",
+    "referenceAssets": [],
+    "colors": {
+      "accent": "#c84634",
+      "accentAlt": "#b93827",
+      "lightBackground": "#f5f5f3",
+      "darkBackground": "#242424",
+      "surface": "#ffffff",
+      "ink": "#242424",
+      "muted": "#5c605f",
+      "captionInk": "#55575b"
+    }
+  },
+  "project": {
+    "title": "两倍高，只差十？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 38.6,
+    "durationFrames": 1158,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "statement",
+      "purpose": "opening",
+      "narration": "只看这两根柱子，右边看起来有左边的两倍高，对吧？",
+      "durationFrames": 153,
+      "shot": {
+        "id": "editorial-explainer",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "section",
+            "answer",
+            "note",
+            "chart0"
+          ],
+          "metrics": [
+            "chart0-a",
+            "chart0-b"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 132,
+            "y": 255,
+            "width": 740,
+            "height": 151,
+            "kind": "text",
+            "fontSize": 82,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "section": {
+            "x": 138,
+            "y": 165,
+            "width": 600,
+            "height": 58,
+            "kind": "text",
+            "fontSize": 34,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 130,
+            "y": 455,
+            "width": 740,
+            "height": 204,
+            "kind": "text",
+            "fontSize": 77,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "settle"
+          },
+          "note": {
+            "x": 138,
+            "y": 666,
+            "width": 720,
+            "height": 153,
+            "kind": "text",
+            "fontSize": 42,
+            "weight": "bold",
+            "color": "muted",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "chart0": {
+            "kind": "chart",
+            "x": 920,
+            "y": 112,
+            "width": 874,
+            "height": 734,
+            "fontSize": 36,
+            "bodySize": 28,
+            "axisWidth": 130,
+            "valueSize": 56,
+            "weight": "bold"
+          }
+        },
+        "composition": "opening",
+        "charts": {
+          "chart0": {
+            "metrics": [
+              "chart0-a",
+              "chart0-b"
+            ],
+            "accent": "chart0-b",
+            "domain": {
+              "min": 80,
+              "max": 110
+            },
+            "measure": "difference"
+          }
+        },
+        "rules": []
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "右边翻倍了？"
+        },
+        {
+          "type": "node",
+          "id": "section",
+          "label": "读图练习    /    01"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "真的多了一倍？"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "先比较两根柱子的长度"
+        },
+        {
+          "id": "chart0",
+          "type": "node",
+          "label": "示意数据",
+          "text": "截断的数轴，起点为 80"
+        },
+        {
+          "id": "chart0-a",
+          "type": "metric",
+          "label": "A",
+          "value": 90
+        },
+        {
+          "id": "chart0-b",
+          "type": "metric",
+          "label": "B",
+          "value": 100
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "section-reveal",
+          "target": "section",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "chart0-reveal",
+          "target": "chart0",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "chart0-a-reveal",
+          "target": "chart0-a",
+          "action": "reveal",
+          "start": 11,
+          "duration": 24
+        },
+        {
+          "id": "chart0-b-reveal",
+          "target": "chart0-b",
+          "action": "reveal",
+          "start": 26,
+          "duration": 24
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 49,
+          "duration": 14
+        },
+        {
+          "id": "measure",
+          "target": "chart0",
+          "action": "highlight",
+          "start": 59,
+          "duration": 24
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 98,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "compare",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "先看两根柱子依次升起，再以标尺连出柱顶高度差"
+      },
+      "title": "右边翻倍了？",
+      "primaryClaim": "从八十开始时右柱的可见长度是左柱两倍"
+    },
+    {
+      "id": "clue",
+      "template": "metric-grid",
+      "purpose": "evidence",
+      "narration": "可你看柱顶的数字。左边是九十，右边是一百。怎么只差十呢？",
+      "durationFrames": 180,
+      "shot": {
+        "id": "editorial-explainer",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "section",
+            "chart0",
+            "first",
+            "second",
+            "minus",
+            "equal",
+            "diff"
+          ],
+          "metrics": [
+            "chart0-a",
+            "chart0-b"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 132,
+            "y": 319,
+            "width": 740,
+            "height": 151,
+            "kind": "text",
+            "fontSize": 82,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "section": {
+            "x": 138,
+            "y": 229,
+            "width": 600,
+            "height": 58,
+            "kind": "text",
+            "fontSize": 34,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "chart0": {
+            "kind": "chart",
+            "x": 920,
+            "y": 112,
+            "width": 874,
+            "height": 734,
+            "fontSize": 36,
+            "bodySize": 28,
+            "axisWidth": 130,
+            "valueSize": 56,
+            "weight": "bold",
+            "carry": {
+              "x": 920,
+              "y": 112,
+              "width": 874,
+              "height": 734
+            }
+          },
+          "first": {
+            "kind": "text",
+            "x": 453,
+            "y": 598,
+            "width": 144,
+            "height": 134,
+            "align": "center",
+            "fontSize": 92,
+            "weight": "bold",
+            "color": "ink",
+            "flyFrom": "chart0-a"
+          },
+          "second": {
+            "kind": "text",
+            "x": 120,
+            "y": 598,
+            "width": 188,
+            "height": 134,
+            "align": "center",
+            "fontSize": 92,
+            "weight": "bold",
+            "color": "accent",
+            "flyFrom": "chart0-b"
+          },
+          "minus": {
+            "kind": "text",
+            "x": 325,
+            "y": 598,
+            "width": 86,
+            "height": 134,
+            "align": "center",
+            "fontSize": 92,
+            "weight": "bold",
+            "color": "ink",
+            "entrance": "settle"
+          },
+          "equal": {
+            "kind": "text",
+            "x": 602,
+            "y": 598,
+            "width": 86,
+            "height": 134,
+            "align": "center",
+            "fontSize": 92,
+            "weight": "bold",
+            "color": "ink",
+            "entrance": "settle"
+          },
+          "diff": {
+            "kind": "text",
+            "x": 694,
+            "y": 598,
+            "width": 149,
+            "height": 134,
+            "align": "center",
+            "fontSize": 92,
+            "weight": "bold",
+            "color": "accent",
+            "entrance": "settle"
+          }
+        },
+        "composition": "source",
+        "charts": {
+          "chart0": {
+            "metrics": [
+              "chart0-a",
+              "chart0-b"
+            ],
+            "accent": "chart0-b",
+            "domain": {
+              "min": 80,
+              "max": 110
+            },
+            "measure": "difference"
+          }
+        },
+        "rules": []
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "看柱顶的数"
+        },
+        {
+          "type": "node",
+          "id": "section",
+          "label": "读图练习    /    02"
+        },
+        {
+          "id": "chart0",
+          "type": "node",
+          "label": "示意数据",
+          "text": "截断的数轴，起点为 80"
+        },
+        {
+          "id": "chart0-a",
+          "type": "metric",
+          "label": "A",
+          "value": 90
+        },
+        {
+          "id": "chart0-b",
+          "type": "metric",
+          "label": "B",
+          "value": 100
+        },
+        {
+          "id": "first",
+          "type": "node",
+          "label": "90"
+        },
+        {
+          "id": "second",
+          "type": "node",
+          "label": "100"
+        },
+        {
+          "id": "minus",
+          "type": "node",
+          "label": "−"
+        },
+        {
+          "id": "equal",
+          "type": "node",
+          "label": "="
+        },
+        {
+          "id": "diff",
+          "type": "node",
+          "label": "10"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "section-reveal",
+          "target": "section",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "chart0-reveal",
+          "target": "chart0",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "chart0-a-reveal",
+          "target": "chart0-a",
+          "action": "reveal",
+          "start": 11,
+          "duration": 13
+        },
+        {
+          "id": "chart0-b-reveal",
+          "target": "chart0-b",
+          "action": "reveal",
+          "start": 14,
+          "duration": 13
+        },
+        {
+          "id": "measure",
+          "target": "chart0",
+          "action": "highlight",
+          "start": 29,
+          "duration": 26
+        },
+        {
+          "id": "first-in",
+          "target": "first",
+          "action": "reveal",
+          "start": 42,
+          "duration": 33
+        },
+        {
+          "id": "second-in",
+          "target": "second",
+          "action": "reveal",
+          "start": 83,
+          "duration": 33
+        },
+        {
+          "id": "minus-in",
+          "target": "minus",
+          "action": "reveal",
+          "start": 112,
+          "duration": 12
+        },
+        {
+          "id": "equal-in",
+          "target": "equal",
+          "action": "reveal",
+          "start": 118,
+          "duration": 14
+        },
+        {
+          "id": "diff-in",
+          "target": "diff",
+          "action": "reveal",
+          "start": 124,
+          "duration": 18
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "metric",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "原图留在右侧。柱顶数字随旁白飞入左侧算式，最后落下差值"
+      },
+      "title": "看柱顶的数",
+      "primaryClaim": "演示数值只相差十"
+    },
+    {
+      "id": "detail",
+      "template": "metric-grid",
+      "purpose": "evidence",
+      "narration": "秘密在左下角。刻度从八十开始，九十只露出十，一百露出二十。",
+      "durationFrames": 199,
+      "shot": {
+        "id": "editorial-explainer",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "section",
+            "answer",
+            "note",
+            "chart0"
+          ],
+          "metrics": [
+            "chart0-a",
+            "chart0-b"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 132,
+            "y": 255,
+            "width": 740,
+            "height": 151,
+            "kind": "text",
+            "fontSize": 82,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "section": {
+            "x": 138,
+            "y": 165,
+            "width": 600,
+            "height": 58,
+            "kind": "text",
+            "fontSize": 34,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 130,
+            "y": 455,
+            "width": 740,
+            "height": 204,
+            "kind": "text",
+            "fontSize": 77,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "underline": "从 80 开始",
+            "entrance": "rise"
+          },
+          "note": {
+            "x": 138,
+            "y": 666,
+            "width": 720,
+            "height": 153,
+            "kind": "text",
+            "fontSize": 42,
+            "weight": "bold",
+            "color": "muted",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "chart0": {
+            "kind": "chart",
+            "x": 920,
+            "y": 112,
+            "width": 874,
+            "height": 734,
+            "fontSize": 36,
+            "bodySize": 28,
+            "axisWidth": 130,
+            "valueSize": 56,
+            "weight": "bold",
+            "carry": {
+              "x": 920,
+              "y": 112,
+              "width": 874,
+              "height": 734
+            }
+          }
+        },
+        "composition": "compare",
+        "charts": {
+          "chart0": {
+            "metrics": [
+              "chart0-a",
+              "chart0-b"
+            ],
+            "accent": "chart0-b",
+            "domain": {
+              "min": 80,
+              "max": 110
+            },
+            "measure": "baseline"
+          }
+        },
+        "rules": []
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "起点藏在哪儿？"
+        },
+        {
+          "type": "node",
+          "id": "section",
+          "label": "读图练习    /    03"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "从 80 开始"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "90 − 80 = 10\n100 − 80 = 20"
+        },
+        {
+          "id": "chart0",
+          "type": "node",
+          "label": "示意数据",
+          "text": "截断的数轴，起点为 80"
+        },
+        {
+          "id": "chart0-a",
+          "type": "metric",
+          "label": "A",
+          "value": 90
+        },
+        {
+          "id": "chart0-b",
+          "type": "metric",
+          "label": "B",
+          "value": 100
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "section-reveal",
+          "target": "section",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "chart0-reveal",
+          "target": "chart0",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "chart0-a-reveal",
+          "target": "chart0-a",
+          "action": "reveal",
+          "start": 11,
+          "duration": 13
+        },
+        {
+          "id": "chart0-b-reveal",
+          "target": "chart0-b",
+          "action": "reveal",
+          "start": 14,
+          "duration": 13
+        },
+        {
+          "id": "measure",
+          "target": "chart0",
+          "action": "highlight",
+          "start": 27,
+          "duration": 28
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 46,
+          "duration": 14
+        },
+        {
+          "id": "answer-highlight",
+          "target": "answer",
+          "action": "highlight",
+          "start": 63,
+          "duration": 18
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 99,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "metric",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "圈出左下角的起点并沿基线扫过两根柱子，分解柱长"
+      },
+      "title": "起点藏在哪儿？",
+      "primaryClaim": "柱长由数值和轴的起点共同决定"
+    },
+    {
+      "id": "change",
+      "template": "statement",
+      "purpose": "evidence",
+      "narration": "现在把起点拉回到零。盯住柱顶的数字，九十和一百，都没变。",
+      "durationFrames": 183,
+      "shot": {
+        "id": "editorial-explainer",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "section",
+            "answer",
+            "note",
+            "chart0"
+          ],
+          "metrics": [
+            "chart0-a",
+            "chart0-b"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 132,
+            "y": 255,
+            "width": 740,
+            "height": 151,
+            "kind": "text",
+            "fontSize": 82,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "section": {
+            "x": 138,
+            "y": 165,
+            "width": 600,
+            "height": 58,
+            "kind": "text",
+            "fontSize": 34,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 130,
+            "y": 455,
+            "width": 740,
+            "height": 204,
+            "kind": "text",
+            "fontSize": 77,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "note": {
+            "x": 138,
+            "y": 666,
+            "width": 720,
+            "height": 153,
+            "kind": "text",
+            "fontSize": 42,
+            "weight": "bold",
+            "color": "muted",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "chart0": {
+            "kind": "chart",
+            "x": 920,
+            "y": 112,
+            "width": 874,
+            "height": 734,
+            "fontSize": 36,
+            "bodySize": 28,
+            "axisWidth": 130,
+            "valueSize": 56,
+            "weight": "bold",
+            "carry": {
+              "x": 920,
+              "y": 112,
+              "width": 874,
+              "height": 734
+            }
+          }
+        },
+        "composition": "rescale",
+        "charts": {
+          "chart0": {
+            "metrics": [
+              "chart0-a",
+              "chart0-b"
+            ],
+            "accent": "chart0-b",
+            "domain": {
+              "min": 80,
+              "max": 110
+            },
+            "rescale": {
+              "trigger": "axis",
+              "domain": {
+                "min": 0,
+                "max": 110
+              },
+              "pace": "screen"
+            }
+          }
+        },
+        "rules": []
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "把起点拉回零"
+        },
+        {
+          "type": "node",
+          "id": "section",
+          "label": "读图练习    /    04"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "数值不变"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "只改刻度，不改数据"
+        },
+        {
+          "id": "chart0",
+          "type": "node",
+          "label": "示意数据",
+          "text": "只改起点，数值保持不变"
+        },
+        {
+          "id": "chart0-a",
+          "type": "metric",
+          "label": "A",
+          "value": 90
+        },
+        {
+          "id": "chart0-b",
+          "type": "metric",
+          "label": "B",
+          "value": 100
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "section-reveal",
+          "target": "section",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "chart0-reveal",
+          "target": "chart0",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "chart0-a-reveal",
+          "target": "chart0-a",
+          "action": "reveal",
+          "start": 11,
+          "duration": 13
+        },
+        {
+          "id": "chart0-b-reveal",
+          "target": "chart0-b",
+          "action": "reveal",
+          "start": 14,
+          "duration": 13
+        },
+        {
+          "id": "axis",
+          "target": "chart0",
+          "action": "focus",
+          "start": 27,
+          "duration": 112
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 67,
+          "duration": 14
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 112,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "change",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "保持柱顶数字，按屏幕上的距离平滑移动柱顶，纵轴还原至零"
+      },
+      "title": "把起点拉回零",
+      "primaryClaim": "补回零点后数值不变"
+    },
+    {
+      "id": "result",
+      "template": "statement",
+      "purpose": "evidence",
+      "narration": "把两张图摆在一起看。同一组数，换了个起点，看起来就差这么多。",
+      "durationFrames": 199,
+      "shot": {
+        "id": "editorial-explainer",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "chart0",
+            "chart1"
+          ],
+          "metrics": [
+            "chart0-a",
+            "chart0-b",
+            "chart1-a",
+            "chart1-b"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 124,
+            "y": 104,
+            "width": 1620,
+            "height": 128,
+            "kind": "text",
+            "fontSize": 70,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "chart0": {
+            "kind": "chart",
+            "x": 980,
+            "y": 244,
+            "width": 814,
+            "height": 600,
+            "fontSize": 36,
+            "bodySize": 28,
+            "axisWidth": 130,
+            "valueSize": 56,
+            "weight": "bold",
+            "carry": {
+              "x": 920,
+              "y": 112,
+              "width": 874,
+              "height": 734
+            }
+          },
+          "chart1": {
+            "kind": "chart",
+            "x": 120,
+            "y": 244,
+            "width": 814,
+            "height": 600,
+            "fontSize": 36,
+            "bodySize": 28,
+            "axisWidth": 130,
+            "valueSize": 56,
+            "weight": "bold"
+          }
+        },
+        "composition": "compare",
+        "charts": {
+          "chart0": {
+            "metrics": [
+              "chart0-a",
+              "chart0-b"
+            ],
+            "accent": "chart0-b",
+            "domain": {
+              "min": 0,
+              "max": 110
+            },
+            "unitRows": true
+          },
+          "chart1": {
+            "metrics": [
+              "chart1-a",
+              "chart1-b"
+            ],
+            "accent": "chart1-b",
+            "domain": {
+              "min": 80,
+              "max": 110
+            }
+          }
+        },
+        "rules": []
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "同一组数，两把尺"
+        },
+        {
+          "id": "chart0",
+          "type": "node",
+          "label": "从零开始",
+          "text": "完整数轴，起点为 0"
+        },
+        {
+          "id": "chart0-a",
+          "type": "metric",
+          "label": "A",
+          "value": 90
+        },
+        {
+          "id": "chart0-b",
+          "type": "metric",
+          "label": "B",
+          "value": 100
+        },
+        {
+          "id": "chart1",
+          "type": "node",
+          "label": "截到 80",
+          "text": "截断的数轴，起点为 80"
+        },
+        {
+          "id": "chart1-a",
+          "type": "metric",
+          "label": "A",
+          "value": 90
+        },
+        {
+          "id": "chart1-b",
+          "type": "metric",
+          "label": "B",
+          "value": 100
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "chart0-reveal",
+          "target": "chart0",
+          "action": "reveal",
+          "start": 0,
+          "duration": 32
+        },
+        {
+          "id": "chart1-reveal",
+          "target": "chart1",
+          "action": "reveal",
+          "start": 25,
+          "duration": 15
+        },
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 29,
+          "duration": 20
+        },
+        {
+          "id": "chart0-a-reveal",
+          "target": "chart0-a",
+          "action": "reveal",
+          "start": 33,
+          "duration": 9
+        },
+        {
+          "id": "chart0-b-reveal",
+          "target": "chart0-b",
+          "action": "reveal",
+          "start": 36,
+          "duration": 9
+        },
+        {
+          "id": "chart1-a-reveal",
+          "target": "chart1-a",
+          "action": "reveal",
+          "start": 45,
+          "duration": 21
+        },
+        {
+          "id": "chart1-b-reveal",
+          "target": "chart1-b",
+          "action": "reveal",
+          "start": 52,
+          "duration": 21
+        },
+        {
+          "id": "split-units",
+          "target": "chart0",
+          "action": "highlight",
+          "start": 107,
+          "duration": 54
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "compare",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "两把尺并列，零起点的两根柱子分成每行十个点。上方一排标出新增的十个单位"
+      },
+      "title": "同一组数，两把尺",
+      "primaryClaim": "同样数值的两种视觉印象"
+    },
+    {
+      "id": "ending",
+      "template": "metric-grid",
+      "purpose": "closing",
+      "narration": "从九十到一百，实际增加了大约百分之十一。下次看柱状图，先看它从哪儿开始。",
+      "durationFrames": 244,
+      "shot": {
+        "id": "odometer-roll",
+        "version": "1.2.0",
+        "slots": {
+          "metric": "metric"
+        },
+        "growthDots": {
+          "base": 90,
+          "total": 100,
+          "fromChart": "chart0"
+        }
+      },
+      "layers": [
+        {
+          "id": "metric",
+          "type": "metric",
+          "value": "11.1",
+          "label": "相对增幅",
+          "text": "(100 − 90) ÷ 90 ≈ 11.1%"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "metric-enter",
+          "target": "metric",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "metric-count",
+          "target": "metric",
+          "action": "count",
+          "start": 41,
+          "duration": 70
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "metric",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "保留总量的十行点阵，提起额外的一排，滚动数字锁定相对增幅",
+        "unit": "%"
+      },
+      "title": "实际多了多少？",
+      "primaryClaim": "相对九十的增幅约为百分之十一"
+    }
+  ]
+}

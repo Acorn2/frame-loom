@@ -1,3 +1,4 @@
+import {checkContinuity} from './choreography';
 import {isImageLedShot} from './image-led/schema';
 import {imageLedAllowed, validateImageLed} from './image-led/validate';
 import {isEditorialShot} from './editorial/schema';
@@ -48,6 +49,7 @@ export function compileShot(scene: StoryboardScene, context: ShotContext): ShotP
   const recipe = resolveShot(shot.id, shot.version);
   const fail = (message: string): never => {throw new Error(`${scene.id} (${shot.id}): ${message}`);};
   const {fps, width, height, style} = context;
+  if ('motionDetail' in shot && shot.motionDetail && shot.id === 'row-embed' && (shot.version !== '1.2.0' || !shot.treatment)) fail('便签连续动作需要当前配方及胶带处理。');
   const layout = width < height ? 'portrait' : 'landscape';
   if (!recipe.styles.includes(style.id) || (shot.id !== 'semantic-default' && style.version !== '1.0.0')) fail('未支持的风格或精确版本。');
   if (!compatibleCanvases(recipe, style.id).includes(layout)) fail(`尚未支持 ${layout}。`);
@@ -216,6 +218,37 @@ export function compileShot(scene: StoryboardScene, context: ShotContext): ShotP
     {id: `${beat.id}-mid`, frame: Math.floor(beat.start + beat.duration / 2)},
     {id: `${beat.id}-complete`, frame: endOf(beat)}
   ]);
+  if (isImageLedShot(shot)) {
+    for (const focus of shot.focus) {
+      const parts = shot.elements[focus.target]?.parts;
+      if (!parts) continue;
+      const beat = actions.find(b => b.id === focus.trigger)!;
+      const steps = 4 * Math.max(...parts.map(part => part.cycles));
+      for (let i = 1; i < steps; i++) checkpoints.push({id: beat.id + '-part-' + i, frame: Math.round(beat.start + beat.duration * i / steps)});
+    }
+  }
+  if ('motionDetail' in shot && shot.motionDetail) {
+    // Include peak motion and contact, which can be absent from the
+    // default middle/end samples. Keep full-frame review deterministic.
+    if (shot.id === 'product-showcase' || isImageLedShot(shot)) {
+      for (const focus of shot.focus) {
+        const beat = actions.find(b => b.id === focus.trigger)!;
+        const stages = 'pointer' in focus && focus.pointer ? [.25, .71, .89] : [.25, .75];
+        for (const t of stages) checkpoints.push({id: beat.id + '-motion-' + Math.round(100 * t), frame: beat.start + Math.round(t * beat.duration)});
+      }
+    } else if (shot.id === 'whiteboard-board') {
+      const sorted = [...actions].sort((a, b) => a.start - b.start);
+      for (const [i, beat] of sorted.entries()) {
+        const prev = sorted[i - 1];
+        if (prev && beat.start - endOf(prev) >= 2 && beat.start - endOf(prev) <= 1.6 * fps)
+          checkpoints.push({id: beat.id + '-travel', frame: Math.floor((beat.start + endOf(prev)) / 2)});
+      }
+    } else if (shot.id === 'scroll-brake' || shot.id === 'document-write' || shot.id === 'row-embed') {
+      for (const beat of actions.filter(b => b.action === 'highlight' || b.action === 'tape')) {
+        checkpoints.push({id: beat.id + '-contact', frame: beat.start}, {id: beat.id + '-release', frame: endOf(beat) - 1});
+      }
+    }
+  }
   if (textTiming) {
     if (!scene.transitionIn) checkpoints.push({id: 'title-mid', frame: Math.floor(textTiming.duration / 2)}, {id: 'title-complete', frame: textTiming.duration});
     checkpoints.push({id: 'claim-mid', frame: textTiming.claimStart + Math.floor(textTiming.duration / 2)}, {id: 'claim-complete', frame: textTiming.claimStart + textTiming.duration});
@@ -231,7 +264,9 @@ export function compileShot(scene: StoryboardScene, context: ShotContext): ShotP
   if (shot.id === 'odometer-roll') {
     const beat = actions.find((item) => item.action === 'count')!;
     const digits = String(get(shot.slots.metric).value).replace(/\D/g, '').length;
-    for (let i = 0; i < digits; i++) checkpoints.push({id: `digit-${i}-locked`, frame: Math.ceil(beat.start + beat.duration * (.6 + .4 * i / Math.max(1, digits - 1)))});
+    if (shot.growthDots?.sourceBar) checkpoints.push({id: 'dots-origin', frame: 0});
+    const first = shot.growthDots?.sourceBar ? .72 : .6;
+    for (let i = 0; i < digits; i++) checkpoints.push({id: `digit-${i}-locked`, frame: Math.ceil(beat.start + beat.duration * (first + (1 - first) * i / Math.max(1, digits - 1)))});
   }
   if (visual.mediaFocus) checkpoints.push({id: 'media-focus-complete', frame: visual.mediaFocus.start + visual.mediaFocus.duration});
   if (shot.id === 'unit-dot-regroup') {
@@ -249,6 +284,7 @@ export function compileStoryboardShots(storyboard: Storyboard): ShotPlan[] {
   assertStoryboardShotSelection(storyboard);
   validateChapterTransitions(storyboard);
   return getSceneTimeline(storyboard).map(({scene, overlapOutFrames}, index, timeline) => {
+    checkContinuity(scene, timeline[index - 1]?.scene);
     const plan = compileShot(scene, {...storyboard.project, style: storyboard.style, overlapOutFrames});
     if (scene.transitionIn && ['overlap-blinds', 'overlap-push-stack', 'overlap-line-carry', 'overlap-ink', 'overlap-barn-door'].includes(scene.transitionIn.type)) plan.checkpoints.push({id: 'chapter-in-mid', frame: Math.floor(scene.transitionIn.durationFrames / 2)}, {id: 'chapter-in-complete', frame: scene.transitionIn.durationFrames});
     if (['overlap-blinds', 'overlap-push-stack', 'overlap-line-carry', 'overlap-ink', 'overlap-barn-door'].includes(timeline[index + 1]?.scene.transitionIn?.type ?? '')) plan.checkpoints.push({id: 'chapter-out-mid', frame: scene.durationFrames - Math.floor(overlapOutFrames / 2)});

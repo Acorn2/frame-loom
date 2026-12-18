@@ -42,6 +42,10 @@ jobs:
           npm run render:storyboard -- examples/creator-production-pilot/storyboard.json .tmp/quick-start/preview-silent.mp4 --mode fast
           npm run inspect:output -- .tmp/quick-start/preview-silent.mp4 examples/creator-production-pilot/storyboard.json
           npm run qa:storyboard -- examples/creator-production-pilot/storyboard.json .tmp/quick-start/preview-silent.mp4 .tmp/quick-start/review --mode fast
+          npm run validate:storyboard -- examples/visual-stories/search/storyboard.json --mode fast
+          npm run validate:assets -- examples/visual-stories/search/storyboard.json
+          npm run render:storyboard -- examples/visual-stories/search/storyboard.json .tmp/quick-start/search.mp4 --mode fast
+          npm run inspect:output -- .tmp/quick-start/search.mp4 examples/visual-stories/search/storyboard.json
       - run: npm run render:storyboard -- examples/article-video/storyboard.json /tmp/frame-loom-ci.mp4 --mode fast
       - run: npm run qa:storyboard -- examples/article-video/storyboard.json /tmp/frame-loom-ci.mp4 /tmp/frame-loom-ci-review --mode fast
       - run: npm run render:storyboard -- examples/semantic-visuals/storyboard.json /tmp/frame-loom-semantic-ci.mp4 --mode fast

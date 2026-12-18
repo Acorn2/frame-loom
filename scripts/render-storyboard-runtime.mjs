@@ -6,6 +6,7 @@ import {bundle} from '@remotion/bundler';
 import {getCompositions, renderMedia} from '@remotion/renderer';
 import {loadAudioRuntime} from './lib/audio-runtime.mjs';
 import {MotionPackSchema, StylePackSchema} from '../src/schemas/style-pack.ts';
+import {StoryboardSchema} from '../src/schemas/storyboard.ts';
 import {createStyleTokens} from '../src/styles/style-loader.ts';
 import {inspectOutput} from './inspect-output.mjs';
 import {checkAssetInput, checkAudioInput, checkStoryboardInput, checkVisualInput} from './lib/preflight.mjs';
@@ -115,6 +116,10 @@ const issues = checkStoryboardInput(storyboard, {storyboardPath: resolvedInput, 
 const errors = issues.filter((item) => item.severity === 'error');
 for (const item of issues) console[item.severity === 'error' ? 'error' : 'warn'](`${item.severity.toUpperCase()} ${item.path}: ${item.message}`);
 if (errors.length > 0) process.exit(1);
+// Keep the edit guard on the original JSON. Render the same default values as
+// the production lock, cover and layout QA, even for hand-written storyboards.
+const originalHash = hashValue(storyboard);
+if (storyboard.schemaVersion === '2.4') storyboard = StoryboardSchema.parse(storyboard);
 const assetIssues = checkAssetInput(resolvedInput);
 for (const item of assetIssues) console.error(`ERROR assets: ${item}`);
 if (assetIssues.length > 0) process.exit(1);
@@ -226,7 +231,7 @@ await renderToVerifiedOutput({
     const layoutQa = layout.finish();
     if (layoutQa) inputProps.renderProfile.layoutQa = layoutQa;
     inspectOutput(stagedVideo, storyboard, {expectAudio: hasAudio});
-    if (hashValue(JSON.parse(fs.readFileSync(resolvedInput, 'utf8'))) !== hashValue(storyboard)) throw new Error('分镜在渲染期间变化，未发布候选视频。');
+    if (hashValue(JSON.parse(fs.readFileSync(resolvedInput, 'utf8'))) !== originalHash) throw new Error('分镜在渲染期间变化，未发布候选视频。');
     if (hashValue(hydrateStoryboardAssets(storyboard)) !== hashValue(hydratedStoryboard)) throw new Error('素材在渲染期间变化，未发布候选视频。');
     if (hashValue(loadAudioRuntime(audioConfigPath, audioTiming) ?? null) !== hashValue(audioRuntime ?? null)) throw new Error('音频或字幕在渲染期间变化，未发布候选视频。');
     if (productionLock && resolveProductionLock(storyboard, projectRoot, path.dirname(resolvedInput)).lock.hash !== productionLock.hash) throw new Error('输入或渲染实现已在渲染期间变化，未发布候选视频。');

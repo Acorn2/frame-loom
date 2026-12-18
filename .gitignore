@@ -38,6 +38,13 @@ docs/
 projects/
 mydoc/
 vibe_images
+examples/style-motion/previews/*.png.render.json
+examples/template-families/previews/whiteboard-original.png.render.json
+!examples/content-planning/rain/preview.mp4
+!examples/content-planning/sunlight/preview.mp4
+!examples/style-motion/previews/signal.mp4
+!examples/style-motion/previews/archive-grid.mp4
+!examples/style-motion/previews/scatterbrain.mp4
 !examples/scenario-directions/previews/mechanism.mp4
 !examples/scenario-directions/previews/product.mp4
 

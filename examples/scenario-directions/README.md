@@ -10,9 +10,9 @@
 
 机制内容来自 FrameLoom 的公开审片与返工流程。时间码和场景编号为示意，不是实测生产记录。产品使用真实配方库截图，界面为素材捕获时版本；来源与字节指纹见[捕获记录](../shot-recipes/product-showcase/capture-sources.json)，显示媒体见[素材登记](../shot-recipes/product-showcase/asset-manifest.json)。字体沿用仓库受控的思源黑体与 SIL OFL 许可。
 
-两项配方目录中的 `source.md`、`script.md` 和 `storyboard.json` 是公开配方夹具。新用户生产仍通过 Skill 初始化项目并编写版本化逐场计划，不能把夹具直接当作任意材料的完整成片。
+三项目录中的 `source.md`、`script.md` 和 `storyboard.json` 是公开配方夹具。新用户生产仍通过 Skill 初始化项目并编写版本化逐场计划，不能把夹具直接当作任意材料的完整成片。
 
-通过 `npm run preview:directions` 复现，见[配方指南](../../references/direction-recipes.md)。自动 QA 和完整播放检查结果另见[接入记录](../../references/scenario-directions-integration.md)；样片没有人工交付批准。
+运行 `npm run preview:directions` 生成候选，追加 `-- --force` 会更新本地样片与封面。[样片编排](../style-motion/compose.mjs)在上表的原始分镜上补充点阵、基线标记和截图指针目标，随后运行[动作编排器](../../references/motion-planning.md)。[配方指南](../../references/direction-recipes.md)介绍输入要求。[历史接入记录](../../references/scenario-directions-integration.md)只对应当时的样片。
 
 方法参考 PPT Master 的蓝图、产品发布与语义动画规范。FrameLoom 的图形和代码原创，不复制其模板、图标、图片或字体；上游链接与许可记录在两项配方的 `provenance.json`。
 

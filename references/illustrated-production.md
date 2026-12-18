@@ -23,7 +23,7 @@
 
 ## 素材计划 → 实际生成 → 登记
 
-1. 保留原始文档，建立主张与镜头映射。选择风格和全片字体，按内置镜头范围编排；不要用装饰图填满不需要插画的场景。
+1. 保留原始文档，建立主张与镜头映射。列出观众需要辨认的对象及不同阶段，在[逐场计划中关联主体图层](visual-stories.md)。全片至少一个生成主体是素材校验下限，每个关键变化仍需单独核对。选择风格和全片字体，按内置镜头范围编排。
 2. 按 illustration-plan.json 的 guideVersion 读取规范：声明 `2.0` 时为 `styles/<style>/illustration.v2.json`，未声明时为原 `styles/<style>/illustration.json`，按具体主张填写项目 `illustration-plan.json`。每项记录 `id`、`assets/<id>.png`、主体描述 `subject`、用途 `purpose`、原文位置或有理由的视觉转译 `sourceClaim`；需要连续角色时使用项目内参考图 `references`。图片中不要放正文、字幕、数值、箭头、商标或完整页面。
 3. `npm run prepare:illustrations -- projects/<project>` 生成提示词。此命令**只准备提示词，不执行生图**。空计划报错；不能把提示词文件当作素材生成完成。
 4. Agent 对每项**实际调用原生 imagegen**；透明主体设置透明背景，`guideVersion: "2.0"` 的情境叙事使用完整场景背景。参考图需先查看，再传入工具。若当前环境没有生图能力或调用失败，说明缺少的素材并停止依赖该素材的步骤；不能静默改用纯文字、网络图片或程序图冒充 AI 结果。

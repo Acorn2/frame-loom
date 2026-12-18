@@ -65,6 +65,38 @@
               "type": "string",
               "pattern": "\\S"
             }
+          },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "illustration",
+                  "screen",
+                  "interaction",
+                  "rescale"
+                ]
+              },
+              "subject": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "layers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              }
+            },
+            "required": [
+              "type",
+              "subject",
+              "layers"
+            ],
+            "additionalProperties": false
           }
         },
         "required": [

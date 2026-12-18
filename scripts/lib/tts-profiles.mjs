@@ -1,12 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import {TtsConfigSchema} from '../../src/schemas/tts-config.ts';
+import {SEED3_MODEL, TtsConfigSchema} from '../../src/schemas/tts-config.ts';
 
 // One credential selection rule for preflight and requests; named credentials never fall back.
 export function resolveDoubaoV3Auth(config) {
   const resourceId = (config.resourceIdEnv ? process.env[config.resourceIdEnv] : process.env.VOLC_TTS_RESOURCE_ID ?? process.env.DOUBAO_TTS_RESOURCE_ID)?.trim();
   const legacy = config.appIdEnv || config.accessTokenEnv;
   const apiKey = legacy ? undefined : (config.apiKeyEnv ? process.env[config.apiKeyEnv] : process.env.VOLC_TTS_API_KEY ?? process.env.DOUBAO_TTS_API_KEY)?.trim();
+  if (config.model === SEED3_MODEL) {
+    if (!apiKey) throw new Error('Seed TTS 3.0 缺少 API Key，请设置 ' + (config.apiKeyEnv ?? 'VOLC_TTS_API_KEY'));
+    return {headers: {'X-Api-Key': apiKey}};
+  }
   if (!resourceId) throw new Error('豆包 TTS v3 需要 API key 和 resource id，或 App ID + Access Token 和 resource id；请设置对应环境变量。');
   if (config.instructions && resourceId !== 'seed-tts-2.0') throw new Error('豆包顶层 instructions 当前只接入 seed-tts-2.0 官方音色；请核对资源 ID，不能用于 1.0 或未经确认的复刻模型。');
   if (apiKey) return {resourceId, headers: {'X-Api-Key': apiKey}};
@@ -26,7 +30,7 @@ export function resolveTtsVoiceType(config) {
 
 // Only non-secret environment choices affect the generated voice and reuse identity.
 export function ttsEnvironmentSettings(config) {
-  return {voiceType: resolveTtsVoiceType(config), ...(config.provider === 'doubao' ? {
+  return {voiceType: resolveTtsVoiceType(config), ...(config.provider === 'doubao' && config.model !== SEED3_MODEL ? {
     endpoint: config.endpoint ?? process.env.VOLC_TTS_ENDPOINT ?? process.env.DOUBAO_TTS_ENDPOINT,
     resourceId: config.resourceIdEnv ? process.env[config.resourceIdEnv] : process.env.VOLC_TTS_RESOURCE_ID ?? process.env.DOUBAO_TTS_RESOURCE_ID
   } : {})};
@@ -52,7 +56,9 @@ export function inspectTtsProfile(filePath, id = path.basename(filePath, '.json'
   try { summary.voiceType = resolveTtsVoiceType(config); }
   catch { summary.issues.push(`缺少音色环境变量 ${config.voiceTypeEnv}。`); }
   const missing = (name) => { if (!process.env[name]?.trim()) summary.issues.push(`缺少环境变量 ${name}。`); };
-  if (config.provider === 'doubao') {
+  if (config.provider === 'doubao' && config.model === SEED3_MODEL) {
+    try { resolveDoubaoV3Auth(config); } catch (error) { summary.issues.push(error.message); }
+  } else if (config.provider === 'doubao') {
     const endpoint = config.endpoint ?? process.env.VOLC_TTS_ENDPOINT ?? process.env.DOUBAO_TTS_ENDPOINT;
     if (!endpoint) summary.issues.push('缺少 endpoint 或 VOLC_TTS_ENDPOINT。');
     else if (!TtsConfigSchema.safeParse({...config, endpoint}).success) summary.issues.push('endpoint 必须使用服务商官方 HTTPS 域名。');

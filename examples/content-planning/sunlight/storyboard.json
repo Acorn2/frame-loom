@@ -1,0 +1,541 @@
+{
+  "schemaVersion": "2.4",
+  "style": {
+    "id": "scatterbrain",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "lxgw-wenkai",
+    "version": "1.522"
+  },
+  "palette": {
+    "schemaVersion": "1.1",
+    "colors": {
+      "accent": "#f6d84a",
+      "accentAlt": "#245ea8",
+      "lightBackground": "#f6f7fa",
+      "darkBackground": "#192330",
+      "surface": "#fff3b0",
+      "ink": "#202530",
+      "muted": "#515560",
+      "captionInk": "#245ea8"
+    },
+    "source": "custom",
+    "referenceAssets": []
+  },
+  "shotRecipes": [
+    {
+      "id": "paper-title",
+      "version": "1.2.0"
+    },
+    {
+      "id": "card-stack",
+      "version": "1.2.0"
+    },
+    {
+      "id": "row-embed",
+      "version": "1.2.0"
+    },
+    {
+      "id": "list-reveal",
+      "version": "1.2.0"
+    },
+    {
+      "id": "split-text-stagger",
+      "version": "1.2.0"
+    }
+  ],
+  "layoutPolicy": "content-first-v1",
+  "project": {
+    "title": "到了傍晚，怎么找回早上的阳光？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 40.8,
+    "durationFrames": 1224,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "template": "statement",
+      "purpose": "opening",
+      "title": "到了傍晚，怎么找回早上的阳光？",
+      "primaryClaim": "到了傍晚，还能找出清晨的光落在哪儿吗？",
+      "visual": {
+        "kind": "statement",
+        "explanation": "分两行给出傍晚和早晨的时间差。",
+        "representation": "diagram",
+        "source": "窗台观察示例 · 窗台上哪儿最亮？"
+      },
+      "shot": {
+        "id": "paper-title",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1"
+        }
+      },
+      "narration": "到了傍晚，怎么找回早上落在窗台上的那片阳光？",
+      "durationFrames": 162,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "到了傍晚，"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "怎么找回早上的阳光？"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 10,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 32,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-0-0",
+          "text": "到了傍晚",
+          "start": 0,
+          "end": 32.09756097560975
+        },
+        {
+          "id": "caption-0-1",
+          "text": "怎么找回早上落在窗台上的那片阳光？",
+          "start": 32.09756097560975,
+          "end": 162
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "template": "statement",
+      "purpose": "process",
+      "title": "留下一圈铅笔印",
+      "primaryClaim": "给光斑画个轮廓，记下时间。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "让盆栽、白纸、铅笔和时间依次出现。",
+        "representation": "diagram",
+        "source": "窗台观察示例 · 给阳光腾个地方、把光留在纸上"
+      },
+      "shot": {
+        "id": "card-stack",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2",
+            "i3"
+          ]
+        }
+      },
+      "narration": "把小盆栽挪开，铺好白纸。用铅笔沿着光斑描一圈，在旁边写上时间。",
+      "durationFrames": 234,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "text": "先挪到一旁",
+          "label": "小盆栽"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "text": "铺在窗台上",
+          "label": "白纸"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "text": "描出轮廓",
+          "label": "铅笔"
+        },
+        {
+          "id": "i3",
+          "type": "card",
+          "text": "写在轮廓旁边",
+          "label": "时间"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 37,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 80,
+          "duration": 18
+        },
+        {
+          "id": "i3-enter",
+          "target": "i3",
+          "action": "enter",
+          "start": 148,
+          "duration": 18
+        },
+        {
+          "id": "i0-focus",
+          "target": "i0",
+          "action": "focus",
+          "start": 176,
+          "duration": 26
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-scene-2-0",
+          "text": "把小盆栽挪开",
+          "start": 0,
+          "end": 38
+        },
+        {
+          "id": "caption-scene-2-1",
+          "text": "铺好白纸",
+          "start": 38,
+          "end": 81
+        },
+        {
+          "id": "caption-scene-2-2",
+          "text": "用铅笔沿着光斑描一圈",
+          "start": 81,
+          "end": 156
+        },
+        {
+          "id": "caption-scene-2-3",
+          "text": "在旁边写上时间",
+          "start": 156,
+          "end": 234
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "template": "statement",
+      "purpose": "process",
+      "title": "同一扇窗，三个时刻 · 示例",
+      "primaryClaim": "比一比三次记录，光斑有什么变化？",
+      "visual": {
+        "kind": "statement",
+        "explanation": "并排贴出三个时刻的记录，分别标明位置或形状。",
+        "representation": "diagram",
+        "source": "窗台观察示例 · 同一扇窗，三个时刻"
+      },
+      "shot": {
+        "id": "row-embed",
+        "motionDetail": "continuous-v1",
+        "version": "1.2.0",
+        "treatment": "masking-tape",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2"
+          ]
+        }
+      },
+      "narration": "早上，光斑在左边。中午移到了中间。到了傍晚，只剩一条细缝。",
+      "durationFrames": 216,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "text": "光斑在左边",
+          "label": "早上"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "text": "光斑移到中间",
+          "label": "中午"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "text": "只剩一条细缝",
+          "label": "傍晚"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 4,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 66,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 134,
+          "duration": 18
+        },
+        {
+          "id": "i0-tape",
+          "target": "i0",
+          "action": "tape",
+          "start": 22,
+          "duration": 18
+        },
+        {
+          "id": "i1-tape",
+          "target": "i1",
+          "action": "tape",
+          "start": 84,
+          "duration": 18
+        },
+        {
+          "id": "i2-tape",
+          "target": "i2",
+          "action": "tape",
+          "start": 152,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-scene-3-0",
+          "text": "早上，光斑在左边",
+          "start": 0,
+          "end": 66
+        },
+        {
+          "id": "caption-scene-3-1",
+          "text": "中午移到了中间",
+          "start": 66,
+          "end": 134
+        },
+        {
+          "id": "caption-scene-3-2",
+          "text": "到了傍晚，只剩一条细缝",
+          "start": 134,
+          "end": 216
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "template": "statement",
+      "purpose": "process",
+      "title": "要是纸也挪了呢？",
+      "primaryClaim": "换纸时，怎样让两次记录对得上？",
+      "visual": {
+        "kind": "statement",
+        "explanation": "先点明纸的位置，再逐项列出换纸和叠纸的条件。",
+        "representation": "diagram",
+        "source": "窗台观察示例 · 把光留在纸上及对齐条件推演"
+      },
+      "shot": {
+        "id": "list-reveal",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2"
+          ]
+        }
+      },
+      "narration": "可要是纸也挪了呢？每次换纸，都得铺在同一个地方。再把几张纸叠起来，四角对齐。",
+      "durationFrames": 288,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "node",
+          "text": "光斑的位置还准吗？",
+          "label": "纸挪了？",
+          "glyph": "document"
+        },
+        {
+          "id": "i1",
+          "type": "node",
+          "text": "每次铺在原处",
+          "label": "换纸时",
+          "glyph": "document"
+        },
+        {
+          "id": "i2",
+          "type": "node",
+          "text": "让纸的四角对齐",
+          "label": "叠起来",
+          "glyph": "document"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 23
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 69,
+          "duration": 21
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 176,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-scene-4-0",
+          "text": "可要是纸也挪了呢？",
+          "start": 0,
+          "end": 69
+        },
+        {
+          "id": "caption-scene-4-1",
+          "text": "每次换纸，都得铺在同一个地方",
+          "start": 69,
+          "end": 176
+        },
+        {
+          "id": "caption-scene-4-2",
+          "text": "再把几张纸叠起来，四角对齐",
+          "start": 176,
+          "end": 288
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "template": "statement",
+      "purpose": "closing",
+      "title": "早上的光在左边，轮廓量不出亮度",
+      "primaryClaim": "纸上留下的是光斑的位置和形状。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "先指出清晨的位置，再点明轮廓无法说明亮度。",
+        "representation": "diagram",
+        "source": "窗台观察示例 · 同一扇窗，三个时刻及记录的局限"
+      },
+      "shot": {
+        "id": "split-text-stagger",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1"
+        }
+      },
+      "narration": "顺着纸上早晨那圈铅笔印，就能找到阳光落过的地方，在窗台左边。至于哪儿最亮，光看轮廓可看不出来。",
+      "durationFrames": 324,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "早上的光在左边，"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "轮廓量不出亮度"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 207,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 241,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-4-0",
+          "text": "顺着纸上早晨那圈铅笔印",
+          "start": 0,
+          "end": 83.06976744186048
+        },
+        {
+          "id": "caption-4-1",
+          "text": "就能找到阳光落过的地方，在窗台左边",
+          "start": 83.06976744186048,
+          "end": 207.27441860465115
+        },
+        {
+          "id": "caption-4-2",
+          "text": "至于哪儿最亮，光看轮廓可看不出来",
+          "start": 207.27441860465115,
+          "end": 324
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
+import {composeMotion} from './lib/compose-motion.mjs';
 import {readEpisode} from './lib/series.mjs';
 import {readCheckpoint} from './workflow-checkpoint.mjs';
 import {confirmBeforeRender, closeProducedPreviews} from './lib/preview-gate.mjs';
@@ -202,6 +203,7 @@ function parseStoryboard(storyboardPath) {
 export function promoteDraftStoryboard(draftValue) {
   const parsed = StoryboardSchema.parse(draftValue);
   if (parsed.project.status !== 'draft') return parsed;
+  if (parsed.motionPolicy) return composeMotion(parsed).board;
   return {
     ...parsed,
     project: {

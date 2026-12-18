@@ -1,0 +1,46 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "末班车去哪了？",
+      "kind": "statement",
+      "visualIntent": "先抛出末班车的疑问，再标出站牌时间",
+      "source": "城南线 · 虚构故事",
+      "estimatedSeconds": 3.6,
+      "takeaway": "站牌上写着十点，末班车怎么就开走了？",
+      "narration": "站牌上写着十点，末班车怎么就开走了？"
+    },
+    {
+      "id": "scene-2",
+      "title": "把线索放到一起",
+      "kind": "network",
+      "visualIntent": "四条线索汇入同一班车",
+      "source": "城南线 · 虚构故事",
+      "estimatedSeconds": 6,
+      "takeaway": "把车票、站牌、到站提醒和群里的照片放到一起看看。",
+      "narration": "把车票、站牌、到站提醒和群里的照片放到一起看看。"
+    },
+    {
+      "id": "scene-3",
+      "title": "群里漏看了一条通知",
+      "kind": "sequence",
+      "visualIntent": "滚动到周五，在新发车时间处停住",
+      "source": "城南线 · 虚构故事",
+      "estimatedSeconds": 6.9,
+      "takeaway": "往回翻，找到了！周五的通知说，末班车提前了半小时。",
+      "narration": "往回翻，找到了！周五的通知说，末班车提前了半小时。"
+    },
+    {
+      "id": "scene-4",
+      "title": "站牌还没换",
+      "kind": "metric",
+      "visualIntent": "把新旧发车时间放在计数器下方，滚动显示提前的分钟数",
+      "source": "城南线 · 虚构故事",
+      "estimatedSeconds": 5.3,
+      "takeaway": "原来站牌还没换。下次出门前，记得看看通知上的日期。",
+      "narration": "原来站牌还没换。下次出门前，记得看看通知上的日期。"
+    }
+  ]
+}

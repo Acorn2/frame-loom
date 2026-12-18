@@ -1,3 +1,5 @@
+import {contentBriefTemplate} from './content-review.mjs';
+import {motionProfile} from './lib/motion-profiles.mjs';
 import {loadSeries, endingScene, writeEpisode} from './lib/series.mjs';
 import {OUTPUT_PURPOSES} from './lib/output-purpose.mjs';
 import {emptyScenePlan, writeScenePlanDocuments} from './lib/scene-plan.mjs';
@@ -137,7 +139,7 @@ export function initProject(args = process.argv.slice(2), {now = new Date()} = {
   } else {
     populateProject(target, settings);
   }
-  if (videoTemplate || shotRecipes || bundle) console.log('先填写 scene-plan.json，再运行 export:scene-plan 生成讲稿和逐场审阅表。');
+  if (videoTemplate || shotRecipes || bundle) console.log('先在 content-brief.md 确定选题与依据，填写 scene-plan.json，再运行 export:scene-plan 生成讲稿和逐场审阅表。');
   console.log(`PROJECT INITIALIZED ${target}`);
   console.log(`Next: add a source document${inputMode === 'document-images' ? ' and list local images or user-provided URLs in visual-sources.md' : ''}, compare routes and gaps, map claims to shots, then use SKILL.md to complete the script and storyboard before running produce.`);
   return target;
@@ -161,7 +163,7 @@ function populateProject(target, {videoId, canvas, styleId, style, font, colorMo
   write(path.join(target, 'shot-map.md'), '# Claim → Shot Map\n\nUse stable claim and scene IDs. Record the exact source excerpt, then decide whether the shot explains a difference, order, relationship, change, measured value, or source material. The visual must make that relation visible; an icon beside a sentence is not enough. In document-images mode, name the visual and manifest asset IDs.\n\n| Claim ID | Claim | Source location / excerpt | Review state | Scene ID | Visual kind | What changes on screen | Visual / asset ID |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| C1 | [one claim] | [source path and exact excerpt] | needs-review | [scene-id] | [compare / sequence / network / change / metric / statement / media] | [visible difference, relation, or state change] | [document-derived diagram or sourced asset] |\n');
   if (videoTemplate || shotRecipes) write(path.join(target, 'shot-map.md'), `# Claim → Shot Map (2.4)\n\n${shotRecipes ? `Selected recipe pool: ${shotRecipes.map((shot) => `${shot.id}@${shot.version}`).join(', ')}. Choose per scene from this pool; do not force all recipes into the document or silently add a fallback.\n\n` : ''}| Scene | Source location / excerpt | Claim | Visual kind | Shot ID / exact version | Why this shot | Assets | Beat cues | Fallback reason |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n`);
   if (shotRecipes) fs.appendFileSync(path.join(target, 'production-brief.md'), `\n## Selected shot recipes\n\n- Style: ${style.id}@${style.version}\n- Recipe pool: ${shotRecipes.map((shot) => `${shot.id}@${shot.version}`).join(', ')}\n- Preset: ${videoTemplate?.id ?? 'custom style + recipe selection'}\n\nThe pool limits available recipes; the Agent selects, repeats and orders shots according to the source. Ask for a selection change if no chosen recipe fits.\n`);
-  write(path.join(target, 'content-brief.md'), '# Content Brief\n\n## Narrative order\n\n## Claims and evidence\n\nKeep detailed source-to-shot links in shot-map.md.\n\n## Visual targets and exclusions\n');
+  write(path.join(target, 'content-brief.md'), videoTemplate || shotRecipes || bundle ? contentBriefTemplate() : '# Content Brief\n\n## Narrative order\n\n## Claims and evidence\n\nKeep detailed source-to-shot links in shot-map.md.\n\n## Visual targets and exclusions\n');
   if (videoTemplate || shotRecipes || bundle) {
     const plan = emptyScenePlan();
     if (bundle) plan.scenes.push(endingScene(bundle.lock.series));
@@ -204,6 +206,7 @@ function populateProject(target, {videoId, canvas, styleId, style, font, colorMo
     ...(videoTemplate || shotRecipes ? {layoutPolicy: 'content-first-v1'} : {}),
     ...(videoTemplate ? {videoTemplate: {id: videoTemplate.id, version: videoTemplate.version}} : {}),
     ...(shotRecipes ? {shotRecipes} : {}),
+    ...(shotRecipes && motionProfile(style.id) ? {motionPolicy: 'style-directed-v1'} : {}),
     style: {id: style.id, version: style.version},
     font,
     project: {

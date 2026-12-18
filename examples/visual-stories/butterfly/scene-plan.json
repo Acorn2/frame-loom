@@ -1,0 +1,134 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "毛毛虫的翅膀从哪儿来？",
+      "kind": "compare",
+      "visualIntent": "并置幼虫与成蝶的外形",
+      "takeaway": "毛毛虫和蝴蝶是同一生命的不同阶段",
+      "source": "source.md",
+      "narration": "毛毛虫和蝴蝶，长得一点也不像。一条小虫，怎么就长出了翅膀？",
+      "estimatedSeconds": 6.5,
+      "assets": [
+        "assets/caterpillar.png",
+        "assets/butterfly.png"
+      ],
+      "evidence": {
+        "type": "illustration",
+        "subject": "并置幼虫与成蝶的外形",
+        "layers": [
+          "caterpillar",
+          "butterfly"
+        ]
+      }
+    },
+    {
+      "id": "clue",
+      "title": "叶子上的小圆点",
+      "kind": "statement",
+      "visualIntent": "叶片微动后推近到卵簇，圈出观察区域",
+      "takeaway": "卵里正在发育的是幼虫",
+      "source": "source.md",
+      "narration": "先看看叶子上这几颗小小的卵。每颗卵里，都藏着一只正在发育的幼虫。",
+      "estimatedSeconds": 7.233333333333333,
+      "assets": [
+        "assets/eggs-parts.svg"
+      ],
+      "evidence": {
+        "type": "illustration",
+        "subject": "叶片微动后推近到卵簇，圈出观察区域",
+        "layers": [
+          "eggs"
+        ]
+      }
+    },
+    {
+      "id": "detail",
+      "title": "毛毛虫的饭桌",
+      "kind": "statement",
+      "visualIntent": "幼虫各体节依次起伏，头部随之摆动，落定后标出食物",
+      "takeaway": "幼虫取食并长大",
+      "source": "source.md",
+      "narration": "孵出来的幼虫，就是毛毛虫。它可忙了，每天都要吃叶子，慢慢长大。",
+      "estimatedSeconds": 7.033333333333333,
+      "assets": [
+        "assets/caterpillar-parts.svg"
+      ],
+      "evidence": {
+        "type": "illustration",
+        "subject": "幼虫各体节依次起伏，头部随之摆动，落定后标出食物",
+        "layers": [
+          "caterpillar"
+        ]
+      }
+    },
+    {
+      "id": "change",
+      "title": "蛹里面发生了什么？",
+      "kind": "statement",
+      "visualIntent": "树枝保持固定，蛹绕悬挂点摆动，落定后讲解内部变化",
+      "takeaway": "幼虫化蛹后在内部变成成虫",
+      "source": "source.md",
+      "narration": "等它长得够大，就会化成蛹。外面看着没动静，里面却在慢慢变成蝴蝶。",
+      "estimatedSeconds": 7.1,
+      "assets": [
+        "assets/chrysalis-parts.svg"
+      ],
+      "evidence": {
+        "type": "illustration",
+        "subject": "树枝保持固定，蛹绕悬挂点摆动，落定后讲解内部变化",
+        "layers": [
+          "chrysalis"
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "title": "展开翅膀",
+      "kind": "statement",
+      "visualIntent": "双翼围绕胸部两侧对称振动，翅面展开后标出翼纹",
+      "takeaway": "成蝶能飞行和寻找配偶",
+      "source": "source.md",
+      "narration": "等成蝶从蛹里钻出来，展开翅膀，就能飞去寻找配偶了。",
+      "estimatedSeconds": 5.7,
+      "assets": [
+        "assets/butterfly-parts.svg"
+      ],
+      "evidence": {
+        "type": "illustration",
+        "subject": "双翼围绕胸部两侧对称振动，翅面展开后标出翼纹",
+        "layers": [
+          "butterfly"
+        ]
+      }
+    },
+    {
+      "id": "ending",
+      "title": "一片叶子上，新的生命又开始了",
+      "kind": "sequence",
+      "visualIntent": "成蝶继续振翅并缩回右侧，依次补齐卵、幼虫和蛹。四个阶段并列后点出雌蝶产卵",
+      "takeaway": "四个阶段组成循环",
+      "source": "source.md",
+      "narration": "从卵到幼虫，再到蛹和成蝶。等雌蝶在叶子上产下卵，新一轮的变化就开始了。",
+      "estimatedSeconds": 8,
+      "assets": [
+        "assets/eggs.png",
+        "assets/caterpillar.png",
+        "assets/chrysalis.png",
+        "assets/butterfly-parts.svg"
+      ],
+      "evidence": {
+        "type": "illustration",
+        "subject": "成蝶继续振翅并缩回右侧，依次补齐卵、幼虫和蛹。四个阶段并列后点出雌蝶产卵",
+        "layers": [
+          "eggs",
+          "caterpillar",
+          "chrysalis",
+          "butterfly"
+        ]
+      }
+    }
+  ]
+}

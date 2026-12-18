@@ -8,7 +8,7 @@ export function editorialAllowed(shot: Shot, beat: StoryboardBeat) {
   if (!isEditorialShot(shot)) return [];
   if (shot.slots.metrics.includes(beat.target)) return ['reveal'];
   const e = shot.elements[beat.target];
-  return e ? ['reveal', ...(e.underline ? ['highlight'] : []), ...(shot.charts[beat.target]?.rescale?.trigger === beat.id ? ['focus'] : [])] : [];
+  return e ? ['reveal', ...(e.underline || shot.charts[beat.target]?.measure || shot.charts[beat.target]?.unitRows ? ['highlight'] : []), ...(shot.charts[beat.target]?.rescale?.trigger === beat.id ? ['focus'] : [])] : [];
 }
 export function validateEditorial(scene: StoryboardScene, shot: Shot, fps: number, get: (id: string) => StoryboardLayer, entry: (id: string) => StoryboardBeat, fail: (message: string) => never) {
   if (!isEditorialShot(shot)) return;
@@ -25,7 +25,18 @@ export function validateEditorial(scene: StoryboardScene, shot: Shot, fps: numbe
     if ((layer.text?.length ?? 0) > 180) fail('正文过长，请拆镜头。');
     if ((e.kind === 'chart') !== Boolean(shot.charts[id])) fail('图表必须绑定实际图表声明，文字不能夹带图表。');
     const highlights = scene.beats.filter(b => b.target === id && b.action === 'highlight');
-    if (e.underline) {
+    if (e.carry && (e.entrance || e.kind !== 'chart')) fail('只承接图表，承接时不能重复入场。');
+    if (e.entrance && e.kind !== 'text') fail('图表入场由指标控制。');
+    if (e.flyFrom) {
+      const from = Object.entries(shot.charts).find(([, chart]) => chart.metrics.includes(e.flyFrom!));
+      const source = get(e.flyFrom);
+      if (!from || e.kind !== 'text' || e.entrance || e.align !== 'center' || layer.text ||
+          layer.label !== String(source.value) + (source.text ?? '') ||
+          entry(id).start < end(entry(source.id)) || from[1].rescale) fail('飞入数字必须与已落定且不在重标尺的指标一致，终点文字须居中。');
+    }
+    if (shot.charts[id]?.measure || shot.charts[id]?.unitRows) {
+      if (highlights.length !== 1) fail('标尺需要一个 highlight。');
+    } else if (e.underline) {
       if (e.kind !== 'text' || e.underline.includes('\n') || !layer.label?.includes(e.underline) || layer.label.indexOf(e.underline) !== layer.label.lastIndexOf(e.underline) || highlights.length !== 1 || highlights[0]!.start < end(entry(id))) fail('下划线必须绑定正文中唯一短语，在显现后执行一次 highlight。');
     } else if (highlights.length) fail('highlight 缺少可执行的正文短语。');
   }
@@ -46,6 +57,21 @@ export function validateEditorial(scene: StoryboardScene, shot: Shot, fps: numbe
     for (const metric of chart.metrics) {
       if (!shot.slots.metrics.includes(metric)) fail('图表引用未声明指标。');
       if (entry(metric).start < end(entry(id))) fail('先建立图表标题，再显现数据。');
+    }
+    if (chart.unitRows) {
+      const highlight = scene.beats.find(b => b.target === id && b.action === 'highlight')!;
+      const [base, total] = chart.metrics.map(key => Number(get(key).value));
+      const columns = Math.ceil(Math.sqrt(total!));
+      if (chart.measure || chart.rescale || chart.domain.min !== 0 || chart.metrics.length !== 2 ||
+          chart.accent !== chart.metrics[1] || !(base! > 0 && total! > base! && total! <= 120) ||
+          base! % columns || total! % columns || plot.barWidth / columns < 8 || plot.height * columns / chart.domain.max < 8 ||
+          highlight.duration < fps || highlight.start < Math.max(...chart.metrics.map(key => end(entry(key))))) {
+        fail('柱形拆点要求两根从零开始的递增整数柱，强调第二根，总量最多120且可排成完整行。落定后至少留一秒拆分。');
+      }
+    }
+    if (chart.measure) {
+      const highlight = scene.beats.find(b => b.target === id && b.action === 'highlight')!;
+      if (chart.metrics.length !== 2 || chart.rescale || highlight.start < Math.max(...chart.metrics.map(key => end(entry(key))))) fail('测量需要两个落定的指标。');
     }
     if (chart.rescale) {
       checkDomain(chart.rescale.domain);

@@ -10,14 +10,14 @@ export const P2_SCHEMAS = [
   z.object({id: z.literal('research-stack'), ...base, authors: z.record(ref, z.string().min(1).max(40)), slots: z.object({items: items(2, 5)}).strict()}).strict(),
   z.object({id: z.literal('list-stack-press'), ...base, slots: z.object({items: items(2, 5)}).strict()}).strict(),
   z.object({id: z.literal('integration-hub'), ...base, slots: z.object({before: ref, hub: ref, items: items(2, 4)}).strict()}).strict(),
-  z.object({id: z.literal('scroll-brake'), ...base, focusId: ref, slots: z.object({items: items(4, 8)}).strict()}).strict(),
+  z.object({id: z.literal('scroll-brake'), motionDetail: z.literal('continuous-v1').optional(), ...base, focusId: ref, slots: z.object({items: items(4, 8)}).strict()}).strict(),
   z.object({id: z.literal('chart-live'), ...base, samples: z.array(z.object({label: z.string().min(1).max(6), value: z.number().min(0).max(1e9)}).strict()).min(4).max(24), slots: z.object({series: ref}).strict()}).strict(),
   z.object({id: z.literal('particle-sand-fill'), ...base, grainUnit: z.number().positive().max(1e9), slots: z.object({items: items(3, 5)}).strict()}).strict(),
   z.object({id: z.literal('member-grid'), ...base, flagged: z.array(ref).max(12), slots: z.object({items: items(4, 12)}).strict()}).strict(),
   z.object({id: z.literal('ring-annotation'), ...base, slots: z.object({subject: ref, items: items(2, 4)}).strict()}).strict(),
   z.object({id: z.literal('cycle-mechanism'), ...base, slots: z.object({subject: ref, items: items(3, 4)}).strict()}).strict(),
   z.object({id: z.literal('media-before-after'), ...base, slots: z.object({before: ref, after: ref}).strict()}).strict(),
-  z.object({id: z.literal('document-write'), ...base, slots: z.object({blocks: items(2, 5)}).strict()}).strict(),
+  z.object({id: z.literal('document-write'), motionDetail: z.literal('continuous-v1').optional(), ...base, slots: z.object({blocks: items(2, 5)}).strict()}).strict(),
   z.object({id: z.literal('code-reveal'), ...base, mode: z.enum(['lines', 'characters']), tokens: z.array(z.object({text: z.string().min(1), kind: z.enum(['plain', 'keyword', 'string', 'number', 'comment'])}).strict()).min(1).max(80), slots: z.object({code: ref}).strict()}).strict(),
   z.object({id: z.literal('letterspace-materialize'), ...base, glyphs: z.array(z.object({character: z.string().length(1), paths: z.array(path).min(1).max(8), advance: z.number().min(20).max(120)}).strict()).min(2).max(8), slots: z.object({title: ref}).strict()}).strict()
 ] as const;

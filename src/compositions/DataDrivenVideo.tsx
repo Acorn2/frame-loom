@@ -54,7 +54,8 @@ export function shouldRenderReviewMarker(profile?: DataDrivenVideoProps['renderP
 export function DataDrivenVideo({storyboard, styleTokens, audioRuntime, renderProfile}: DataDrivenVideoProps) {
   const tokens = {...applyProjectPalette(applyProjectFont(styleTokens ?? getDefaultStyleTokens(storyboard.project.width, storyboard.project.height), storyboard.font), storyboard.palette), layoutPolicy: storyboard.layoutPolicy};
   const fontReady = useProjectFont(storyboard.font);
-  const captionTokens = captionTokensAtFrame(storyboard, useCurrentFrame(), tokens);
+  const frame = useCurrentFrame();
+  const captionTokens = captionTokensAtFrame(storyboard, frame, tokens);
   const brand = hasBrandStyle(storyboard.style.id) ? renderProfile?.brand === undefined ? DEMO_BRAND : renderProfile.brand : null;
   const cleanMaster = renderProfile?.purpose === 'visual-master';
   const showSceneCaptions = !cleanMaster && shouldRenderSceneCaptions(audioRuntime);
@@ -113,7 +114,7 @@ export function DataDrivenVideo({storyboard, styleTokens, audioRuntime, renderPr
         }}>
           {audioRuntime?.voiceoverDataUri || audioRuntime?.musicDataUri || audioRuntime?.sfx?.length ? 'AUDIO PILOT' : 'SILENT PREVIEW'}
         </div> : null}
-        {!cleanMaster && audioRuntime?.captions ? <CaptionOverlay captions={audioRuntime.captions} tokens={captionTokens} /> : null}
+        {!cleanMaster && audioRuntime?.captions ? <CaptionOverlay mobile={timeline.some(t => t.scene.mobile && frame >= t.startFrame && frame < t.startFrame + t.scene.durationFrames)} captions={audioRuntime.captions} tokens={captionTokens} /> : null}
         {brand ? <AbsoluteFill style={{transform: scale < 1 ? `scale(${scale})` : undefined, transformOrigin: 'top left'}}><BrandOverlay brand={brand} tokens={tokens}/></AbsoluteFill> : null}
         {storyboard.layoutPolicy && renderProfile?.layoutCheckFrames ? <LayoutDiagnostics board={storyboard} tokens={tokens} frames={renderProfile.layoutCheckFrames} captions={!cleanMaster && Boolean(audioRuntime?.captions?.length)} /> : null}
       </AbsoluteFill>

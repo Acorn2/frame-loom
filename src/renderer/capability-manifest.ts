@@ -3,8 +3,15 @@ import {PROJECT_PALETTE_STYLES} from '../schemas/project-palette';
 import type {ActionId, LayerType, TemplateId, TransitionId, SceneVisual} from '../schemas/storyboard';
 
 export const CAPABILITY_MANIFEST = {
+  continuousMotion: {version: 'continuous-v1', hosts: ['whiteboard-board', 'scene-narrative', 'annotated-image', 'mechanism-map',
+    'product-showcase', 'editorial-explainer', 'scroll-brake', 'document-write', 'row-embed'], sourceBar: 'odometer-roll'},
+  choreography: {growthDots: {host: 'odometer-roll', max: 120}, hosts: ['editorial-explainer', 'product-showcase', 'mechanism-map', 'annotated-image', 'scene-narrative'],
+    entrances: ['rise', 'settle', 'wipe'], carry: ['chart', 'media', 'image', 'growthDots'], chart: ['unitRows', 'flyFrom', 'difference', 'baseline', 'screen'], camera: 'glide', parts: 'horizontal-atlas'},
+  screenshotPointer: {shot: 'product-showcase', action: 'focus', coordinates: 'normalized-source', modes: ['point', 'click'], spotlight: 'source-rect'},
   branding: {styles: ['whiteboard', 'flat-explainer', 'paper-collage', 'annotated-reasoning', 'editorial-typography'], position: 'top-right', sources: ['text', 'local-png']},
   illustrations: {styles: ['whiteboard', 'flat-explainer', 'paper-collage', 'annotated-reasoning', 'editorial-typography'], policy: 'generated-subjects-v1', inputMode: 'document', preparationTool: 'imagegen'},
+  mobile: {host: 'semantic-default', style: 'archive-grid', canvas: [1080, 1920],
+    kinds: ['media', 'compare', 'sequence'], panels: '2x2', actions: ['enter','draw','focus']},
   layoutPolicies: ['content-first-v1'],
   projectPalette: {schemaVersion: '1.0', orientations: ['landscape'], styles: PROJECT_PALETTE_STYLES, sources: ['assets', 'custom']},
   shots: SHOT_IDS,

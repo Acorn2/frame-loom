@@ -76,6 +76,13 @@ credential values in JSON. The Doubao example reads the voice, API key and
 resource ID from three `VOLC_TTS_*` environment variables. The selected voice
 must be available for the selected resource ID.
 Doubao TTS is the speech model served by Volcengine (also called “Volc TTS”).
+For [Seed TTS 3.0](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-http-streaming?lang=zh),
+set `model` to `doubao-seed-tts-3.0` with `apiVersion: v3`, a 3.0 voice and MP3 output.
+This route uses API key authentication alone on `voice.cn-beijing.volces.com`.
+It requests subtitles, maps speed and volume ratios directly, decodes individual JSONL audio
+chunks and returns word times in seconds when supplied. An incomplete stream fails before
+writing audio. See the [3.0 setup](tts-setup.md#seed-tts-30) for a standalone configuration.
+
 Both HTTP Chunked v3 (`/api/v3/tts/unidirectional`) and the default SSE v3
 endpoint use this adapter. The public preset requests both TTS 1.0 timestamps
 and TTS/ICL 2.0 subtitles; existing project configurations are not changed.

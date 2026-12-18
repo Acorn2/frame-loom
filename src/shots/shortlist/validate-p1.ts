@@ -76,6 +76,14 @@ export function validateP1(scene: StoryboardScene, shot: Shot, fps: number, get:
     const layer = get(shot.slots.metric);
     if (typeof layer.value !== 'string' || !/^-?\d{1,6}(\.\d{1,3})?$/.test(layer.value) || layer.value.replace(/\D/g, '').length > 6 || !scene.visual?.unit?.trim() || !scene.visual.source?.trim()) fail('指标需要精度明确的数字字符串、单位和来源，总位数最多 6。');
     const count = phase(layer.id, 'count');
+    if (shot.growthDots) {
+      const {base, total, fromChart, sourceBar} = shot.growthDots;
+      if (sourceBar && (!fromChart || sourceBar.x < 1080 || sourceBar.y < 220 || entry(layer.id).duration < Math.ceil(fps * .5) ||
+          sourceBar.x + sourceBar.width > 1920 || sourceBar.y + sourceBar.height > 1080)) fail('点阵移位需要右侧正文区的来源柱体和至少半秒的入场，避免遮挡标题与数字。');
+      const digits = String(layer.value).split('.')[1]?.length ?? 0;
+      if (shot.version !== '1.2.0' || scene.visual?.unit !== '%' || total <= base || count.duration < fps ||
+          ((total - base) * 100 / base).toFixed(digits) !== layer.value) fail('点阵需要正整数增长、至少一秒的计数和匹配基数的增幅百分比。');
+    }
     if (count.start < end(entry(layer.id))) fail('指标入场后才能逐位落定。');
   }
 }

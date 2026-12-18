@@ -8,6 +8,6 @@ export const BoardElementSchema = z.discriminatedUnion('kind', [
 ]);
 export const BoardRouteSchema = z.object({points: z.array(z.tuple([z.number().min(0).max(1920), z.number().min(0).max(960)])).min(2).max(8), color: z.enum(['ink', 'muted', 'accent', 'negative']).default('muted'), dashed: z.boolean().default(false)}).strict();
 export const WHITEBOARD_BOARD_IDS = ['whiteboard-board'] as const;
-export const WHITEBOARD_BOARD_SCHEMAS = [z.object({id: z.literal('whiteboard-board'), version: z.literal('1.2.0'), slots: z.object({items: z.array(z.string().min(1)).min(2).max(24)}).strict(), elements: z.record(z.string(), BoardElementSchema), routes: z.record(z.string(), BoardRouteSchema)}).strict()] as const;
+export const WHITEBOARD_BOARD_SCHEMAS = [z.object({id: z.literal('whiteboard-board'), motionDetail: z.literal('continuous-v1').optional(), version: z.literal('1.2.0'), slots: z.object({items: z.array(z.string().min(1)).min(2).max(24)}).strict(), elements: z.record(z.string(), BoardElementSchema), routes: z.record(z.string(), BoardRouteSchema)}).strict()] as const;
 export type WhiteboardBoard = z.infer<typeof WHITEBOARD_BOARD_SCHEMAS[0]>;
 export type BoardElement = z.infer<typeof BoardElementSchema>;

@@ -2,7 +2,7 @@
 
 [简体中文](installation.md) · [Back to README](../README.en.md#quick-start)
 
-FrameLoom renders videos on your computer. Install Git, Node.js 24+, and FFmpeg including ffprobe. To turn your own documents into videos, you also need a working coding agent. Node.js 24 LTS is recommended and used by CI.
+FrameLoom renders videos on your computer. Install Git, Node.js 24+, and FFmpeg including ffprobe (5.1+ recommended for batched review frame extraction). To turn your own documents into videos, you also need a working coding agent. Node.js 24 LTS is recommended and used by CI.
 
 ## 1. Prepare your environment
 

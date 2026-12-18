@@ -14,6 +14,13 @@
 
 ## 制作与交付
 
+- [瑞士蓝竖屏栏目、插画取景与手机审片](mobile-production.md)
+
+- [选题、叙事与编导复核](content-planning.md) · [六个视频片段的拆解与迁移](video-breakdowns.md) · [同一份材料的改稿与样片对照](../examples/content-planning/README.md)
+
+- [编排动作与跨镜衔接](motion-planning.md)
+- [让观众看清对象、操作和数字变化](visual-stories.md) · [三条样片与可复现分镜](../examples/visual-stories/README.md)
+
 - [编辑讲解、机制图解与产品实演](direction-recipes.md)：正式配方、来源与图表、真实截图取景、兼容边界与用途样片。
 
 | 你要做什么 | 文档 |
@@ -53,6 +60,7 @@
 
 - [贡献指南](../CONTRIBUTING.md)：问题反馈、改动范围、本地验证和 PR 说明。
 - [安全反馈](../SECURITY.md)：漏洞报告方式、敏感信息与维护范围。
+- [演进路线图](../ROADMAP.md)：当前阶段与后续规划方向，未完成项不构成现行能力承诺。
 - [变更记录](../CHANGELOG.md)：未发布变更；`Unreleased` 不代表已有 Release。
 - [v0.5 Release 草稿](release-notes-v0.5.md)：发布文案与发布前核对，实际版本以已发布 tag 为准。
 - [历史发布检查](release-readiness.md)：带日期的实测证据与当时的缺口，不代表当前远端状态。
@@ -66,6 +74,7 @@
 
 - [模板重构](video-template-refactor-status.md)、[动效重做](shot-motion-redesign.md)、[视觉改造](shot-visual-redesign.md)、[P2 接入](p2-recipe-implementation.md)。
 - [风格组合复核](style-shot-compatibility.md)、[横竖屏镜头扩展](shot-expansion-20261009.md)、[配色实施](project-palette-implementation.md)、[样片恢复](library-preview-recovery.md)。
+- [九套风格的完整样片与复现方法](../examples/style-motion/README.md)
 - [同分镜六风格样片](../examples/template-families/README.md)、[原创白板](../examples/whiteboard-original/README.md)、[当前文案动画](../examples/text-led-video/README.md)。
 - [历史插画风格](../examples/illustrated-video/README.md)、[上游白板对照](../examples/whiteboard-reference/README.md)：保留素材与署名，用于兼容和方法回归。
 

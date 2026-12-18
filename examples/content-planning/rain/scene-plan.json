@@ -1,0 +1,56 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "明天有雨，备双份货吗？",
+      "kind": "statement",
+      "visualIntent": "只提出明天的订货选择，暂不展示客流。",
+      "source": "虚构示例 · 假设备货情境",
+      "estimatedSeconds": 5.4,
+      "takeaway": "先决定是否凭天气多备一倍的货。",
+      "narration": "明天又要下雨了。换你开这家店，会多备一倍的货吗？"
+    },
+    {
+      "id": "scene-2",
+      "title": "小店的两天记录 · 示例",
+      "kind": "compare",
+      "visualIntent": "先露出雨天人数，再放上晴天人数，暂时不显示星期。",
+      "source": "小店客流示例 · 两天的客流记录",
+      "estimatedSeconds": 8.4,
+      "takeaway": "同一家店，两天的客流差多少？",
+      "narration": "看这组示例。下雨那天来了八十个人，天晴那天只有四十个人。雨天的客人正好多了一倍。"
+    },
+    {
+      "id": "scene-3",
+      "title": "翻到日期这一列 · 示例",
+      "kind": "statement",
+      "visualIntent": "把星期与原来的两列客流上下对齐，让观众判断哪一项也变了。",
+      "source": "小店客流示例 · 还差一个条件",
+      "estimatedSeconds": 8.4,
+      "takeaway": "两个日子的天气和星期都不同。",
+      "narration": "可你再看日期。下雨那天是周六，天晴那天却是周一。换哪天来比更合适？"
+    },
+    {
+      "id": "scene-4",
+      "title": "都选周六，差多少人？ · 示例",
+      "kind": "statement",
+      "visualIntent": "保留雨天周六，换入晴天周六的记录，再框出差值。",
+      "source": "小店客流示例 · 都选周六，再比一次",
+      "estimatedSeconds": 8.4,
+      "takeaway": "同为周六的两天只差两人。",
+      "narration": "再找一个晴天的周六。那天来了七十八个人，跟下雨的周六只差两个人。"
+    },
+    {
+      "id": "scene-5",
+      "title": "要备双份货吗？ · 示例",
+      "kind": "statement",
+      "visualIntent": "按顺序列出两次比较，再把最后一行留给最初的备货决定。",
+      "source": "小店客流示例 · 这三天能说明什么？",
+      "estimatedSeconds": 10.2,
+      "takeaway": "只凭这三天无法判断天气的影响，先核对比较的是哪两天。",
+      "narration": "光凭这三天，我可不敢把备货量翻倍。下次再听到“翻倍了”，先问一句，拿哪天跟哪天比的？"
+    }
+  ]
+}

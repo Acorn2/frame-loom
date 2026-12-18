@@ -1,5 +1,6 @@
 import {validateChapterTransitions} from '../shots/shortlist/chapter-transitions';
 import type {Storyboard} from '../schemas/storyboard';
+import {checkContinuity} from '../shots/choreography';
 import {compileShot} from '../shots/compile-shot';
 import {getSceneTimeline} from '../timeline/scene-timeline';
 import {assertTemplateCompatibility} from '../video-templates/resolve-template';
@@ -16,8 +17,9 @@ export function validateShots(storyboard: Storyboard): MappingIssue[] {
   try {assertTemplateCompatibility(storyboard);} catch (error) {
     issues.push({path: 'videoTemplate', severity: 'error', message: String(error)});
   }
-  for (const {scene, overlapOutFrames} of getSceneTimeline(storyboard)) {
-    try {compileShot(scene, {...storyboard.project, style: storyboard.style, overlapOutFrames});} catch (error) {
+  const timeline = getSceneTimeline(storyboard);
+  for (const [index, {scene, overlapOutFrames}] of timeline.entries()) {
+    try {checkContinuity(scene, timeline[index - 1]?.scene); compileShot(scene, {...storyboard.project, style: storyboard.style, overlapOutFrames});} catch (error) {
       issues.push({path: `scene ${scene.id}.shot`, severity: 'error', message: error instanceof Error ? error.message : String(error)});
     }
   }

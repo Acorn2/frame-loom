@@ -1,0 +1,4 @@
+*/audio.local/
+*/output/
+*/.cache/
+!*/preview.mp4

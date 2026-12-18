@@ -1,4 +1,5 @@
 /* global fetch */
+import {samples} from '../examples/style-motion/samples.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
@@ -148,7 +149,7 @@ describe('local library capabilities and selection', () => {
         for (const token of [`--style ${style.id}`, `--font ${font.id}`, `--canvas ${canvas}`, `--color-mode ${colorMode}`, `--output-purpose ${purpose} --audio-mode ${audioMode} --mode ${review ? 'review' : 'fast'}`, 'SKILL.md', 'references/project-palette.md']) expect(result.prompt).toContain(token);
         expect(result.prompt).toContain(locale === 'zh' ? '未经要求不翻译' : 'Keep the source language');
         expect(result.prompt).toContain(locale === 'zh' ? '不生成占位内容、不补造事实' : 'do not create placeholders or invent facts');
-        expect(result.prompt).toContain(locale === 'zh' ? '可直接打开的审稿或审片入口' : 'clickable script or video review link');
+        expect(result.prompt).toContain(locale === 'zh' ? '交付先给文件链接' : 'delivery file links first');
         expect(result.prompt).toContain(locale === 'zh' ? '下一步' : 'one next action');
         expect(result.prompt).toContain(locale === 'zh' ? '先给镜头预览' : 'show the shot preview');
         expect(result.prompt).toContain(locale === 'zh' ? '等我确认后再生成整片' : 'wait for my confirmation before producing the full video');
@@ -184,7 +185,7 @@ describe('local library capabilities and selection', () => {
       expect(sections[3].split('\n')).toEqual([
         headings[2],
         locale === 'zh' ? '缺少文档或必需素材时先请我提供，不生成占位内容、不补造事实，不退回静音结果。' : 'Ask for missing documents or required assets; do not create placeholders or invent facts, or fall back to silence.',
-        locale === 'zh' ? '交接时给我可直接打开的审稿或审片入口，并说明下一步。' : 'At each handoff, provide a clickable script or video review link and one next action.',
+        locale === 'zh' ? '交付先给文件链接。审阅时给入口和下一步。' : 'Give me delivery file links first. For review, give me the review link and one next action.',
         locale === 'zh' ? '修改时先给镜头预览，等我确认后再生成整片。' : 'For revisions, show the shot preview and wait for my confirmation before producing the full video.'
       ]);
     }
@@ -638,9 +639,9 @@ describe('style card capability and preview evidence', () => {
     const published = await (await fetch(`${base}/catalog.json`)).json();
     for (const style of published.styles) {
       const tokens = JSON.parse(fs.readFileSync(path.join(projectRoot, 'styles', style.id, 'style.json'), 'utf8')).tokens;
-      const imageLed = {'annotated-reasoning': 'annotated-image', 'editorial-typography': 'scene-narrative'}[style.id];
-      const colors = imageLed ? JSON.parse(fs.readFileSync(path.join(projectRoot, 'examples/shot-recipes', imageLed, 'storyboard.json'))).palette.colors : null;
-      expect(style.displayColors.map(color => color.color)).toEqual(colors ? [colors.lightBackground, colors.ink, colors.accent] : [tokens.background, tokens.ink, tokens.accent]);
+      const colors = JSON.parse(fs.readFileSync(path.join(projectRoot, 'examples', samples[style.id], 'storyboard.json'))).palette?.colors;
+      const background = style.id === 'signal-noir' ? colors?.darkBackground : colors?.lightBackground;
+      expect(style.displayColors.map(color => color.color)).toEqual(colors ? [background, colors.ink, colors.accent] : [tokens.background, tokens.ink, tokens.accent]);
       expect(style.displayColors.map(color => color.role)).toEqual(['背景','文字','强调']);
       const cover = await fetch(`${base}/${style.poster}`);
       expect(style.poster).toMatch(/\.webp$/u);

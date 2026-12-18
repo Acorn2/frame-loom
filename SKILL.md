@@ -33,28 +33,42 @@ For timecoded feedback, run `npm run review:player -- <project>` and share its l
 
 ## Author a scene plan
 
-New 2.4 projects start with a versioned `scene-plan.json`. Write the source, narration, visual kind and intent, and viewer takeaway **there first**. Use `npm run export:scene-plan -- <project-dir>` after edits. Share its `scene-review.md` for editorial review when requested. `script.md` is the derived scene-by-scene narration. For each stable scene ID in order, carry the plan fields into the 2.4 storyboard and author the shot, layers, actions and timing that make the intent visible. Validate the storyboard before production. See [field mapping and revision example](references/usage-guide.md#逐场计划讲稿与审阅表). Legacy projects keep their existing authoring route.
+After planning the content, author the source, narration, visual kind and intent, and viewer takeaway in the versioned `scene-plan.json` before writing the storyboard for a new 2.4 project. Use `npm run export:scene-plan -- <project-dir>` after edits. Share its `scene-review.md` for editorial review when requested. `script.md` is the derived scene-by-scene narration. For each stable scene ID in order, carry the plan fields into the 2.4 storyboard and author the shot, layers, actions and timing that make the intent visible. Validate the storyboard before production. See [field mapping and revision example](references/usage-guide.md#逐场计划讲稿与审阅表). Legacy projects keep their existing authoring route.
 
 For English system labels, explicitly set `storyboard.project.language: "en"`; `"zh"` or omission keeps Chinese labels. This setting is independent of the library interface language, authored text, fonts and TTS language. It does not authorize translating the script or captions. Recheck localized note lengths and rendered frames before delivery. See [rendered UI language](references/storyboard-schema.md#rendered-ui-language).
+
+## Plan the content
+
+Before selecting a visual route for a new video, follow [content planning and editorial review](references/content-planning.md). Identify one viewer, their decision or question, and the strongest evidence in the supplied material. When it supports distinct angles, compare two or three with different payoffs. Select the one you can substantiate and explain the trade-off. Try different openings and identify where the answer lands before drafting. Preserve explicit topics, verbatim text, approved or recorded speech and fixed endings. Do not invent an experience, conflict, outcome or audience metric.
+
+When shaping a story, use the [annotated video examples](references/video-breakdowns.md) to address a specific difficulty in the material. Try giving the answer first and removing the proposed turning point. Keep the turn only if it adds understanding, evidence or a meaningful change of perspective. When a reference is supplied, separate observable choices from interpretation and use only what the available footage or text supports. Borrow the editorial technique while keeping the project's own evidence, voice and assets.
+
+For new 2.4 work, fill the existing `content-brief.md` after initialization. Give each scene one additional thing to understand and a concrete visual job. Map consequential changes to scene IDs under `叙事路径`. Mark `首现「原词」` only when the timing of a specific word matters. Run `npm run review:content -- <project-dir>` on the plan, check the opening against the answer, inspect source support and remove redundant explanations before line editing. Check what the selected renderer actually reveals, including titles and captions. Keep these decisions internal in fast mode and include the chosen angle and limits in the existing review when applicable. No extra confirmation. For planning-only requests, deliver just the requested ideas or brief. Revisions keep the creator's scope and legacy files.
 
 ## Write and review narration
 
 Read [narration writing and review](references/narration-writing.md) before drafting or revising narration. Default to concise, easy-to-understand speech: explain the subject to one listener in everyday language. Preserve source facts, necessary conditions, numeric scope, uncertainty and the creator's position. Respect an explicit tone or verbatim-script request; keep approved scripts, recorded narration and fixed series endings intact outside the requested revision.
 
-Plan a continuous explanation before distributing it across scenes. Use concrete actions, clear references and necessary causal links; explain unfamiliar terms briefly, remove empty introductions and repeated summaries, and avoid forced slang or invented personal experience. Let pictures support the explanation while keeping key spoken claims and their conditions understandable. Review the exported `script.md` in scene order without its headings, then check each scene against its source and visual intent. Adopt corrections in `scene-plan.json`, re-export and carry the same narration into the storyboard; legacy projects retain their existing authoring route.
+Plan a continuous explanation across scenes. Start with something the viewer can notice or wants to understand. Let the image show the action or evidence, then use the voice to explain its cause, consequence or significance. Keep the subject and essential conditions clear enough to follow by ear.
 
-This is Agent-owned editorial work within the existing script/storyboard review. In `fast`, self-review and continue; in `review`, include spoken clarity and factual fidelity in the same creator review. Add no separate confirmation, approval artifact, writing-skill dependency or automatic TTS audition. Existing revision approvals and full playback review still apply; text review alone does not establish natural audio delivery.
+After drafting or receiving editable Chinese narration, load and apply `chinese-native-editor` before script handoff, recording or TTS. Use `content_type: video_voiceover`, `mode: full` and `style_profile: preserve` by default. Follow the [editor handoff](references/narration-writing.md#调用中文母语编辑器) to resolve the installed Skill, check the pure narration against the draft and adopt it by scene ID. For an installation without the editor, the guide also covers local review and how to report an explicitly requested Skill that could not be loaded.
+
+Review the exported `script.md` in scene order without its headings, then check each scene against its source and visual intent. Adopt corrections in `scene-plan.json`, re-export and carry the same narration into the storyboard. Legacy projects retain their existing authoring route.
+
+The Agent owns this editorial step within the existing script/storyboard review. In `fast`, self-review and continue. In `review`, include spoken clarity and factual fidelity in the same creator review. Keep the editor on the Agent side of the workflow. Use the existing revision approvals, explicit TTS audition authorization and full playback review for the corresponding production steps.
 
 ## Give the creator an entry and a next action
 
-Lead each creator handoff with the current result, a directly openable review link and one concrete next action. Use absolute Markdown file links for local documents and media. Keep the project directory, duration and material QA findings after this primary entry so the creator can resume later.
+Lead each creator handoff with the current result, a directly openable file or review link and one concrete next action. Use absolute Markdown file links for local documents and media. Keep the project directory, duration and material QA findings after this primary entry so the creator can resume later.
 
 | Current handoff | Primary entry | Creator's next action |
 | --- | --- | --- |
 | Script and scene review requested | Link the current exported `scene-review.md` and the narration in `script.md`; legacy projects use their existing readable script | Check factual conditions, spoken clarity and visual intent, then reply with approval or scene-specific edits |
-| Video or visual master ready | Start `review:player`, verify its actual `/session` and share the working loopback URL | Watch the candidate and pause to mark an issue, or give timecoded feedback in this conversation |
+| Narrated video or visual master ready | Run `npm run export:delivery -- <project>`. Link the exported MP4 first. For a visual master also link the exported narration and CSV. Start `review:player`, verify its actual `/session` and share the working loopback URL for feedback. | Watch the candidate and pause to mark an issue, or give timecoded feedback in this conversation |
 | Revised shot ready | Share the player URL and the actual latest clip, with a concise account of downstream timecode and subtitle changes | Play the revision and confirm or request changes; after confirming in the player, return to this conversation and say to continue |
-| Revised full video ready | Share the player URL for the current full candidate | Watch the full revision before deciding delivery approval |
+| Revised full video ready | Export and link the current full candidate and share its player URL | Watch the full revision before deciding delivery approval |
+
+Render the requested full-video purpose and any outputs the selected workflow requires. The export reports the candidate or approval status using the current production record. After full playback and the existing approval command, run the export again to obtain the approved package. If export is blocked by older evidence, explain the missing or stale record and use the verified review entry when available. Keep logs, QA media and other production files in the project. Supply additional files only when requested.
 
 The Agent runs project status, export, preview and production commands, maintains the scene plan and derived documents, and supplies these entries. Follow the selected fast/review mode when deciding when to hand off. Continue Agent-owned authorized steps until the next creator decision or a concrete blocker.
 
@@ -87,7 +101,7 @@ Keep source URLs and provenance in project documents when needed for research, a
 ## Current v0.5 Contract
 
 ```text
-source document -> new 2.4: scene-plan.json -> exported script.md + scene-review.md
+source document -> new 2.4: content-brief.md -> scene-plan.json -> exported script.md + scene-review.md
   -> Agent-authored storyboard.draft.json (legacy projects keep their current authoring route)
   -> fast: promote to generated | review: creator-approved storyboard.json and fingerprint
   -> validate storyboard + assets + safe area
@@ -114,6 +128,8 @@ The current runtime supports:
 ## Select a video style and its shot workflow
 
 Before choosing a route, initializing a project or planning detailed scenes, complete the [route capability check](references/production-pipeline.md#route-capability-check). Check only the tools required by that route: native image generation for document-only illustration styles, screenshot capture for requested URLs, and the selected audio source for narrated delivery. Preserve explicit creator choices; tool availability informs automatic selection but does not authorize changing a requested style, input mode or output purpose.
+
+For Swiss Blue portrait productions, follow [phone layout and review](references/mobile-production.md) when composing media, comparisons and sequential steps with an allowed `semantic-default`. Align emphasis to spoken phrases and inspect `npm run review:mobile -- <project-dir>` for the current narrated candidate. Keep previous layouts when revising unrelated material.
 
 Style Pack controls visual language and default colors; an explicit project palette overrides colors without changing font or motion (see [project colors](references/project-palette.md)). A shot recipe controls composition and how information appears over time. The original six styles let the creator choose a style and compatible recipes. The three primary explanation styles use their fixed built-in production flow: whiteboard-board for whiteboard, annotated-image plus semantic-default for annotated-reasoning, and scene-narrative plus semantic-default for editorial-typography; do not ask for or recommend a user-editable shot pool. See [primary style production](references/primary-style-production.md). Read the [recipe library](shots/README.md), [shot-index](shots/shot-index.json) and relevant recipes. Use `list:shots -- --style <id> --canvas <orientation>` to inspect actual capabilities, then initialize with `init:project -- --slug <topic> --style <id>`. For the original six styles, also pass `--shots <id,id,...>`; primary styles fill their built-in range automatically. This creates a 2.4 planning draft. No preset is required. The selected pool is stored in `shotRecipes`; initialization does not invent scenes or render a video.
 
@@ -165,6 +181,16 @@ The three primary styles share the top-right brand from repository/project `conf
 Read [project colors](references/project-palette.md) when the creator supplies product screenshots, exact URLs or explicit brand colors. Initialize with `--color-mode auto|style|source` (default auto). Determine whether the source represents the subject product or is citation/competitor evidence. Capture URLs to local assets using ego-browser when available, register usage as `palette-reference`, `scene-media` or `both`, select meaningful original-pixel regions and run `sample:palette`. For subject-product screenshots, adopt the source background, title/body ink, surfaces and accents, not only a button color; preserve warm or colored source backgrounds instead of forcing neutral defaults. New initialization records `palettePolicy: source-roles-v1`; adopt `palette.schemaVersion: "1.1"` with all eight roles. Asset palettes require original-pixel samples for background, ink and accent, plus sampled or reasoned derived evidence for every remaining role. Preserve evidence in `storyboard.palette.evidence` and explain choices in `visual-sources.md`; validation verifies candidates against local pixels. Style controls composition, decoration and motion, not adopted colors. Do not modify shared Style Packs or tint source images. Reference-only images need no media scene and may accompany document mode. Source mode must fail on absent references; auto fallback from declared references needs `colorFallbackReason`. User-specified colors take priority. Support is explicit: current landscape shots and styles declared in the capability manifest only; omit palette for unsupported/legacy combinations and explain the choice. Compare actual representative canvases, titles/body, cards, diagram labels and captions with the source; inspect palette QA adjustments as well as contrast. Automated evidence verification does not approve visual similarity. Review actual representative shots within the existing fast/review route; do not introduce an additional approval gate.
 
 ## Content-first video logic for new projects
+
+Plan one visible change per idea using the [motion guide](references/motion-planning.md). Before initialization, match the source to eligible recipes and keep manual selections and fixed style pools intact. For a 2.4 project with `shotRecipes`, run `npm run plan:motion -- <project>` after drafting the scene plan. Use the style-specific ranking to choose eligible hosts. Respect explicit selections, check the source and use the same subject across cuts when justified. For new style-directed drafts, retain `motionPolicy: "style-directed-v1"` and status `draft`. After filling in all slots and beats, preview the timing with `npm run plan:motion -- <project> --json`. Run `npm run plan:motion -- <project> --compose` once before review or a shot preview to create `storyboard.json`. Inspect applied and skipped actions and adjust the generated board if needed. Never copy the policy into a formal storyboard or rerun composition over an existing board. In `shot-map.md`, record the subject, what stays visible across the cut, what changes on which phrase and when it settles. Read the selected recipes, verify inputs, and use only compatible actions. Check consecutive shots for repeated entrances. Carry matching charts or screenshot crops, align movement with measured speech when available, and use independent illustration parts only with registered layered artwork. For countable data, check whether a zero-based bar can split into complete unit rows before carrying the grid into a percentage. For dense screenshots, keep the pointer clear of the label and count. When moving a layered image into an overview, delay text until the path clears. For continuous motion, inspect the sampled pen travel, pointer contact, final scan target and dot origin where present. When a crop-speed warning identifies a frame, check the neighboring frames before changing the duration or framing. Check adjacent frames and peak motion, then review in playback.
+
+First decide what must be recognizable with the sound off. Use the [visual storytelling guide](references/visual-stories.md) for new 2.4 plans. Write `scenes[].evidence` in `scene-plan.json` for each supported key scene before building the shot. During review, verify that the viewer can identify the actual subject or change, even when a narrator sticker is present.
+
+- For illustration, identify the object, its distinct states and the detail the viewer should compare. Reuse a scene or character only where it advances that explanation. Match the image plan to these subjects and inspect them. For document-only generation the existing imagegen workflow still applies.
+- For product walkthroughs, capture a real initial state, action target and result from the supplied product. Use `product-showcase` focus with a source-relative pointer, and show the actual changed state after a click. Never stage a fake UI to fill a missing state.
+- For quantitative explanation, preserve the values and animate the relevant comparison, such as an axis change. Label illustrative data and make the baseline clear.
+
+Respect style, orientation and manual recipe constraints. Where the selected route cannot show the claim, explicitly describe the gap and use a supported narrower claim, or request the necessary material or selection change. Do not switch a creator’s selected route automatically.
 
 Use Storyboard 2.4 for style plus recipe selection or an optional preset; retain the old 2.3 initialization for explicit legacy style-only requests. Read the source and identify one claim per
 scene. In `shot-map.md`, name what the viewer must understand: a difference,
@@ -290,7 +316,7 @@ content purpose, input-mode code, template ID, TTS setup or audio file:
    not an old matching MP4. Do not create the directory manually.
 2. Default to `document` and `landscape` when neither is specified. Complete the
    [route capability check](references/production-pipeline.md#route-capability-check),
-   compare feasible routes, then choose a supported Style Pack. For whiteboard,
+   [plan the content](#plan-the-content), compare feasible routes, then choose a supported Style Pack. For whiteboard,
    annotated-reasoning and editorial-typography, read the fixed production guide
    and use its built-in range without recommending a selectable recipe pool.
    For the original six styles, query `list:shots`, preserve an explicit manual
@@ -306,7 +332,7 @@ content purpose, input-mode code, template ID, TTS setup or audio file:
    every later path, then copy the source into `source/source.md` without rewriting it.
    Record the original path and style rationale in `production-brief.md`,
    document the route choice, and tell the creator the project path after it
-   exists. Fill `route-card.md`, `content-gaps.md` and `shot-map.md` from the actual document. For projects using a scene plan, export its script and review table first, then build `storyboard.draft.json` by scene ID. On the legacy route, author the script and storyboard directly. Match claims to source
+   exists. Record the editorial choices in `content-brief.md`. Fill `route-card.md`, `content-gaps.md` and `shot-map.md` from the actual document. Follow [narration editing and review](#write-and-review-narration) when authoring the scene plan or legacy script. For plan-based projects, export the adopted script and review table, check them, then build `storyboard.draft.json` by scene ID. On the legacy route, author the script and storyboard directly. Match claims to source
    locations and visible scene jobs. For each 2.4 scene, select its explicit
    shot and slots from the pool, then make the difference,
    order, connection or state change visible in the chosen visual kind.
@@ -314,7 +340,7 @@ content purpose, input-mode code, template ID, TTS setup or audio file:
    timing from narration, reading time and holds; replace the scaffold's
    20-second placeholder. Keep the draft's status `draft` and never render the
    empty scaffold.
-4. For current 2.4 and legacy 2.3 projects, finish required asset generation/capture, inspection and registration before previewing. Promote the source-checked draft to a separate `storyboard.json` with `project.status: generated` for fast mode. Run `npm run preview:shot -- projects/<id>/storyboard.json <representative-scene-id> projects/<id>/output/shot-preview.mp4 --mode fast` and inspect its entry midpoint, complete state, pre-cut frame and actual clip; for 2.4, also inspect the parsed shot-event frames. Use a new output filename for each retry. Revise the production `storyboard.json` if the explanation or layout fails; do not change the source document. Then run `npm run produce -- projects/<id> --mode fast --audio-mode silent --output-purpose visual-preview`.
+4. For current 2.4 and legacy 2.3 projects, finish required asset generation/capture, inspection and registration before previewing. Use the motion composition step above for style-directed drafts. Otherwise promote the source-checked draft to a separate `storyboard.json` with `project.status: generated` for fast mode. Run `npm run preview:shot -- projects/<id>/storyboard.json <representative-scene-id> projects/<id>/output/shot-preview.mp4 --mode fast` and inspect its entry midpoint, complete state, pre-cut frame and actual clip; for 2.4, also inspect the parsed shot-event frames. Use a new output filename for each retry. Revise the production `storyboard.json` if the explanation or layout fails; do not change the source document. Then run `npm run produce -- projects/<id> --mode fast --audio-mode silent --output-purpose visual-preview`.
    If the creator selected review mode, obtain their script/storyboard/timing approval, set `storyboard.json` to `project.status: reviewed` or `approved`, and record it with `approve:storyboard` before either render command; pass `--mode review` to both commands and reapprove affected changes.
    Inspect `run.json`, the QA report and every contact-sheet page listed in `review-frames.json.pages`, including each scene's complete/pre-cut states and 2.4 event coverage. Resolve actual
    validation/QA failures before calling the preview complete. Do not use
@@ -426,6 +452,8 @@ separately when checking an existing MP4.
 ## Agent Workflow
 
 ### Library production handoff
+
+Apply the style-directed draft workflow in [Content-first video logic](#content-first-video-logic-for-new-projects) for both Chinese and English library requests, including fixed or manual recipe pools. Do not ask the creator to choose individual animation effects.
 
 The library exports a compact task and explicit creator choices, not a copy of
 the production manual. Read this shared workflow before executing a handoff;

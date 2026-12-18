@@ -1,0 +1,126 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "opening",
+      "title": "只记得国名",
+      "kind": "media",
+      "visualIntent": "从主页推近右上角搜索框",
+      "takeaway": "只记得国名也能查出处",
+      "source": "source.md",
+      "narration": "只记得小约翰可汗讲过列支敦士登。到底是哪一期来着？",
+      "estimatedSeconds": 5.266666666666667,
+      "assets": [
+        "assets/home.png"
+      ],
+      "evidence": {
+        "type": "screen",
+        "subject": "从主页推近右上角搜索框",
+        "layers": [
+          "screen"
+        ]
+      }
+    },
+    {
+      "id": "clue",
+      "title": "输入国名",
+      "kind": "media",
+      "visualIntent": "定位已输入的列支敦士登",
+      "takeaway": "使用全站搜索查国名",
+      "source": "source.md",
+      "narration": "打开通辽宇宙知识库，在右上角输入列支敦士登，按回车。",
+      "estimatedSeconds": 5.733333333333333,
+      "assets": [
+        "assets/typed.png"
+      ],
+      "evidence": {
+        "type": "screen",
+        "subject": "定位已输入的列支敦士登",
+        "layers": [
+          "screen"
+        ]
+      }
+    },
+    {
+      "id": "detail",
+      "title": "视频有几条？",
+      "kind": "media",
+      "visualIntent": "横向展开检索页，强调视频分类中的零条结果",
+      "takeaway": "视频分类显示零条",
+      "source": "source.md",
+      "narration": "奇怪，视频这一栏显示零条。难道是记错了？",
+      "estimatedSeconds": 4.633333333333334,
+      "assets": [
+        "assets/match.png"
+      ],
+      "evidence": {
+        "type": "screen",
+        "subject": "横向展开检索页，强调视频分类中的零条结果",
+        "layers": [
+          "screen"
+        ]
+      }
+    },
+    {
+      "id": "change",
+      "title": "点开国家档案",
+      "kind": "media",
+      "visualIntent": "保留筛选栏，先指向国家分类，再推近国名并点击",
+      "takeaway": "国家分类仍有一条结果",
+      "source": "source.md",
+      "narration": "先别关掉网页，看看旁边。国家这一栏有一条结果，点开列支敦士登。",
+      "estimatedSeconds": 6.9,
+      "assets": [
+        "assets/match.png"
+      ],
+      "evidence": {
+        "type": "interaction",
+        "subject": "保留筛选栏，先指向国家分类，再推近国名并点击",
+        "layers": [
+          "screen"
+        ]
+      }
+    },
+    {
+      "id": "result",
+      "title": "找到出处",
+      "kind": "media",
+      "visualIntent": "展开来源截图，先指明期数，再推近原始链接",
+      "takeaway": "资料来源标明第八期",
+      "source": "source.md",
+      "narration": "看，资料来源里写着奇葩小国第八期。点一下标题，就能去看原视频。",
+      "estimatedSeconds": 7.433333333333334,
+      "assets": [
+        "assets/source.png"
+      ],
+      "evidence": {
+        "type": "screen",
+        "subject": "展开来源截图，先指明期数，再推近原始链接",
+        "layers": [
+          "screen"
+        ]
+      }
+    },
+    {
+      "id": "ending",
+      "title": "回到原片",
+      "kind": "media",
+      "visualIntent": "将原视频入口放在左侧特写，指示查看原视频的位置",
+      "takeaway": "档案下方也有原视频链接",
+      "source": "source.md",
+      "narration": "下次忘了视频标题，只要还记得国名，就可以试试这条路。",
+      "estimatedSeconds": 5.766666666666667,
+      "assets": [
+        "assets/watch.png"
+      ],
+      "evidence": {
+        "type": "screen",
+        "subject": "将原视频入口放在左侧特写，指示查看原视频的位置",
+        "layers": [
+          "screen"
+        ]
+      }
+    }
+  ]
+}

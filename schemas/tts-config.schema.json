@@ -1227,6 +1227,42 @@
           "provider": {
             "const": "doubao"
           },
+          "model": {
+            "const": "doubao-seed-tts-3.0"
+          }
+        },
+        "required": [
+          "provider",
+          "model"
+        ]
+      },
+      "then": {
+        "required": [
+          "apiVersion",
+          "format"
+        ],
+        "properties": {
+          "apiVersion": {
+            "const": "v3"
+          },
+          "format": {
+            "const": "mp3"
+          },
+          "endpoint": false,
+          "appIdEnv": false,
+          "accessTokenEnv": false,
+          "resourceIdEnv": false,
+          "userId": false,
+          "requestBody": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "provider": {
+            "const": "doubao"
+          },
           "apiVersion": {
             "const": "v3"
           }

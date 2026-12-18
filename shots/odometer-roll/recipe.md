@@ -41,3 +41,5 @@ visual.kind=metric、template=metric-grid；layer.value 是精度明确的数字
 深色仪表背景、独立数字窗、内高光与白色数字。风格保留配色家族，场景独立定义背景与构图；辅助动作继承宿主。深色背景使用白色标题和字幕，白卡上的正文仍为深色。网页和生产共用同一renderer，当前支持六套风格 + 16:9，状态仍experimental。
 
 当前关键帧与正常速度播放记录见[视觉复核](../../examples/shot-recipes/visual-review/README.md)。
+
+跨场衔接、节拍和可选字段见[动作编排指南](../../references/motion-planning.md)。

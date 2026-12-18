@@ -1,0 +1,50 @@
+{
+  "schemaVersion": "1.0",
+  "assets": [
+    {
+      "id": "home",
+      "path": "assets/home.png",
+      "type": "screenshot",
+      "usage": "scene-media",
+      "intendedUse": "标明全站检索和原片入口的位置",
+      "source": "2026-12-12 · Chromium · https://www.tongliaouniverse.cn/ · home",
+      "license": "产品实拍界面。仅作功能演示，站点及第三方内容保留原有权利。"
+    },
+    {
+      "id": "typed",
+      "path": "assets/typed.png",
+      "type": "screenshot",
+      "usage": "scene-media",
+      "intendedUse": "标明全站检索和原片入口的位置",
+      "source": "2026-12-12 · Chromium · https://www.tongliaouniverse.cn/ · typed",
+      "license": "产品实拍界面。仅作功能演示，站点及第三方内容保留原有权利。"
+    },
+    {
+      "id": "match",
+      "path": "assets/match.png",
+      "type": "screenshot",
+      "usage": "scene-media",
+      "intendedUse": "标明全站检索和原片入口的位置",
+      "source": "2026-12-12 · Chromium · 全站检索列支敦士登时的结果区域，https://www.tongliaouniverse.cn/ · match",
+      "license": "产品实拍界面。仅作功能演示，站点及第三方内容保留原有权利。"
+    },
+    {
+      "id": "source",
+      "path": "assets/source.png",
+      "type": "screenshot",
+      "usage": "scene-media",
+      "intendedUse": "标明全站检索和原片入口的位置",
+      "source": "2026-12-12 · Chromium · https://www.tongliaouniverse.cn/country/principality-of-liechtenstein/ · source",
+      "license": "产品实拍界面。仅作功能演示，站点及第三方内容保留原有权利。"
+    },
+    {
+      "id": "watch",
+      "path": "assets/watch.png",
+      "type": "screenshot",
+      "usage": "scene-media",
+      "intendedUse": "标明全站检索和原片入口的位置",
+      "source": "2026-12-12 · Chromium · https://www.tongliaouniverse.cn/country/principality-of-liechtenstein/ · watch",
+      "license": "产品实拍界面。仅作功能演示，站点及第三方内容保留原有权利。"
+    }
+  ]
+}

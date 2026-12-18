@@ -46,10 +46,13 @@ export const ShotSchema = z.discriminatedUnion('id', [
   z.object({id: z.literal('word-roll'), ...identity, slots: z.object({prefix: ref, items: z.array(ref).min(2).max(4), suffix: ref.optional()}).strict()}).strict(),
   z.object({id: z.literal('text-column-converge'), ...identity, slots: z.object({prefix: ref, items: z.array(ref).min(2).max(4), result: ref}).strict()}).strict(),
   z.object({id: z.literal('evidence-relay'), ...identity, slots: z.object({items: z.array(ref).min(2).max(4), keywords: z.array(ref).min(2).max(4)}).strict()}).strict(),
-  z.object({id: z.literal('row-embed'), ...identity, treatment: z.literal('masking-tape').optional(), slots: z.object({items: z.array(ref).min(2).max(4)}).strict()}).strict(),
+  z.object({id: z.literal('row-embed'), motionDetail: z.literal('continuous-v1').optional(), ...identity, treatment: z.literal('masking-tape').optional(), slots: z.object({items: z.array(ref).min(2).max(4)}).strict()}).strict(),
   z.object({id: z.literal('structure-then-text'), ...identity, slots: z.object({items: z.array(ref).min(2).max(4)}).strict()}).strict(),
   z.object({id: z.literal('timeline-travel'), ...identity, spacing: z.literal('ordinal'), slots: z.object({items: z.array(ref).min(2).max(4)}).strict()}).strict(),
-  z.object({id: z.literal('odometer-roll'), ...identity, slots: z.object({metric: ref}).strict()}).strict()
+  z.object({id: z.literal('odometer-roll'), ...identity,
+    growthDots: z.object({fromChart: ref.optional(),
+      sourceBar: z.object({x: z.number().nonnegative(), y: z.number().nonnegative(), width: z.number().positive(), height: z.number().positive()}).strict().optional(),
+      base: z.number().int().positive().max(119), total: z.number().int().positive().max(120)}).strict().optional(), slots: z.object({metric: ref}).strict()}).strict()
 ]);
 const budget = z.object({min: z.number().int().nonnegative(), max: z.number().int().positive(), labelMax: z.number().int().positive().optional(), textMax: z.number().int().positive().optional()}).strict();
 export const ShotManifestSchema = z.object({

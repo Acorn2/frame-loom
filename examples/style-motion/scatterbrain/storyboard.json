@@ -1,0 +1,510 @@
+{
+  "schemaVersion": "2.4",
+  "layoutPolicy": "content-first-v1",
+  "style": {
+    "id": "scatterbrain",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "lxgw-wenkai",
+    "version": "1.522"
+  },
+  "shotRecipes": [
+    {
+      "id": "paper-title",
+      "version": "1.2.0"
+    },
+    {
+      "id": "card-stack",
+      "version": "1.2.0"
+    },
+    {
+      "id": "row-embed",
+      "version": "1.2.0"
+    },
+    {
+      "id": "list-reveal",
+      "version": "1.2.0"
+    },
+    {
+      "id": "split-text-stagger",
+      "version": "1.2.0"
+    }
+  ],
+  "project": {
+    "title": "窗台上哪儿最亮？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationFrames": 711,
+    "durationSec": 23.7,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "template": "statement",
+      "purpose": "opening",
+      "title": "窗台上哪儿最亮？",
+      "primaryClaim": "一天里，窗台上哪儿最亮？",
+      "visual": {
+        "kind": "statement",
+        "explanation": "在窗台上找光斑",
+        "representation": "diagram",
+        "source": "窗台观察日记"
+      },
+      "shot": {
+        "id": "paper-title",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1"
+        }
+      },
+      "narration": "一天里，窗台上哪儿最亮？",
+      "durationFrames": 105,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "窗台上"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "哪儿最亮？"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 10,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 32,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-0-0",
+          "start": 0,
+          "end": 105,
+          "text": "一天里，窗台上哪儿最亮？"
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "template": "statement",
+      "purpose": "process",
+      "title": "给阳光腾个地方",
+      "primaryClaim": "把小盆栽挪开，拿出白纸、铅笔，再找一本旧日历。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "把观察需要的四件物品依次摆上桌",
+        "representation": "diagram",
+        "source": "窗台观察日记"
+      },
+      "shot": {
+        "id": "card-stack",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2",
+            "i3"
+          ]
+        }
+      },
+      "narration": "把小盆栽挪开，拿出白纸、铅笔，再找一本旧日历。",
+      "durationFrames": 153,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "label": "小盆栽",
+          "text": "先挪到一旁"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "label": "白纸",
+          "text": "铺在窗台上"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "label": "铅笔",
+          "text": "描出轮廓"
+        },
+        {
+          "id": "i3",
+          "type": "card",
+          "label": "旧日历",
+          "text": "记下日期"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 18,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 36,
+          "duration": 18
+        },
+        {
+          "id": "i3-enter",
+          "target": "i3",
+          "action": "enter",
+          "start": 54,
+          "duration": 18
+        },
+        {
+          "id": "i0-focus",
+          "target": "i0",
+          "action": "focus",
+          "start": 74,
+          "duration": 26
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-1-0",
+          "start": 0,
+          "end": 47,
+          "text": "把小盆栽挪开，"
+        },
+        {
+          "id": "caption-1-1",
+          "start": 47,
+          "end": 100,
+          "text": "拿出白纸、铅笔，"
+        },
+        {
+          "id": "caption-1-2",
+          "start": 100,
+          "end": 153,
+          "text": "再找一本旧日历。"
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "template": "statement",
+      "purpose": "process",
+      "title": "同一扇窗，三个时刻",
+      "primaryClaim": "早上，光斑在左边。中午移到了中间，傍晚只剩一条细缝。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "按早中晚贴好三张记录",
+        "representation": "diagram",
+        "source": "窗台观察日记"
+      },
+      "shot": {
+        "id": "row-embed",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2"
+          ]
+        },
+        "treatment": "masking-tape"
+      },
+      "narration": "早上，光斑在左边。中午移到了中间，傍晚只剩一条细缝。",
+      "durationFrames": 192,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "label": "早上",
+          "text": "光斑在左边"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "label": "中午",
+          "text": "光斑移到中间"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "label": "傍晚",
+          "text": "只剩一条细缝"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 12,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 48,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 84,
+          "duration": 18
+        },
+        {
+          "id": "i0-tape",
+          "target": "i0",
+          "action": "tape",
+          "start": 30,
+          "duration": 18
+        },
+        {
+          "id": "i1-tape",
+          "target": "i1",
+          "action": "tape",
+          "start": 66,
+          "duration": 18
+        },
+        {
+          "id": "i2-tape",
+          "target": "i2",
+          "action": "tape",
+          "start": 102,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-2-0",
+          "start": 0,
+          "end": 66,
+          "text": "早上，光斑在左边。"
+        },
+        {
+          "id": "caption-2-1",
+          "start": 66,
+          "end": 126,
+          "text": "中午移到了中间，"
+        },
+        {
+          "id": "caption-2-2",
+          "start": 126,
+          "end": 192,
+          "text": "傍晚只剩一条细缝。"
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "template": "statement",
+      "purpose": "process",
+      "title": "把光留在纸上",
+      "primaryClaim": "沿着光斑描一圈，写上时间，再把几张纸叠起来。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "按描边、标时、叠纸的顺序画出步骤",
+        "representation": "diagram",
+        "source": "窗台观察日记"
+      },
+      "shot": {
+        "id": "list-reveal",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2"
+          ]
+        }
+      },
+      "narration": "沿着光斑描一圈，写上时间，再把几张纸叠起来。",
+      "durationFrames": 159,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "node",
+          "label": "描一圈",
+          "text": "沿着光斑的边缘",
+          "glyph": "document"
+        },
+        {
+          "id": "i1",
+          "type": "node",
+          "label": "记时间",
+          "text": "写在轮廓旁边",
+          "glyph": "document"
+        },
+        {
+          "id": "i2",
+          "type": "node",
+          "label": "叠一叠",
+          "text": "让纸的四角对齐",
+          "glyph": "document"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 38,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 76,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-3-0",
+          "start": 0,
+          "end": 58,
+          "text": "沿着光斑描一圈，"
+        },
+        {
+          "id": "caption-3-1",
+          "start": 58,
+          "end": 159,
+          "text": "写上时间，再把几张纸叠起来。"
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "template": "statement",
+      "purpose": "closing",
+      "title": "阳光画了一张地图",
+      "primaryClaim": "原来，阳光也能画一张地图。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "落在阳光画出的地图上",
+        "representation": "diagram",
+        "source": "窗台观察日记"
+      },
+      "shot": {
+        "id": "split-text-stagger",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1"
+        }
+      },
+      "narration": "原来，阳光也能画一张地图。",
+      "durationFrames": 102,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "阳光"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "画了一张地图"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 9,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 36,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-4-0",
+          "start": 0,
+          "end": 102,
+          "text": "原来，阳光也能画一张地图。"
+        }
+      ]
+    }
+  ],
+  "palette": {
+    "schemaVersion": "1.1",
+    "source": "custom",
+    "referenceAssets": [],
+    "colors": {
+      "accent": "#f6d84a",
+      "accentAlt": "#245ea8",
+      "lightBackground": "#f6f7fa",
+      "darkBackground": "#192330",
+      "surface": "#fff3b0",
+      "ink": "#202530",
+      "muted": "#515560",
+      "captionInk": "#245ea8"
+    }
+  }
+}

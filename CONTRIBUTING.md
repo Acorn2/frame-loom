@@ -38,7 +38,7 @@ When schema definitions change, also run `npm run generate:schemas` and include 
 
 For runtime changes, validate and render the relevant example, then run `qa:storyboard` and inspect all contact-sheet pages. For layout changes, run `npm run test:content-layout -- --all --only <sample-id,...>` against relevant library samples. It preserves each fixture's font and checks required event and handoff frames.
 
-CI is configured to validate, render, inspect, and QA the README's bundled silent preview. It also checks shared Codex / Claude Skill registration and code-title / barn-door layouts across six styles with the same Linux font packages as Pages. These checks do not prove actual agent loading, document planning, or complete human playback.
+CI validates, renders, inspects and runs QA on the [20-second setup fixture](references/installation.en.md). For the README walkthrough, also run the [quick start](README.en.md#quick-start) locally and inspect the pointer and the resulting page. CI checks shared Codex / Claude Skill registration and code-title / barn-door layouts across six styles with the same Linux font packages as Pages. Agent loading, document planning and complete playback need separate review.
 
 ## Open a pull request
 

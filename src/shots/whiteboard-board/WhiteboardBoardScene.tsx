@@ -4,7 +4,7 @@ import {ShotShell, type ShotRenderProps} from '../ShotShell';
 import type {ShotPlan} from '../compile-shot';
 import type {StoryboardLayer} from '../../schemas/storyboard';
 import type {BoardElement} from './schema';
-import {boardArrow, boardShape, BOARD_FILLS, clamp, strokeProgress, textSeconds, travelTip, type StrokePart} from './drawing';
+import {boardArrow, boardShape, BOARD_FILLS, clamp, strokeProgress, textSeconds, liftedTip, travelTip, type StrokePart} from './drawing';
 import {drawingProgress, pointOnPath, type Point} from '../whiteboard/drawing';
 
 type TextLine = {text: string; width: number; x: number; y: number; from: number; to: number};
@@ -77,8 +77,18 @@ export function WhiteboardBoardScene(props: ShotRenderProps & {plan: ShotPlan}) 
       </svg> : null}
       {e.kind === 'sticker' ? <div data-layout-node={layer.id} style={{position: 'absolute', left: e.x, top: e.y, width: e.width, height: imageHeight, opacity: imageProgress > 0 ? 1 : 0, clipPath: `inset(0 ${(1 - imageProgress) * 100}% 0 0)`}}><Img src={layer.assetDataUri ?? layer.asset!} style={{width: '100%', height: '100%', objectFit: 'contain'}}/></div> : null}
       <div data-layout-node={e.kind === 'sticker' ? `${layer.id}-label` : layer.id} style={{position: 'absolute', left: e.x, top: box.y, width: e.width, height: e.height - (box.y - e.y), opacity: textProgress > 0 ? 1 : 0}}>
-        {textLines.map((line, index) => {const f = clamp((textProgress - line.from) / (line.to - line.from || 1));
-          if (f > 0 && f < 1) tips.push({x: line.x + line.width * f, y: line.y + box.size * .65});
+        {textLines.map((line, index) => {
+          const raw = (textProgress - line.from) / (line.to - line.from || 1);
+          const next = textLines[index + 1];
+          const pause = shot.motionDetail && next ? .2 : 0;
+          const f = clamp(raw / (1 - pause));
+          const y = line.y + box.size * .65;
+          if (next && pause && raw >= 1 - pause && raw <= 1) {
+            tips.push(liftedTip({x: line.x + line.width, y}, {x: next.x, y: next.y + box.size * .65}, (raw - 1 + pause) / pause));
+          } else if (f > 0 && f < 1) {
+            const stroke = shot.motionDetail ? .053 * box.size * Math.sin(2 * Math.PI * f * [...line.text].length) : 0;
+            tips.push({x: line.x + line.width * f, y: y + stroke});
+          }
           return <div data-layout-text-group key={index} style={{position: 'absolute', left: line.x - e.x, top: line.y - box.y, width: line.width + 4, height: box.size * 1.3, fontFamily: tokens.bodyFont, fontSize: box.size, lineHeight: 1.3, fontWeight: 400, whiteSpace: 'pre', color: colors[e.kind === 'sticker' ? 'muted' : e.color], opacity: f > 0 ? 1 : 0, clipPath: `inset(0 ${(1 - f) * 100}% 0 0)`}}>{line.text}</div>;
         })}
       </div>
@@ -89,7 +99,7 @@ export function WhiteboardBoardScene(props: ShotRenderProps & {plan: ShotPlan}) 
     travels.push({...beat, first: parts[0]!.points[0]!, last: parts.at(-1)!.points.at(-1)!});
     return <g key={link.id}>{strokes(parts, progress(link.id), link.id)}</g>;
   });
-  const pen = tips.at(-1) ?? travelTip(frame, travels, fps), scale = width / 1920;
+  const pen = tips.at(-1) ?? travelTip(frame, travels, fps, Boolean(shot.motionDetail)), scale = width / 1920;
   return <ShotShell {...props} ownTitle fullCanvas>
     <div style={{position: 'absolute', inset: 0, width: 1920, height: 1080, transform: `scale(${scale})`, transformOrigin: 'top left'}}>
       <div aria-hidden style={{position: 'absolute', inset: 0, backgroundImage: `radial-gradient(${tokens.grid} 1.6px, transparent 1.6px)`, backgroundSize: '40px 40px', backgroundPosition: '20px 20px', opacity: .58}}/>

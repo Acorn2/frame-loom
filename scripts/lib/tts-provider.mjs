@@ -5,7 +5,7 @@ import {spawnSync} from 'node:child_process';
 import crypto from 'node:crypto';
 import {URL} from 'node:url';
 import {resolveDoubaoV3Auth, resolveTtsVoiceType} from './tts-profiles.mjs';
-import {parseDoubaoAdditions, TtsConfigSchema} from '../../src/schemas/tts-config.ts';
+import {parseDoubaoAdditions, SEED3_MODEL, TtsConfigSchema} from '../../src/schemas/tts-config.ts';
 
 const PROVIDER_HOSTS = {
   minimax: new Set(['api.minimax.cn', 'api.minimax.io']),
@@ -208,7 +208,53 @@ async function requestAliyun(text, config) {
   return readBinaryAudio(audioResponse, '阿里百炼');
 }
 
+async function requestSeed3(text, config) {
+  if (['.', '..'].includes(config.voiceType)) throw new Error('无效的音色 ID。');
+  const endpoint = 'https://voice.cn-beijing.volces.com/api/v3/text-to-speech/' + encodeURIComponent(config.voiceType) + '/streaming';
+  const response = await globalThis.fetch(endpoint, {
+    method: 'POST', redirect: 'error', signal: globalThis.AbortSignal.timeout(config.timeoutMs),
+    headers: {...resolveDoubaoV3Auth(config).headers, 'Content-Type':'application/json', 'X-Request-Id':crypto.randomUUID()},
+    body: JSON.stringify({
+      text, model_id: config.model, enable_subtitle: true,
+      output_format: {format:config.format, sample_rate:config.sampleRate, bit_rate:config.sampleRate === 8000 ? 64000 : 160000},
+      voice_settings: {speed:config.speedRatio, volume:config.volumeRatio, instructions:config.instructions ? [config.instructions] : []}
+    })
+  });
+  const bytes = await readBoundedResponse(response);
+  const chunks = [], speechWords = [];
+  let ready = false, closed = false;
+  for (const line of bytes.toString('utf8').split(/\r?\n/u)) {
+    if (!line.trim()) continue;
+    let event;
+    try { event = JSON.parse(line); } catch { throw new Error('Seed TTS 3.0 响应格式错误，HTTP ' + response.status); }
+    if (!response.ok || event?.event === 'error') {
+      const code = String(event?.error?.code ?? '');
+      if (response.status === 403 && code === 'forbidden') {
+        throw new Error('Seed TTS 3.0 HTTP 403 · forbidden，请确认 API Key 所属项目已开通语音合成大模型 3.0 并有权调用该接口。');
+      }
+      throw new Error(`Seed TTS 3.0 HTTP ${response.status} · ${/^[\w.-]{1,64}$/u.test(code) ? code : '请求失败'}`);
+    }
+    if (closed || !event || (!ready && event.event !== 'ready')) throw new Error('Seed TTS 3.0 事件顺序异常。');
+    if (event.event === 'ready' && !ready) ready = true;
+    else if (event.event === 'audio' && typeof event.audio === 'string' && /^[A-Za-z0-9+/]+={0,2}$/u.test(event.audio)) {
+      const chunk = Buffer.from(event.audio, 'base64');
+      if (!chunk.length || chunk.toString('base64').replace(/=+$/u,'') !== event.audio.replace(/=+$/u,'')) throw new Error('Seed TTS 3.0 音频片段无效。');
+      chunks.push(chunk);
+    } else if (event.event === 'alignment' && Array.isArray(event.words)) {
+      for (const w of event.words) {
+        if (typeof w?.word !== 'string' || !Number.isFinite(w.startTime) || !Number.isFinite(w.endTime)
+          || w.startTime < 0 || w.endTime < w.startTime) throw new Error('Seed TTS 3.0 字词时间戳无效。');
+        speechWords.push({text: w.word, startSec: w.startTime, endSec: w.endTime});
+      }
+    } else if (event.event === 'final' && event.reason === 'TTS_STREAM_FINAL_REASON_CLOSED' && event.is_final === true) closed = true;
+    else throw new Error('Seed TTS 3.0 返回异常事件。');
+  }
+  if (!closed || !chunks.length) throw new Error('Seed TTS 3.0 音频流不完整。');
+  return {audio:Buffer.concat(chunks),speechWords};
+}
+
 async function requestDoubao(text, config) {
+  if (config.model === SEED3_MODEL) return requestSeed3(text, config);
   const configuredEndpoint = config.endpoint ?? process.env.VOLC_TTS_ENDPOINT ?? process.env.DOUBAO_TTS_ENDPOINT;
   if (!configuredEndpoint) {
     throw new Error('豆包 TTS 缺少 endpoint：请在 tts-config.json 配置 endpoint，或设置 VOLC_TTS_ENDPOINT。');

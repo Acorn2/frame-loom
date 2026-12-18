@@ -66,6 +66,8 @@
 
 ## 真实预览
 
+[九条完整样片与观看时间点](../examples/style-motion/README.md)对应风格卡的播放入口。运行 `npm run preview:style-motion` 生成 1080p 候选，追加 `-- --checks` 可换用第二组材料。确认更新时运行 `npm run preview:style-motion -- --force`，通过自动 QA 后覆盖本地公开样片，同时更新风格卡封面。各风格的样片使用对应的推荐字体，用户的字体选择独立保留。
+
 三套 AI 插画入口为手绘白板、批注图解与情境叙事。手绘白板保留[原创18秒样片](../examples/whiteboard-original/README.md)、逐行书写、贴纸、Rough.js线条和同步铅笔。另两套展示同主题、同旁白文本的30秒静音样片：大幅主体与源图区域批注，以及完整场景与连贯人物，见[正式样片](../examples/illustration-directions/README.md)。旧文字样片及配方在[兼容示例](../examples/text-led-video/README.md)保留。封面与样片来自所选风格的实际 renderer，公开样片使用 Your Brand。场景与附属能力来自 `examples/shot-recipes/` 的公开契约样例：
 
 ```bash
@@ -78,7 +80,6 @@ npm run library
 ```bash
 npm run preview:illustrated -- --styles annotated-reasoning,editorial-typography
 npm run preview:library -- --styles annotated-reasoning,editorial-typography
-node scripts/prepare-style-covers.mjs
 npm run build:library
 ```
 
@@ -86,9 +87,9 @@ npm run build:library
 
 首次生成需要 FFmpeg、可运行的 Remotion 浏览器和本机渲染时间。这只生成公开配方样片，输出在 Git 忽略的 `library/previews/`，不创建用户生产视频。页面启动前无需等待生成，样片缺失或过期时展示中性占位与明确状态，仍可查看说明和选择配方；生成结束后重新运行 `npm run library`，或运行 `npm run build:library` 并刷新正在打开的页面。
 
-样片由实际 renderer 驱动，按原始画布排版后缩为 横屏960×540／竖屏540×960；播放样片时使用原始速度。镜头样片覆盖六套当前风格的 16:9 横屏及4项已声明支持的9:16竖屏配方；卡片、详情与变体读取当前所选风格的实际样片。所有配方保持 experimental；样片播放不代表真实旁白、成片 QA 或人工交付批准。
+镜头配方样片由实际 renderer 驱动，按原始画布排版后缩为 横屏960×540／竖屏540×960；播放样片时使用原始速度。镜头样片覆盖六套当前风格的 16:9 横屏及4项已声明支持的9:16竖屏配方；卡片、详情与变体读取当前所选风格的实际样片。所有配方保持 experimental；样片播放不代表真实旁白、成片 QA 或人工交付批准。
 
-`preview:library` 校验公开分镜、素材、安全区与文本布局后，复用一次打包生成 396 个样片（原六套风格各含43个横屏场景、4个竖屏场景、9个宿主动作、5个换章和2个已支持变体，共63 × 6；白板11个横屏场景，另外两套主风格各2个横屏场景；另加三条方向各自专属的1个横屏配方）。完成态图片与样片来源写入 `library/previews/manifest.json`。源码、风格、配方或 fixture 改动会失效预览指纹，页面不再使用旧封面或旧动画，也不以历史fixture截图或其他配方画面替代；重新生成即可。生成失败保留此前完成的样片，后续运行继续补齐。
+`preview:library` 校验公开分镜、素材、安全区与文本布局后，复用一次打包生成 398 个样片（原六套风格各含43个横屏场景、4个竖屏场景、9个宿主动作、5个换章和2个已支持变体，共63 × 6；白板11个横屏场景，另外两套主风格各 3 个横屏场景（含旧版兼容配方）；另加三条方向各自专属的1个横屏配方）。完成态图片与样片来源写入 `library/previews/manifest.json`。源码、风格、配方或 fixture 改动会失效预览指纹，页面不再使用旧封面或旧动画，也不以历史fixture截图或其他配方画面替代；重新生成即可。生成失败保留此前完成的样片，后续运行继续补齐。
 
 基础图解与收尾的公开样片包含“标记主张→留下出处→说明联系”的顺序图解和一个收尾标题：节点依次入场、连线展开、结论显示，卡片封面展示图解完成态。
 

@@ -1,0 +1,56 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "窗台上哪儿最亮？",
+      "kind": "statement",
+      "visualIntent": "在窗台上找光斑",
+      "source": "窗台观察日记",
+      "estimatedSeconds": 3.5,
+      "takeaway": "一天里，窗台上哪儿最亮？",
+      "narration": "一天里，窗台上哪儿最亮？"
+    },
+    {
+      "id": "scene-2",
+      "title": "给阳光腾个地方",
+      "kind": "statement",
+      "visualIntent": "把观察需要的四件物品依次摆上桌",
+      "source": "窗台观察日记",
+      "estimatedSeconds": 5.1,
+      "takeaway": "把小盆栽挪开，拿出白纸、铅笔，再找一本旧日历。",
+      "narration": "把小盆栽挪开，拿出白纸、铅笔，再找一本旧日历。"
+    },
+    {
+      "id": "scene-3",
+      "title": "同一扇窗，三个时刻",
+      "kind": "statement",
+      "visualIntent": "按早中晚贴好三张记录",
+      "source": "窗台观察日记",
+      "estimatedSeconds": 6.4,
+      "takeaway": "早上，光斑在左边。中午移到了中间，傍晚只剩一条细缝。",
+      "narration": "早上，光斑在左边。中午移到了中间，傍晚只剩一条细缝。"
+    },
+    {
+      "id": "scene-4",
+      "title": "把光留在纸上",
+      "kind": "statement",
+      "visualIntent": "按描边、标时、叠纸的顺序画出步骤",
+      "source": "窗台观察日记",
+      "estimatedSeconds": 5.3,
+      "takeaway": "沿着光斑描一圈，写上时间，再把几张纸叠起来。",
+      "narration": "沿着光斑描一圈，写上时间，再把几张纸叠起来。"
+    },
+    {
+      "id": "scene-5",
+      "title": "阳光画了一张地图",
+      "kind": "statement",
+      "visualIntent": "落在阳光画出的地图上",
+      "source": "窗台观察日记",
+      "estimatedSeconds": 3.4,
+      "takeaway": "原来，阳光也能画一张地图。",
+      "narration": "原来，阳光也能画一张地图。"
+    }
+  ]
+}

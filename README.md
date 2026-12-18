@@ -6,7 +6,7 @@
 
 <h1>FrameLoom</h1>
 
-**从文档到讲稿、分镜、审片与视频交付**
+**把文章、截图和数据做成讲解视频**
 
 A local video production workflow for Codex, Claude Code, and other coding agents
 
@@ -19,13 +19,24 @@ A local video production workflow for Codex, Claude Code, and other coding agent
 
 </div>
 
-**FrameLoom 是由 Coding Agent 执行的本地视频生产工作流。** 你提供文章、讲稿或产品材料，Agent 编排逐场计划、讲稿和分镜，按需接入配音，再交给你播放审片。你可以按时间码提出修改，先确认修改镜头，再生成新版整片，最终交付静音预览、干净画面底片或有声视频。
-
-你通过 **Skill** 安装和调用这套工作流，Remotion 按分镜在本机渲染图解与动画。项目保留创作计划、素材来源、审阅反馈和交付记录，方便下一次会话继续制作，也支持按固定系列配置制作多期。
+把材料交给 Codex 或 Claude Code，告诉它观众最需要看懂哪一步。FrameLoom 在本机生成讲稿、分镜和视频。看完后直接说“把点开国家档案的那一步放慢”，就能先审修改过的镜头。
 
 ## 效果展示
 
-**先按你要解释的内容看样片。** 编辑讲解、机制图解与产品实演均由正式配方渲染，为 40 秒、1080p 静音样片，用于观察构图、信息展开与取景。
+| 产品教程 | AI 插画科普 | 数据讲解 |
+| --- | --- | --- |
+| [![从检索结果点开国家档案](examples/visual-stories/search/preview.gif)](examples/visual-stories/search/preview.mp4) | [![从毛毛虫到成蝶的四个阶段](examples/visual-stories/butterfly/preview.gif)](examples/visual-stories/butterfly/preview.mp4) | [![同样的数值，改变纵轴起点](examples/visual-stories/scale/preview.gif)](examples/visual-stories/scale/preview.mp4) |
+| [搜到零条视频，还能找到原片吗？](examples/visual-stories/search/preview.mp4) | [毛毛虫的翅膀从哪儿来？](examples/visual-stories/butterfly/preview.mp4) | [两倍高，只差十？](examples/visual-stories/scale/preview.mp4) |
+| 36 秒 · 跟着指针找到原片入口 | 42 秒 · 看幼虫蠕动、蛹摆动和成蝶展翅 | 39 秒 · 看柱子拆成圆点，数出多了多少 |
+
+点击动图看完整视频。三条样片均有中文字幕，无音轨。数据为演示数值，网页保留采集时的真实状态。
+
+[听有声白板案例 · 68 秒](examples/nature-museum-case/previews/nature-museum-narrated.mp4) · [查看三条样片的材料、分镜与复现方法](examples/visual-stories/README.md) · [按风格看九条完整样片](examples/style-motion/README.md) · [用自己的材料试一次](#快速开始)
+
+<details>
+<summary>更多样片与风格对照</summary>
+
+以下三条为 40 秒、1080p 静音样片，用于观察构图、信息展开与取景。
 
 | 文章、观点与数据 | 原理、流程与系统 | 产品介绍与功能教程 |
 | --- | --- | --- |
@@ -40,6 +51,8 @@ A local video production workflow for Codex, Claude Code, and other coding agent
 - **知识与故事讲解**：[儿童自然博物馆案例 · 68 秒 · 含旁白](examples/nature-museum-case/previews/nature-museum-narrated.mp4)，展示白板书写、插画与四阶段图解。[材料与来源](examples/nature-museum-case/README.md)
 
 [按用途浏览配方库](https://acorn2.github.io/frame-loom/) · [新配方与素材来源](examples/scenario-directions/README.md)。产品样片保留捕获时的真实网页，具体入口可能随版本调整；机制片的时间码与编号、编辑片的 90 与 100 均为明确标注的示意，不对应业务实测。公开样片不等于交付批准，正式成片仍需完整播放复核。在线站点需发布本版本后显示新入口。
+
+</details>
 
 ## 适合用来做什么
 
@@ -86,7 +99,15 @@ cd frame-loom
 npm ci
 ```
 
-在 Coding Agent 中打开整个 `frame-loom` 仓库：
+**想先跑出一条视频？** 用自带截图和分镜在本地试跑，无需 Agent、TTS 或 API Key。首次渲染可能下载浏览器。
+
+```bash
+npm run render:storyboard -- examples/visual-stories/search/storyboard.json .tmp/search.mp4 --mode fast
+```
+
+打开 `.tmp/search.mp4`，跟着指针从搜索框找到原片入口。预期为约 36 秒的横屏静音审片版。再次试跑请更换输出文件名。
+
+要制作新视频，在 Coding Agent 中打开整个 `frame-loom` 仓库。Agent 的使用权限与费用取决于你选择的服务。
 
 | Agent | 如何使用 |
 | --- | --- |
@@ -94,31 +115,14 @@ npm ci
 | Claude Code | 在仓库根目录运行 `claude --plugin-dir .`，再输入 `/frame-loom:frame-loom` |
 | 其他 Coding Agent | 让它先读取仓库根目录的 [SKILL.md](SKILL.md)，从这里运行所有命令 |
 
-第一条静音预览无需配置 TTS 或 API Key。首次渲染可能下载浏览器；Agent 的使用权限与费用按你选择的服务准备。
-
-<details>
-<summary>想先确认环境？直接渲染自带样片，无需 Agent</summary>
-
-在终端执行：
-
-```bash
-npm run render:storyboard -- examples/creator-production-pilot/storyboard.json .tmp/quick-start/preview-silent.mp4 --mode fast
-npm run inspect:output -- .tmp/quick-start/preview-silent.mp4 examples/creator-production-pilot/storyboard.json
-```
-
-看到 `OUTPUT OK` 后，用本机播放器打开 `.tmp/quick-start/preview-silent.mp4`。预期为 1920×1080、30 fps、20 秒的静音视频。输出目录会自动创建；再次试跑时换一个文件名。此路线使用现成分镜，体验文档编排请继续下一步。
-
-</details>
-
 ### 2. 用自带文档做第一条视频
 
 无需先准备自己的材料。在 **Agent 对话框**粘贴：
 
 ```text
-请使用 frame-loom Skill，读取 examples/creator-production-pilot/source/source.md，
-用墨白杂志风格（retro-zine）制作 16:9 横屏静音预览。
-使用 fast 模式，根据文档推荐镜头并直接继续制作。
-完成后给我可打开的本机审片链接，说明视频实际路径、时长、检查结果和下一步。
+使用 frame-loom Skill，把 examples/visual-stories/scale/source.md 做成横屏静音预览。
+让观众看懂为什么 90 和 100 会看起来差一倍。保持这两个数字，演示纵轴起点回到零。
+用 fast 模式直接制作，完成后先给我可打开的本机审片链接。
 ```
 
 Agent 会新建 `projects/YYYYMMDD-内容主题/`，保留原文，编写逐场计划并导出讲稿与审阅表，再编排分镜、渲染和执行 QA。**预览阶段的结果是项目中的 `output/preview-silent.mp4`，以及可打开的本机审片链接、实际时长和检查结果。** 视频带审片标记且没有声音；新文档的内容与时长由实际编排决定。
@@ -140,6 +144,10 @@ Agent 会新建 `projects/YYYYMMDD-内容主题/`，保留原文，编写逐场�
 ## 选一种喜欢的风格
 
 在配方库先选**产品教程、机制流程、文章观点、知识故事**之一，看对应用途的实际样片，再选择画法、字体和制作设置。用途筛选只改变浏览范围，保留当前制作选择。
+
+新建 2.4 项目时，Agent 先根据原文和观众要解决的问题比较选题、选择开头，核对结尾能回答什么。已有明确主题或逐字稿时沿用你的要求。[看同一份客流记录如何改写成备货决策](examples/content-planning/README.md) · [了解选题与审稿](references/content-planning.md)
+
+选择风格后由 Agent 按材料选镜。草稿转为正式分镜时，[动作编排器](references/motion-planning.md)会在已选范围内安排入场、辅助动作和相邻镜头的衔接。已有正式分镜保持不变。
 
 原六套图文动效在主入口收敛为三条方向：
 

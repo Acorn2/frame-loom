@@ -9,6 +9,10 @@
           "type": "string",
           "const": "annotated-image"
         },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
+        },
         "version": {
           "type": "string",
           "const": "1.2.0"
@@ -56,6 +60,121 @@
           "additionalProperties": {
             "type": "object",
             "properties": {
+              "entrance": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "settle",
+                  "wipe"
+                ]
+              },
+              "carry": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1920
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1080
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1920
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1080
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              },
+              "parts": {
+                "minItems": 2,
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pivot": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "cycles": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8
+                    },
+                    "phase": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "turn": {
+                      "type": "number",
+                      "minimum": -30,
+                      "maximum": 30
+                    },
+                    "hinge": {
+                      "type": "number",
+                      "minimum": -80,
+                      "maximum": 80
+                    },
+                    "travel": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": -0.15,
+                          "maximum": 0.15
+                        },
+                        {
+                          "type": "number",
+                          "minimum": -0.15,
+                          "maximum": 0.15
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "pivot",
+                    "cycles",
+                    "phase",
+                    "turn",
+                    "hinge",
+                    "travel"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -184,6 +303,10 @@
               "target": {
                 "type": "string",
                 "minLength": 1
+              },
+              "pace": {
+                "type": "string",
+                "const": "glide"
               },
               "crop": {
                 "type": "object",
@@ -345,6 +468,10 @@
           "type": "string",
           "const": "scene-narrative"
         },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
+        },
         "version": {
           "type": "string",
           "const": "1.2.0"
@@ -392,6 +519,121 @@
           "additionalProperties": {
             "type": "object",
             "properties": {
+              "entrance": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "settle",
+                  "wipe"
+                ]
+              },
+              "carry": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1920
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1080
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1920
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1080
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              },
+              "parts": {
+                "minItems": 2,
+                "maxItems": 16,
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "pivot": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    },
+                    "cycles": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 8
+                    },
+                    "phase": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "turn": {
+                      "type": "number",
+                      "minimum": -30,
+                      "maximum": 30
+                    },
+                    "hinge": {
+                      "type": "number",
+                      "minimum": -80,
+                      "maximum": 80
+                    },
+                    "travel": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "number",
+                          "minimum": -0.15,
+                          "maximum": 0.15
+                        },
+                        {
+                          "type": "number",
+                          "minimum": -0.15,
+                          "maximum": 0.15
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "required": [
+                    "pivot",
+                    "cycles",
+                    "phase",
+                    "turn",
+                    "hinge",
+                    "travel"
+                  ],
+                  "additionalProperties": false
+                }
+              },
               "kind": {
                 "type": "string",
                 "enum": [
@@ -521,6 +763,10 @@
                 "type": "string",
                 "minLength": 1
               },
+              "pace": {
+                "type": "string",
+                "const": "glide"
+              },
               "crop": {
                 "type": "object",
                 "properties": {
@@ -579,6 +825,10 @@
         "id": {
           "type": "string",
           "const": "editorial-explainer"
+        },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
         },
         "version": {
           "type": "string",
@@ -649,6 +899,50 @@
                 "type": "number",
                 "exclusiveMinimum": 0,
                 "maximum": 1080
+              },
+              "entrance": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "settle",
+                  "wipe"
+                ]
+              },
+              "carry": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1920
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1080
+                  },
+                  "width": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1920
+                  },
+                  "height": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1080
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "width",
+                  "height"
+                ],
+                "additionalProperties": false
+              },
+              "flyFrom": {
+                "type": "string",
+                "minLength": 1
               },
               "kind": {
                 "type": "string",
@@ -782,6 +1076,17 @@
                 ],
                 "additionalProperties": false
               },
+              "unitRows": {
+                "type": "boolean",
+                "const": true
+              },
+              "measure": {
+                "type": "string",
+                "enum": [
+                  "difference",
+                  "baseline"
+                ]
+              },
               "accent": {
                 "type": "string",
                 "minLength": 1
@@ -812,6 +1117,10 @@
                       "max"
                     ],
                     "additionalProperties": false
+                  },
+                  "pace": {
+                    "type": "string",
+                    "const": "screen"
                   }
                 },
                 "required": [
@@ -895,6 +1204,10 @@
           "type": "string",
           "const": "mechanism-map"
         },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
+        },
         "version": {
           "type": "string",
           "const": "1.2.0"
@@ -945,6 +1258,18 @@
                 "type": "number",
                 "exclusiveMinimum": 0,
                 "maximum": 1080
+              },
+              "entrance": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "settle",
+                  "wipe"
+                ]
+              },
+              "carry": {
+                "type": "boolean",
+                "const": true
               },
               "kind": {
                 "type": "string",
@@ -1152,6 +1477,10 @@
           "type": "string",
           "const": "product-showcase"
         },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
+        },
         "version": {
           "type": "string",
           "const": "1.2.0"
@@ -1202,6 +1531,18 @@
                 "type": "number",
                 "exclusiveMinimum": 0,
                 "maximum": 1080
+              },
+              "entrance": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "settle",
+                  "wipe"
+                ]
+              },
+              "carry": {
+                "type": "boolean",
+                "const": true
               },
               "kind": {
                 "type": "string",
@@ -1331,6 +1672,10 @@
                 "type": "string",
                 "minLength": 1
               },
+              "pace": {
+                "type": "string",
+                "const": "glide"
+              },
               "box": {
                 "type": "object",
                 "properties": {
@@ -1392,6 +1737,66 @@
                   "y",
                   "width",
                   "height"
+                ],
+                "additionalProperties": false
+              },
+              "pointer": {
+                "type": "object",
+                "properties": {
+                  "spotlight": {
+                    "type": "object",
+                    "properties": {
+                      "x": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "y": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "width": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      },
+                      "height": {
+                        "type": "number",
+                        "exclusiveMinimum": 0,
+                        "maximum": 1
+                      }
+                    },
+                    "required": [
+                      "x",
+                      "y",
+                      "width",
+                      "height"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "point",
+                      "click"
+                    ]
+                  },
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "mode",
+                  "x",
+                  "y"
                 ],
                 "additionalProperties": false
               },
@@ -2128,6 +2533,10 @@
           "type": "string",
           "const": "scroll-brake"
         },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
+        },
         "version": {
           "type": "string",
           "const": "1.2.0"
@@ -2633,6 +3042,10 @@
         "id": {
           "type": "string",
           "const": "document-write"
+        },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
         },
         "version": {
           "type": "string",
@@ -3151,6 +3564,10 @@
         "id": {
           "type": "string",
           "const": "whiteboard-board"
+        },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
         },
         "version": {
           "type": "string",
@@ -4606,6 +5023,10 @@
           "type": "string",
           "const": "row-embed"
         },
+        "motionDetail": {
+          "type": "string",
+          "const": "continuous-v1"
+        },
         "version": {
           "type": "string",
           "enum": [
@@ -4745,6 +5166,58 @@
             "1.1.0",
             "1.2.0"
           ]
+        },
+        "growthDots": {
+          "type": "object",
+          "properties": {
+            "fromChart": {
+              "type": "string",
+              "minLength": 1
+            },
+            "sourceBar": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "x",
+                "y",
+                "width",
+                "height"
+              ],
+              "additionalProperties": false
+            },
+            "base": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 119
+            },
+            "total": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 120
+            }
+          },
+          "required": [
+            "base",
+            "total"
+          ],
+          "additionalProperties": false
         },
         "slots": {
           "type": "object",

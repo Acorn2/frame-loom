@@ -1,5 +1,6 @@
 import {compareAssetIssues} from './lib/compare-assets.mjs';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {AssetManifestSchema} from '../src/schemas/asset-manifest.ts';
@@ -11,6 +12,24 @@ import {generatedAssetIssues} from './lib/illustrations.mjs';
 function isInsideDirectory(directory, candidate) {
   const relative = path.relative(directory, candidate);
   return relative !== '' && relative !== '..' && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+
+// File names alone cannot distinguish the result from a renamed copy of the input.
+// Call only after every asset path has passed manifest and file checks.
+export function checkClickResults(scenes, fingerprint) {
+  const issues = [];
+  for (const [index, scene] of scenes.entries()) {
+    if (scene.shot?.id !== 'product-showcase') continue;
+    const clicks = scene.shot.focus.filter(f => f.pointer?.mode === 'click');
+    if (!clicks.length) continue;
+    const screenshots = s => s?.shot?.id === 'product-showcase'
+      ? s.layers.filter(l => l.type === 'screenshot' && l.asset && s.shot.slots.items.includes(l.id)) : [];
+    const before = new Set(screenshots(scene).map(l => fingerprint(l.asset)));
+    if (!screenshots(scenes[index + 1]).some(l => !before.has(fingerprint(l.asset)))) {
+      issues.push(`scene ${scene.id}: 点击后请在下一场展示新的界面截图，改名或重复使用原图无法呈现操作结果。`);
+    }
+  }
+  return issues;
 }
 
 export function validateAssets(storyboardPath, manifestPath) {
@@ -114,6 +133,10 @@ export function validateAssets(storyboardPath, manifestPath) {
         issues.push(`scene ${scene.id}, layer ${layer.id}: object 在 asset-manifest.json 中必须登记为 image：${asset.path}`);
       }
     }
+  }
+  if (!issues.length) {
+    const digest = file => createHash('sha256').update(fs.readFileSync(path.resolve(path.dirname(resolvedStoryboard), file))).digest('hex');
+    issues.push(...checkClickResults(storyboard.scenes, digest));
   }
   return issues;
 }

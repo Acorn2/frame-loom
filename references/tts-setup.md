@@ -30,6 +30,29 @@ macOS/Linux 使用下面各服务的 `export` 示例；Windows PowerShell 对应
 
 ## 豆包
 
+### Seed TTS 3.0
+
+使用[单向流式 HTTP 接口](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-http-streaming?lang=zh)时，在项目 `audio/tts-config.json` 中单独配置。下例选用[官方音色列表](https://docs.volcengine.com/docs/doubao-voice/voice-list-3-0-1)中的 Tina老师 3.0。
+
+```json
+{
+  "schemaVersion": "1.0",
+  "enabled": true,
+  "provider": "doubao",
+  "apiVersion": "v3",
+  "model": "doubao-seed-tts-3.0",
+  "apiKeyEnv": "VOLC_TTS_API_KEY",
+  "voiceType": "multi_female_yingyujiaoxue_v3_uranus_bigtts",
+  "format": "mp3",
+  "sampleRate": 24000,
+  "timeoutMs": 150000
+}
+```
+
+在本地环境设置 `VOLC_TTS_API_KEY`。模型名决定接口，单写 `apiVersion: v3` 仍沿用旧协议。3.0 固定使用官方域名，不能混用旧地址、资源 ID、App ID、Access Token 或 `requestBody`。支持 `speedRatio` 和 `volumeRatio`（均为 0.5 至 2）及单条 `instructions`。本适配器请求 MP3 和字词时间戳。`ready` 仅表示本地预检成功。若收到 [403 forbidden](https://docs.volcengine.com/docs/doubao-voice/seed-tts-3-0-errors)，请核对密钥所属项目是否开通该服务和接口权限。
+
+### 旧版 v3 接口
+
 “火山 TTS”与这里的“豆包 TTS”是同一服务的不同称呼：火山引擎提供平台与 API，豆包语音提供模型。作为对照的 [whiteboard-video 实现](https://github.com/trustfuture/simon-skills/blob/master/skills/whiteboard-video/lib/tts/tts.mjs) 使用 HTTP Chunked v3；FrameLoom 默认使用 SSE v3，两者的合成、声音复刻和时间戳能力相同，区别在响应封装。沿用 `provider: "doubao"` 即可；也可显式将 endpoint 改为 `https://openspeech.bytedance.com/api/v3/tts/unidirectional`。
 
 在[火山引擎语音 API Key 控制台](https://console.volcengine.com/speech/new/setting/apikeys?projectName=default)取得 API Key，并在控制台及[音色列表](https://www.volcengine.com/docs/6561/1257544)核对音色 ID 和对应 Resource ID。当前预设使用 [HTTP v3 单向流式接口](https://www.volcengine.com/docs/6561/1598757)。三个值必须属于实际开通的服务组合；不要把其他服务的资源 ID 或音色名称混用。

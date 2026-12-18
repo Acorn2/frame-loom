@@ -9,13 +9,16 @@ Use this checklist after the storyboard is reviewed and again after rendering. A
 The Agent completes [narration writing and review](narration-writing.md) before handoff or production. Include the narration checks below in the existing script/storyboard review: `fast` self-review continues automatically, and `review` uses the same creator approval. These checks add no confirmation step or automatic TTS audition.
 
 - [ ] For a new project, `project-input.json` records the creator's selected `document` or `document-images` mode; the storyboard follows it.
+- [ ] Compare the opening with the actual answer, confirm evidence and limits, and check what each scene adds. Look at the first visible labels for premature reveals. Use [content review](content-planning.md) for 2.4 plans.
 - [ ] `route-card.md` compares document-supported narrative and visual routes; the selected route has original text support.
 - [ ] `content-gaps.md` names any unsupported claim or unclear relationship by claim and shot, with a narrower wording or visual revision.
 - [ ] Each key claim in `shot-map.md` points to a source excerpt and an existing storyboard scene ID.
 - [ ] The mapped scene visibly supports its claim, and replacing one scene does not silently change the others.
 - [ ] Claims match the source; uncertainty is visible.
+- [ ] Editable Chinese narration went through the [editor handoff](narration-writing.md#调用中文母语编辑器) before script handoff or voice generation. If the editor could not be loaded, the applicable local review was completed. The deterministic and semantic review results reflect the checks actually performed.
 - [ ] Narration preserves necessary conditions, exceptions, numeric scope, attribution and the creator's position; simplified wording does not strengthen claims or invent facts and experiences.
 - [ ] Narration uses concise, natural everyday speech for the intended audience, explains necessary unfamiliar terms and keeps references clear; explicit verbatim requirements and fixed series endings are preserved.
+- [ ] Where the picture already shows the action or evidence, the voice helps the viewer understand why it matters, how it works or what follows. Repeated labels or numbers help the listener identify the subject or grasp the conclusion.
 - [ ] The narration was read continuously in scene order without headings, then checked against each scene's source and visual intent; no repeated introductions, unexplained causal jumps or mid-sentence scene cuts remain. Text review is not reported as audio listening.
 - [ ] Every scene has one clear job.
 - [ ] Each current 2.4 or legacy 2.3 scene has one conclusion and a `visual.kind` that visibly explains the actual difference, order, relationship, change, sourced number or media content; the shot does more than attach an icon to text.

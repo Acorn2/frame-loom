@@ -95,7 +95,7 @@ export function createExports(catalog, selection, locale = 'zh') {
       : '简要展示逐场安排后直接完成制作与 QA，不新增组合确认步骤。');
   if (state.shotSelection === 'auto') {const hint = directionRecipeHint(state.style, state.canvas); if (hint) prompt.push(hint);}
   prompt.push('', '【交付与复核】', `缺少文档或必需素材时先请我提供，不生成占位内容、不补造事实${goal === 'master' ? '。' : '，不退回静音结果。'}`,
-    '交接时给我可直接打开的审稿或审片入口，并说明下一步。',
+    '交付先给文件链接。审阅时给入口和下一步。',
     '修改时先给镜头预览，等我确认后再生成整片。');
   return {prompt: locale === 'en' ? englishProductionPrompt(catalog, state, {purpose, audioMode, mode, warning: shotSelectionWarning(catalog, state)}) : prompt.join('\n'), purpose, audioMode, mode};
 }

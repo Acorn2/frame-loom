@@ -40,6 +40,8 @@ npm run workflow:checkpoint -- projects/<项目> review drafts/outline.md "先�
 
 旁白默认使用简洁易懂、自然顺口的大白话，保留原文事实、必要条件、数字口径和不确定性。Agent 按[旁白写作与复核指南](narration-writing.md)先理顺整条讲解，再编排逐场表达；导出后连续通读讲稿，并逐场核对来源和画面意图。`fast` 自行复核后继续，`review` 将听得懂、说得顺和含义准确合并到原有讲稿分镜审核，不增加确认步骤。用户指定的语气或逐字保留要求优先，已有确认稿、匹配录音和系列固定结尾按原要求保留。
 
+可编辑的中文旁白在初稿完成后调用已安装的 `chinese-native-editor`，按视频口播润色并核对原意，再将逐场正文导出为讲稿或用于配音。调用方式及独立安装的本地复核流程见[调用中文母语编辑器](narration-writing.md#调用中文母语编辑器)。
+
 一个场景的写法如下：
 
 ```json
@@ -76,7 +78,7 @@ npm run init:project -- --slug compare-details --series examples/whiteboard-orig
 
 ## 边看边提意见，按镜头复核新版
 
-1. Agent 在已有候选视频通过 QA 后运行 `npm run review:player -- projects/<项目>`，把终端显示的本机链接交给创作者。播放到有问题的位置，点「暂停并记问题」，描述要改什么，再点「保存反馈」。可以连续记多条或关闭后重新打开。
+1. 有声视频或画面底片通过自动 QA 后，Agent 运行 `npm run export:delivery -- projects/<项目>`，先给创作者可直接打开的 MP4。底片另附讲稿和逐镜时间表。需要记录修改时，运行 `npm run review:player -- projects/<项目>`，打开终端显示的本机链接，播放到对应位置后点「暂停并记问题」，再点「保存反馈」。可以连续记多条或关闭后重新打开。
 2. Agent 用 `npm run workflow:status -- projects/<项目>` 接手。反馈记录保留原话、视频版本、时间码和场景 ID；换场重叠会记录两个镜头。先用 `archive:revision` 归档当前候选，按场景修订。采用逐场计划时从计划改起，重新导出并同步分镜。若改旁白，更新音频、字幕和实际镜头时长。TTS 项目先准备与新版匹配的音频包。
 3. Agent 运行 `npm run review:preview -- projects/<项目> <反馈编号>`。它沿用原版用途与声音，只渲染对应镜头区间，另存独立 MP4。场景改名或拆分时可在最后传入替代场景 ID。多条意见可在同一批编辑后分别生成预览。
 4. 创作者刷新播放器，在反馈旁播放修改镜头。展开「时码与字幕」可看到全片新旧时长、受影响场景的起止时码和每条显示字幕的新旧时间。底片会标明无显示字幕。外部字幕使用文件时码，TTS 的字幕时间来源取自配音包。
@@ -122,7 +124,7 @@ npm run init:project -- --slug compare-details --series examples/whiteboard-orig
 | 这一步要拿到什么 | 音频与阶段 | 主要文件 | `run.json` 的 `deliveryStatus` |
 | --- | --- | --- | --- |
 | 静音审片预览 | 不用音频，一阶段 | `output/preview-silent.mp4` | `preview-only`；仅供检查画面 |
-| 供后期剪辑的干净画面底片 | 不用音频，一阶段；可在外部完成最终视频 | `output/visual-master-vNNN.mp4`、讲稿、逐镜时间表 | 自动 QA 后 `visual-handoff-pending`；全片视觉复核后 `visual-handoff-ready` |
+| 供后期剪辑的干净画面底片 | 不用音频，一阶段；可在外部完成最终视频 | MP4、讲稿、逐镜时间表（CSV） | 自动 QA 后 `visual-handoff-pending`；全片视觉复核后 `visual-handoff-ready` |
 | 使用真实 TTS 的项目内有声视频 | 配置可用时可一阶段完成渲染 | `output/pilot-audio.mp4` | 自动 QA 后 `manual-review-pending`；全片复核后 `release-ready` |
 | 先交讲稿，再等外部配音回流 | 两阶段；第一阶段**不生成 MP4** | 先交 `output/script-handoff/`，音频回来后再交 `output/pilot-audio.mp4` | 先 `script-ready`，再 `manual-review-pending` |
 | 先交画面底片，之后让外部配音回流 | 两阶段；第一阶段**确实生成静音 MP4** | 先交底片，再另出 `output/pilot-audio.mp4` | 先 `visual-handoff-pending`／`visual-handoff-ready`，再 `manual-review-pending` |
@@ -431,7 +433,7 @@ npm run init:project -- --slug product-walkthrough --style studio-frame --canvas
 
 ### 3. Agent 负责的项目文件
 
-首次使用按开头的自然语言示例即可，不必执行这里的命令。若手动初始化，请将原文完整复制到 `source/source.md`，同时记录原始路径。Agent 填写 `route-card.md`、`content-gaps.md` 和 `shot-map.md`，核对原文与镜头工作。新 2.4 项目从逐场计划导出讲稿和审阅表，随后按 ID 编排 `storyboard.draft.json`；旧项目可沿用手写讲稿。图片模式还需填写 `visual-sources.md`，把真实图片登记到 `asset-manifest.json` 并放入对应的 `media` 镜头。**初始化草稿的 20 秒和占位文字不能直接拿来出片。**
+首次使用按开头的自然语言示例即可，不必执行这里的命令。若手动初始化，请将原文完整复制到 `source/source.md`，同时记录原始路径。Agent 先按[选题与内容复核](content-planning.md)填写 `content-brief.md`，再填写 `route-card.md`、`content-gaps.md` 和 `shot-map.md`，核对原文与镜头工作。新 2.4 项目从逐场计划导出讲稿和审阅表，随后按 ID 编排 `storyboard.draft.json`；旧项目可沿用手写讲稿。图片模式还需填写 `visual-sources.md`，把真实图片登记到 `asset-manifest.json` 并放入对应的 `media` 镜头。**初始化草稿的 20 秒和占位文字不能直接拿来出片。**
 
 ### 4. 生成与检查预览
 
@@ -472,6 +474,8 @@ npm run approve:visual-handoff -- projects/my-video projects/my-video/output/vis
 ```
 
 状态变为 `visual-handoff-ready`，表示 **FrameLoom 的画面交接完成**。这不代表用户在外部剪辑软件制作的最终视频已在本项目验收。现有连续录屏输入和出镜画面合成不属于此底片能力。
+
+有声视频和底片均可在自动 QA 后导出到项目的 `交付/<版本>/`。待审版本的 MP4 带 `-待审` 后缀。通过相应用途的人工复核与批准后，再运行 `npm run export:delivery -- projects/<项目>` 可领取正式版本。底片时间表的结束帧为不包含的边界，剪辑时以帧列为准。相同版本重复导出会复用原包。生产、审片和复现记录保存在工程目录。
 
 若先交讲稿给外部录音，第一阶段不渲染 MP4：
 

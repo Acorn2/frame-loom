@@ -36,7 +36,7 @@ export function getCaptionOverlayLayout({
   };
 }
 
-export function CaptionOverlay({captions, tokens}: {captions: CaptionCue[]; tokens: StyleTokens}) {
+export function CaptionOverlay({captions, tokens, mobile}: {captions: CaptionCue[]; tokens: StyleTokens; mobile?: boolean}) {
   const frame = useCurrentFrame();
   const {fps, width, height} = useVideoConfig();
   const seconds = frame / fps;
@@ -44,6 +44,7 @@ export function CaptionOverlay({captions, tokens}: {captions: CaptionCue[]; toke
   const cue = shortCues.find((item) => seconds >= item.startSec && seconds < item.endSec);
   if (!cue) return null;
   const layout = getCaptionOverlayLayout({width, height, safeArea: tokens.safeArea});
+  if (mobile) return <PhoneCaption text={cue.text} tokens={tokens} />;
   return (
     <div style={{
       position: 'absolute', left: layout.left, right: layout.right, bottom: layout.bottom,
@@ -59,4 +60,9 @@ export function CaptionOverlay({captions, tokens}: {captions: CaptionCue[]; toke
       </div>
     </div>
   );
+}
+
+export function PhoneCaption({text, tokens}: {text: string; tokens: StyleTokens}) {
+  return <div data-layout-caption style={{...captionTextStyle(tokens), position:'absolute', top:1570,
+    left:72, width:864, lineHeight:1.35, fontSize:Math.min(54, Math.floor(860 / Math.max(1, [...text].length))), zIndex:100}}>{text}</div>;
 }

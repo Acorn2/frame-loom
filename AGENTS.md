@@ -40,6 +40,8 @@ npm run inspect:output -- /tmp/frame-loom-preview.mp4 examples/article-video/sto
 
 ## 约束
 
+制作或修订可编辑的中文视频旁白时，初稿完成后调用已安装的 `chinese-native-editor`。按[旁白写作与复核指南](references/narration-writing.md#调用中文母语编辑器)交接纯旁白、检查原意并同步逐场计划与分镜。
+
 生产空间管理见 `references/artifact-storage.md`：修订使用 `archive:revision` 紧凑归档，不递归复制输出和缓存；审片索引保留全覆盖并共享同帧 JPEG，单包图片上限 128 MiB。`inspect:storage` 只读审计；256 MiB 项目提示不授权自动删除历史、素材或付费音频。
 
 - 配方库面向用户的卡片、详情与复制指令不展示风格或镜头版本号；使用名称与ID选择，内部生产契约保留兼容性与复现记录。镜头选择库只展示当前可选风格的配方，AI 插画风格专属内置镜头不进入卡片、搜索和分类统计；共享可选镜头保留，完整 catalog、样片与生产能力不裁剪。
@@ -55,6 +57,8 @@ npm run inspect:output -- /tmp/frame-loom-preview.mp4 examples/article-video/sto
 - `storyboard.draft.json` 不得直接作为生产渲染输入。
 - 真实产品界面、字体、音乐和图片必须有来源说明；v0.1 示例只使用 CSS 和文本。
 - 系统层不得依赖某一个示例的文案、素材或产品事实。
+
+新 2.4 项目按 [选题与编导复核](references/content-planning.md) 在 `content-brief.md` 记录选题取舍和证据边界。Agent 负责语义判断，`review:content` 提供只读核对。沿用原有审核轮次，旧项目不自动迁移。
 
 新初始化的 2.4 项目从版本化 `scene-plan.json` 创作旁白与画面意图，`export:scene-plan` 导出讲稿和逐场审阅表；正式分镜按稳定场景 ID 与顺序核对。旧项目中的非正式计划不自动采用。
 

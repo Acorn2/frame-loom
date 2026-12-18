@@ -3,6 +3,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {pathToFileURL} from 'node:url';
 import {createHash} from 'node:crypto';
+import {performance} from 'node:perf_hooks';
 import {assertProjectOutput, outputBoundary} from './lib/project-files.mjs';
 import {compileStoryboardShots} from '../src/shots/compile-shot.ts';
 import {getSceneTimeline} from '../src/timeline/scene-timeline.ts';
@@ -84,8 +85,43 @@ export function selectReviewFrames(storyboard) {
 }
 
 export const REVIEW_MEDIA_LIMIT_BYTES = 128 * 1024 * 1024;
+const frameJpegOptions = ['-q:v', '4', '-pix_fmt', 'yuvj444p'];
+const sheetJpegOptions = ['-q:v', '5', '-pix_fmt', 'yuvj444p'];
 const mediaHash = file => createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 const managedMediaName = name => /^(frame-\d+|contact-sheet(?:-\d+)?)-[a-f0-9]{64}\.jpg$/.test(name);
+
+let cachedFpsModeSupport;
+export function supportsFpsMode() {
+  if (cachedFpsModeSupport !== undefined) return cachedFpsModeSupport;
+  const check = spawnSync('ffmpeg', ['-hide_banner', '-h', 'long'], {encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});
+  cachedFpsModeSupport = check.status === 0 && typeof check.stdout === 'string' && check.stdout.includes('-fps_mode');
+  return cachedFpsModeSupport;
+}
+
+function canBatchReviewFrames(video, frameNumbers, project) {
+  if (frameNumbers.length < 12 || frameNumbers.length > 256 || frameNumbers.at(-1) + 1 > frameNumbers.length * 36) return false;
+  if (!supportsFpsMode()) return false;
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v',
+    '-show_entries', 'format=start_time:stream=codec_name,time_base,start_pts:packet=pts,flags', '-of', 'json', video],
+  {encoding: 'utf8', maxBuffer: 4 * 1024 * 1024});
+  if (probe.status !== 0) return false;
+  let parsed;
+  try { parsed = JSON.parse(probe.stdout); } catch { return false; }
+  const {format, streams, packets} = parsed ?? {};
+  if (Number(format?.start_time) !== 0 || streams?.length !== 1 || packets?.length !== project.durationFrames ||
+      streams[0].codec_name !== 'h264' || streams[0].start_pts !== 0) return false;
+  const [numerator, denominator] = (streams[0].time_base ?? '').split('/').map(Number);
+  const ticks = denominator / (numerator * project.fps);
+  return Number.isSafeInteger(ticks) && ticks > 0 &&
+    packets.every(packet => Number.isSafeInteger(packet.pts) && typeof packet.flags === 'string' && !packet.flags.includes('D')) &&
+    packets.map(packet => packet.pts).sort((left, right) => left - right).every((pts, index) => pts === ticks * index);
+}
+
+export function balancedSum(expressions) {
+  if (expressions.length === 1) return expressions[0];
+  const middle = Math.floor(expressions.length / 2);
+  return `(${balancedSum(expressions.slice(0, middle))}+${balancedSum(expressions.slice(middle))})`;
+}
 
 export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBytes = REVIEW_MEDIA_LIMIT_BYTES} = {}) {
   if (!Number.isSafeInteger(maxBytes) || maxBytes <= 0 || maxBytes > REVIEW_MEDIA_LIMIT_BYTES) throw new Error('审片图片预算必须为正整数字节，且不超过 128 MiB。');
@@ -94,6 +130,8 @@ export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBy
   if (!fs.existsSync(resolvedVideo)) throw new Error(`视频不存在：${resolvedVideo}`);
   const storyboard = JSON.parse(fs.readFileSync(resolvedStoryboard, 'utf8'));
   const frames = selectReviewFrames(storyboard);
+  const frameNumberFor = frame => Math.max(0, Math.min(storyboard.project.durationFrames - 1, Math.round(frame.timeSec * storyboard.project.fps)));
+  const frameNumbers = [...new Set(frames.map(frameNumberFor))].sort((left, right) => left - right);
   const resolvedOutput = path.resolve(outputDir ?? path.join(path.dirname(resolvedVideo), 'review-frames'));
   const boundary = outputBoundary(path.join(resolvedOutput, 'review-frames.json'), path.dirname(resolvedStoryboard));
   const target = name => assertProjectOutput(boundary, path.join(resolvedOutput, name));
@@ -121,16 +159,32 @@ export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBy
     media.push({file: publishedName, bytes, sha256});
     return publishedName;
   };
+  let timings;
   try {
+    const extractionStarted = performance.now();
     const frameFiles = new Map();
+    const batch = canBatchReviewFrames(resolvedVideo, frameNumbers, storyboard.project);
+    if (batch) {
+      const select = balancedSum(frameNumbers.map(frameNumber => `eq(n\\,${frameNumber})`));
+      run('ffmpeg', ['-v', 'error', '-y', '-i', resolvedVideo, '-vf', `select=${select}`, '-fps_mode', 'passthrough',
+        '-frames:v', String(frameNumbers.length), ...frameJpegOptions, '-start_number', '0',
+        path.join(stagingDir, 'batch-%06d.jpg')]);
+      for (const [index, frameNumber] of frameNumbers.entries()) {
+        const extracted = path.join(stagingDir, `batch-${String(index).padStart(6, '0')}.jpg`);
+        const fileName = `frame-${String(frameNumber).padStart(6, '0')}.jpg`;
+        if (!fs.existsSync(extracted)) throw new Error(`无法从视频抽取第 ${frameNumber} 帧。`);
+        fs.renameSync(extracted, path.join(stagingDir, fileName));
+        frameFiles.set(frameNumber, registerMedia(fileName));
+      }
+    }
     frames.forEach((frame, index) => {
-      const frameNumber = Math.max(0, Math.min(storyboard.project.durationFrames - 1, Math.round(frame.timeSec * storyboard.project.fps)));
+      const frameNumber = frameNumberFor(frame);
       const timeSec = frameNumber / storyboard.project.fps;
       let fileName = frameFiles.get(frameNumber);
       if (!frameFiles.has(frameNumber)) {
         fileName = `frame-${String(frameNumber).padStart(6, '0')}.jpg`;
         const stagedFramePath = path.join(stagingDir, fileName);
-        run('ffmpeg', ['-v', 'error', '-y', '-ss', timeSec.toFixed(6), '-i', resolvedVideo, '-frames:v', '1', '-q:v', '2', '-pix_fmt', 'yuvj444p', stagedFramePath]);
+        run('ffmpeg', ['-v', 'error', '-y', '-ss', timeSec.toFixed(6), '-i', resolvedVideo, '-frames:v', '1', ...frameJpegOptions, stagedFramePath]);
         if (!fs.existsSync(stagedFramePath)) throw new Error(`无法从视频抽取 ${frame.label}：${timeSec.toFixed(3)} 秒`);
         fileName = registerMedia(fileName);
         frameFiles.set(frameNumber, fileName);
@@ -141,6 +195,7 @@ export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBy
       manifest.push({...frame, requestedTimeSec: frame.timeSec, timeSec, frameNumber, file: fileName});
     });
 
+    const sheetsStarted = performance.now();
     for (let offset = 0; offset < frames.length; offset += 48) {
       const count = Math.min(48, frames.length - offset);
       const columns = Math.min(3, count);
@@ -151,7 +206,7 @@ export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBy
         '-v', 'error', '-y', '-framerate', '1', '-start_number', String(offset + 1),
         '-i', path.join(stagingDir, 'tile-%04d.jpg'),
         '-vf', `scale=480:-2,tile=${columns}x${rows}:nb_frames=${count}:padding=16:margin=16:color=#111111`,
-        '-frames:v', '1', '-q:v', '2', '-pix_fmt', 'yuvj444p', sheet
+        '-frames:v', '1', ...sheetJpegOptions, sheet
       ]);
       if (!fs.existsSync(sheet) || fs.statSync(sheet).size === 0) throw new Error(`无法生成审片分页：${sheetName}`);
       const publishedSheet = registerMedia(sheetName);
@@ -159,6 +214,8 @@ export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBy
       pages.push({file: publishedSheet, firstFrame: offset + 1, lastFrame: offset + count, startSec: manifest[offset].timeSec, endSec: manifest[offset + count - 1].timeSec});
     }
     const manifestName = 'review-frames.json';
+    timings = {strategy: batch ? 'batch' : 'seek', extractionMs: Math.round(sheetsStarted - extractionStarted),
+      sheetsMs: Math.round(performance.now() - sheetsStarted), ffmpegCalls: (batch ? 1 : frameFiles.size) + pages.length};
     const storage = {format: 'jpeg', fullResolution: true, uniqueFrameCount: frameFiles.size, totalBytes, limitBytes: maxBytes};
     contactSheet = path.join(resolvedOutput, contactSheets[0]);
     fs.writeFileSync(path.join(stagingDir, manifestName), `${JSON.stringify({schemaVersion: '1.1', video: resolvedVideo, storyboard: resolvedStoryboard, frames: manifest, contactSheet: contactSheets[0], contactSheets, pages, storage, media}, null, 2)}\n`);
@@ -194,6 +251,7 @@ export function extractReviewFrames(videoPath, storyboardPath, outputDir, {maxBy
   }
   console.log(`REVIEW FRAMES ${resolvedOutput} (${manifest.length} frames)`);
   console.log(`CONTACT SHEET ${contactSheet}`);
+  console.log(`REVIEW FRAME TIMING ${JSON.stringify(timings)}`);
   return {outputDir: resolvedOutput, frames: manifest, contactSheet, contactSheets, pages, storage: {format: 'jpeg', uniqueFrameCount: media.length - pages.length, totalBytes, limitBytes: maxBytes}};
 }
 

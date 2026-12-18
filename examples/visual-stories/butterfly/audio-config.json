@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "1.0",
+  "voiceover": {
+    "enabled": true,
+    "path": "audio.local/narration.wav",
+    "volume": 1,
+    "source": "macOS Tingting · 本机按短句合成的样片旁白",
+    "license": "Local listening only. Replace with a cleared voice track for distribution."
+  },
+  "captions": {
+    "enabled": true,
+    "path": "captions.srt",
+    "format": "srt",
+    "source": "对应每条本地旁白片段的实测时长"
+  }
+}

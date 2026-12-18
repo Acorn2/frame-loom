@@ -1,0 +1,56 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "到了傍晚，怎么找回早上的阳光？",
+      "kind": "statement",
+      "visualIntent": "分两行给出傍晚和早晨的时间差。",
+      "source": "窗台观察示例 · 窗台上哪儿最亮？",
+      "estimatedSeconds": 5.4,
+      "takeaway": "到了傍晚，还能找出清晨的光落在哪儿吗？",
+      "narration": "到了傍晚，怎么找回早上落在窗台上的那片阳光？"
+    },
+    {
+      "id": "scene-2",
+      "title": "留下一圈铅笔印",
+      "kind": "statement",
+      "visualIntent": "让盆栽、白纸、铅笔和时间依次出现。",
+      "source": "窗台观察示例 · 给阳光腾个地方、把光留在纸上",
+      "estimatedSeconds": 7.8,
+      "takeaway": "给光斑画个轮廓，记下时间。",
+      "narration": "把小盆栽挪开，铺好白纸。用铅笔沿着光斑描一圈，在旁边写上时间。"
+    },
+    {
+      "id": "scene-3",
+      "title": "同一扇窗，三个时刻 · 示例",
+      "kind": "statement",
+      "visualIntent": "并排贴出三个时刻的记录，分别标明位置或形状。",
+      "source": "窗台观察示例 · 同一扇窗，三个时刻",
+      "estimatedSeconds": 7.2,
+      "takeaway": "比一比三次记录，光斑有什么变化？",
+      "narration": "早上，光斑在左边。中午移到了中间。到了傍晚，只剩一条细缝。"
+    },
+    {
+      "id": "scene-4",
+      "title": "要是纸也挪了呢？",
+      "kind": "statement",
+      "visualIntent": "先点明纸的位置，再逐项列出换纸和叠纸的条件。",
+      "source": "窗台观察示例 · 把光留在纸上及对齐条件推演",
+      "estimatedSeconds": 9.6,
+      "takeaway": "换纸时，怎样让两次记录对得上？",
+      "narration": "可要是纸也挪了呢？每次换纸，都得铺在同一个地方。再把几张纸叠起来，四角对齐。"
+    },
+    {
+      "id": "scene-5",
+      "title": "早上的光在左边，轮廓量不出亮度",
+      "kind": "statement",
+      "visualIntent": "先指出清晨的位置，再点明轮廓无法说明亮度。",
+      "source": "窗台观察示例 · 同一扇窗，三个时刻及记录的局限",
+      "estimatedSeconds": 10.8,
+      "takeaway": "纸上留下的是光斑的位置和形状。",
+      "narration": "顺着纸上早晨那圈铅笔印，就能找到阳光落过的地方，在窗台左边。至于哪儿最亮，光看轮廓可看不出来。"
+    }
+  ]
+}

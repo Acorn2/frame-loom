@@ -12,6 +12,8 @@ export function parseDoubaoAdditions(value: unknown): Record<string, unknown> {
   return parsed;
 }
 
+export const SEED3_MODEL = 'doubao-seed-tts-3.0';
+
 const TtsConfigBaseSchema = z.object({
   schemaVersion: z.literal('1.0'),
   enabled: z.boolean(),
@@ -99,6 +101,12 @@ export const TtsConfigSchema = z.discriminatedUnion('provider', [
     volumeRatio: neutral, pitchRatio: neutral, instructions: unavailable, language: unavailable, ...noVoiceControls})
 ]).superRefine((config, ctx) => {
   const issue = (field: string, message: string) => ctx.addIssue({code: 'custom', path: [field], message});
+  if (config.provider === 'doubao' && config.model === SEED3_MODEL) {
+    if (config.apiVersion !== 'v3' || config.format !== 'mp3') issue('format', 'Seed TTS 3.0 需要 v3 和 mp3。');
+    for (const field of ['endpoint','appIdEnv','accessTokenEnv','resourceIdEnv','userId','requestBody'] as const) {
+      if (config[field] !== undefined) issue(field, 'Seed TTS 3.0 使用固定地址和 API Key，请移除旧接口配置。');
+    }
+  }
   if (config.endpoint && config.provider !== 'mock') {
     const hosts = {openai: ['api.openai.com'], elevenlabs: ['api.elevenlabs.io'],
       aliyun: ['dashscope.aliyuncs.com', 'dashscope-intl.aliyuncs.com'], doubao: ['openspeech.bytedance.com'],
@@ -206,6 +214,9 @@ export const TtsConfigSchema = z.discriminatedUnion('provider', [
 export function ttsConfigJsonSchema() {
   return {...z.toJSONSchema(TtsConfigSchema), allOf: [
     {anyOf: [{required: ['voiceType']}, {required: ['voiceTypeEnv']}]},
+    {if: {properties: {provider: {const:'doubao'}, model: {const: SEED3_MODEL}}, required:['provider','model']},
+      then: {required:['apiVersion','format'], properties:{apiVersion:{const:'v3'},format:{const:'mp3'},
+        endpoint:false,appIdEnv:false,accessTokenEnv:false,resourceIdEnv:false,userId:false,requestBody:false}}},
     {if: {properties: {provider: {const: 'doubao'}, apiVersion: {const: 'v3'}}, required: ['provider', 'apiVersion']}, then: {properties: {pitchRatio: {const: 1}}}},
     {if: {properties: {provider: {const: 'doubao'}, apiVersion: {const: 'generic'}}, required: ['provider']}, then: {not: {required: ['instructions']}}},
     {if: {properties: {provider: {const: 'openai'}, model: {enum: ['tts-1', 'tts-1-hd']}}, required: ['provider', 'model']}, then: {not: {required: ['instructions']}}},

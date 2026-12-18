@@ -2,7 +2,7 @@ import eslint from '@eslint/js';
 
 export default [
   {
-    ignores: ['.tmp/**', 'dist/**', 'dist-types/**', 'node_modules/**', 'projects/**/output/**', 'designs/**']
+    ignores: ['.tmp/**', 'dist/**', 'dist-types/**', 'node_modules/**', 'projects/**', 'designs/**']
   },
   eslint.configs.recommended,
   {

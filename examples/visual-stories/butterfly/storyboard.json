@@ -1,0 +1,1411 @@
+{
+  "schemaVersion": "2.4",
+  "style": {
+    "id": "annotated-reasoning",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-sans-sc",
+    "version": "2.005"
+  },
+  "shotRecipes": [
+    {
+      "id": "annotated-image",
+      "version": "1.2.0"
+    },
+    {
+      "id": "semantic-default",
+      "version": "1.0.0"
+    }
+  ],
+  "layoutPolicy": "content-first-v1",
+  "palette": {
+    "schemaVersion": "1.1",
+    "source": "custom",
+    "referenceAssets": [],
+    "colors": {
+      "accent": "#34765b",
+      "accentAlt": "#c66a49",
+      "lightBackground": "#ffffff",
+      "darkBackground": "#17201c",
+      "surface": "#f3f6f4",
+      "ink": "#243b34",
+      "muted": "#65716c",
+      "captionInk": "#42564d"
+    }
+  },
+  "project": {
+    "title": "毛毛虫的翅膀从哪儿来？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 41.56666666666667,
+    "durationFrames": 1247,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "statement",
+      "purpose": "opening",
+      "narration": "毛毛虫和蝴蝶，长得一点也不像。一条小虫，怎么就长出了翅膀？",
+      "durationFrames": 195,
+      "shot": {
+        "id": "annotated-image",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "caterpillar",
+            "butterfly",
+            "question"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 135,
+            "y": 178,
+            "width": 1630,
+            "height": 145,
+            "kind": "text",
+            "fontSize": 86,
+            "weight": "semibold",
+            "color": "ink",
+            "align": "center",
+            "entrance": "rise"
+          },
+          "caterpillar": {
+            "x": 140,
+            "y": 340,
+            "width": 680,
+            "height": 530,
+            "kind": "image",
+            "entrance": "settle"
+          },
+          "butterfly": {
+            "x": 1090,
+            "y": 340,
+            "width": 680,
+            "height": 530,
+            "kind": "image",
+            "entrance": "settle"
+          },
+          "question": {
+            "x": 850,
+            "y": 490,
+            "width": 210,
+            "height": 160,
+            "kind": "text",
+            "fontSize": 110,
+            "weight": "semibold",
+            "color": "accentAlt",
+            "align": "center",
+            "entrance": "wipe"
+          }
+        },
+        "composition": "establish",
+        "kicker": "自然观察手册    /    蝴蝶",
+        "annotations": {},
+        "focus": []
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "毛毛虫的翅膀从哪儿来？"
+        },
+        {
+          "id": "caterpillar",
+          "type": "object",
+          "asset": "assets/caterpillar.png",
+          "fit": "contain",
+          "label": "幼虫"
+        },
+        {
+          "id": "butterfly",
+          "type": "object",
+          "asset": "assets/butterfly.png",
+          "fit": "contain",
+          "label": "成蝶"
+        },
+        {
+          "type": "node",
+          "id": "question",
+          "label": "？"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "caterpillar-reveal",
+          "target": "caterpillar",
+          "action": "reveal",
+          "start": 6,
+          "duration": 18
+        },
+        {
+          "id": "butterfly-reveal",
+          "target": "butterfly",
+          "action": "reveal",
+          "start": 43,
+          "duration": 18
+        },
+        {
+          "id": "question-reveal",
+          "target": "question",
+          "action": "reveal",
+          "start": 97,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "compare",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "并置幼虫与成蝶的外形"
+      },
+      "title": "毛毛虫的翅膀从哪儿来？",
+      "primaryClaim": "毛毛虫和蝴蝶是同一生命的不同阶段"
+    },
+    {
+      "id": "clue",
+      "template": "statement",
+      "purpose": "evidence",
+      "narration": "先看看叶子上这几颗小小的卵。每颗卵里，都藏着一只正在发育的幼虫。",
+      "durationFrames": 217,
+      "shot": {
+        "id": "annotated-image",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "eggs",
+            "note"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 1120,
+            "y": 220,
+            "width": 680,
+            "height": 200,
+            "kind": "text",
+            "fontSize": 68,
+            "weight": "semibold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "eggs": {
+            "x": 115,
+            "y": 170,
+            "width": 925,
+            "height": 715,
+            "kind": "image",
+            "entrance": "rise",
+            "parts": [
+              {
+                "pivot": [
+                  0.08,
+                  0.82
+                ],
+                "cycles": 1,
+                "phase": 0,
+                "turn": 1.6,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.46,
+                  0.4816666666666667
+                ],
+                "cycles": 1,
+                "phase": 0,
+                "turn": 1,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0.009
+                ]
+              },
+              {
+                "pivot": [
+                  0.5283333333333333,
+                  0.4633333333333333
+                ],
+                "cycles": 1,
+                "phase": 0.07692307692307693,
+                "turn": 1,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0.009
+                ]
+              },
+              {
+                "pivot": [
+                  0.585,
+                  0.5116666666666667
+                ],
+                "cycles": 1,
+                "phase": 0.15384615384615385,
+                "turn": 1,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0.009
+                ]
+              },
+              {
+                "pivot": [
+                  0.43833333333333335,
+                  0.5533333333333333
+                ],
+                "cycles": 1,
+                "phase": 0.23076923076923078,
+                "turn": 1,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0.009
+                ]
+              },
+              {
+                "pivot": [
+                  0.5133333333333333,
+                  0.5483333333333333
+                ],
+                "cycles": 1,
+                "phase": 0.3076923076923077,
+                "turn": 1,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0.009
+                ]
+              },
+              {
+                "pivot": [
+                  0.475,
+                  0.605
+                ],
+                "cycles": 1,
+                "phase": 0.38461538461538464,
+                "turn": 1,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0.009
+                ]
+              }
+            ]
+          },
+          "note": {
+            "x": 1130,
+            "y": 500,
+            "width": 674,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 55,
+            "weight": "semibold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          }
+        },
+        "composition": "detail",
+        "kicker": "01    /    卵",
+        "annotations": {
+          "mark": {
+            "region": {
+              "x": 0.39,
+              "y": 0.39,
+              "width": 0.27,
+              "height": 0.285
+            },
+            "fromSide": "right",
+            "toSide": "left",
+            "color": "accentAlt",
+            "via": [
+              [
+                1050,
+                537
+              ]
+            ]
+          }
+        },
+        "focus": [
+          {
+            "trigger": "zoom",
+            "target": "eggs",
+            "crop": {
+              "x": 0.19,
+              "y": 0.2,
+              "width": 0.63,
+              "height": 0.63
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "叶子上的小圆点"
+        },
+        {
+          "id": "eggs",
+          "type": "object",
+          "asset": "assets/eggs-parts.svg",
+          "fit": "contain",
+          "label": "卵簇示意"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "幼虫在卵里发育"
+        }
+      ],
+      "connections": [
+        {
+          "id": "mark",
+          "from": "eggs",
+          "to": "note"
+        }
+      ],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "eggs-reveal",
+          "target": "eggs",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "zoom",
+          "target": "eggs",
+          "action": "focus",
+          "start": 20,
+          "duration": 97
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 97,
+          "duration": 14
+        },
+        {
+          "id": "mark-draw",
+          "target": "mark",
+          "action": "draw",
+          "start": 119,
+          "duration": 24
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "statement",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "叶片微动后推近到卵簇，圈出观察区域"
+      },
+      "title": "叶子上的小圆点",
+      "primaryClaim": "卵里正在发育的是幼虫"
+    },
+    {
+      "id": "detail",
+      "template": "statement",
+      "purpose": "evidence",
+      "narration": "孵出来的幼虫，就是毛毛虫。它可忙了，每天都要吃叶子，慢慢长大。",
+      "durationFrames": 211,
+      "shot": {
+        "id": "annotated-image",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "caterpillar",
+            "note"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 135,
+            "y": 220,
+            "width": 680,
+            "height": 200,
+            "kind": "text",
+            "fontSize": 68,
+            "weight": "semibold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "caterpillar": {
+            "x": 872,
+            "y": 170,
+            "width": 925,
+            "height": 715,
+            "kind": "image",
+            "entrance": "rise",
+            "parts": [
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 1,
+                "phase": 0,
+                "turn": 0,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.7966666666666666,
+                  0.5516666666666666
+                ],
+                "cycles": 2,
+                "phase": 0,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.7316666666666667,
+                  0.53
+                ],
+                "cycles": 2,
+                "phase": 0.07692307692307693,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.6533333333333333,
+                  0.505
+                ],
+                "cycles": 2,
+                "phase": 0.15384615384615385,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.5683333333333334,
+                  0.48833333333333334
+                ],
+                "cycles": 2,
+                "phase": 0.23076923076923078,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.4766666666666667,
+                  0.49166666666666664
+                ],
+                "cycles": 2,
+                "phase": 0.3076923076923077,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.38333333333333336,
+                  0.505
+                ],
+                "cycles": 2,
+                "phase": 0.38461538461538464,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.305,
+                  0.49
+                ],
+                "cycles": 2,
+                "phase": 0.46153846153846156,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.25833333333333336,
+                  0.4266666666666667
+                ],
+                "cycles": 2,
+                "phase": 0.5384615384615384,
+                "turn": 3,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.026
+                ]
+              },
+              {
+                "pivot": [
+                  0.215,
+                  0.35333333333333333
+                ],
+                "cycles": 2,
+                "phase": 0.6153846153846154,
+                "turn": 8,
+                "hinge": 0,
+                "travel": [
+                  0.023,
+                  0.045
+                ]
+              }
+            ]
+          },
+          "note": {
+            "x": 135,
+            "y": 500,
+            "width": 674,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 55,
+            "weight": "semibold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          }
+        },
+        "composition": "detail",
+        "kicker": "02    /    幼虫",
+        "annotations": {
+          "mark": {
+            "region": {
+              "x": 0.22,
+              "y": 0.55,
+              "width": 0.3,
+              "height": 0.17
+            },
+            "fromSide": "left",
+            "toSide": "right",
+            "color": "accentAlt",
+            "via": [
+              [
+                840,
+                536
+              ]
+            ]
+          }
+        },
+        "focus": [
+          {
+            "trigger": "zoom",
+            "target": "caterpillar",
+            "crop": {
+              "x": 0.03,
+              "y": 0.03,
+              "width": 0.94,
+              "height": 0.94
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "毛毛虫的饭桌"
+        },
+        {
+          "id": "caterpillar",
+          "type": "object",
+          "asset": "assets/caterpillar-parts.svg",
+          "fit": "contain",
+          "label": "幼虫示意"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "吃叶子，长身体"
+        }
+      ],
+      "connections": [
+        {
+          "id": "mark",
+          "from": "caterpillar",
+          "to": "note"
+        }
+      ],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "caterpillar-reveal",
+          "target": "caterpillar",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "zoom",
+          "target": "caterpillar",
+          "action": "focus",
+          "start": 20,
+          "duration": 100
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 87,
+          "duration": 14
+        },
+        {
+          "id": "mark-draw",
+          "target": "mark",
+          "action": "draw",
+          "start": 122,
+          "duration": 24
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "statement",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "幼虫各体节依次起伏，头部随之摆动，落定后标出食物"
+      },
+      "title": "毛毛虫的饭桌",
+      "primaryClaim": "幼虫取食并长大"
+    },
+    {
+      "id": "change",
+      "template": "statement",
+      "purpose": "evidence",
+      "narration": "等它长得够大，就会化成蛹。外面看着没动静，里面却在慢慢变成蝴蝶。",
+      "durationFrames": 213,
+      "shot": {
+        "id": "annotated-image",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "chrysalis",
+            "note",
+            "stage"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 1120,
+            "y": 220,
+            "width": 680,
+            "height": 200,
+            "kind": "text",
+            "fontSize": 68,
+            "weight": "semibold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "chrysalis": {
+            "x": 115,
+            "y": 170,
+            "width": 925,
+            "height": 715,
+            "kind": "image",
+            "entrance": "rise",
+            "parts": [
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 1,
+                "phase": 0,
+                "turn": 0,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.505,
+                  0.186
+                ],
+                "cycles": 2,
+                "phase": 0,
+                "turn": 7,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "note": {
+            "x": 1130,
+            "y": 500,
+            "width": 674,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 55,
+            "weight": "semibold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "stage": {
+            "x": 1130,
+            "y": 662,
+            "width": 650,
+            "height": 90,
+            "kind": "text",
+            "fontSize": 40,
+            "weight": "semibold",
+            "color": "muted",
+            "align": "left",
+            "entrance": "wipe"
+          }
+        },
+        "composition": "detail",
+        "kicker": "03    /    蛹",
+        "annotations": {
+          "mark": {
+            "region": {
+              "x": 0.37,
+              "y": 0.39,
+              "width": 0.27,
+              "height": 0.25
+            },
+            "fromSide": "right",
+            "toSide": "left",
+            "color": "accentAlt",
+            "via": [
+              [
+                1050,
+                537
+              ]
+            ]
+          }
+        },
+        "focus": [
+          {
+            "trigger": "zoom",
+            "target": "chrysalis",
+            "crop": {
+              "x": 0.13,
+              "y": 0.09,
+              "width": 0.76,
+              "height": 0.82
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "蛹里面发生了什么？"
+        },
+        {
+          "id": "chrysalis",
+          "type": "object",
+          "asset": "assets/chrysalis-parts.svg",
+          "fit": "contain",
+          "label": "蛹的外形"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "在蛹里变成蝴蝶"
+        },
+        {
+          "type": "node",
+          "id": "stage",
+          "label": "外表安静，内部在变化"
+        }
+      ],
+      "connections": [
+        {
+          "id": "mark",
+          "from": "chrysalis",
+          "to": "note"
+        }
+      ],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "chrysalis-reveal",
+          "target": "chrysalis",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "zoom",
+          "target": "chrysalis",
+          "action": "focus",
+          "start": 20,
+          "duration": 90
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 84,
+          "duration": 14
+        },
+        {
+          "id": "mark-draw",
+          "target": "mark",
+          "action": "draw",
+          "start": 112,
+          "duration": 24
+        },
+        {
+          "id": "stage-reveal",
+          "target": "stage",
+          "action": "reveal",
+          "start": 136,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "statement",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "树枝保持固定，蛹绕悬挂点摆动，落定后讲解内部变化"
+      },
+      "title": "蛹里面发生了什么？",
+      "primaryClaim": "幼虫化蛹后在内部变成成虫"
+    },
+    {
+      "id": "result",
+      "template": "statement",
+      "purpose": "evidence",
+      "narration": "等成蝶从蛹里钻出来，展开翅膀，就能飞去寻找配偶了。",
+      "durationFrames": 171,
+      "shot": {
+        "id": "annotated-image",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "butterfly",
+            "note"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 135,
+            "y": 220,
+            "width": 680,
+            "height": 200,
+            "kind": "text",
+            "fontSize": 68,
+            "weight": "semibold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "butterfly": {
+            "x": 872,
+            "y": 170,
+            "width": 925,
+            "height": 715,
+            "kind": "image",
+            "entrance": "rise",
+            "parts": [
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 4,
+                "phase": 0,
+                "turn": 0,
+                "hinge": 67,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 4,
+                "phase": 0,
+                "turn": 0,
+                "hinge": -67,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 1,
+                "phase": 0,
+                "turn": 0,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "note": {
+            "x": 135,
+            "y": 500,
+            "width": 674,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 55,
+            "weight": "semibold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "wipe"
+          }
+        },
+        "composition": "detail",
+        "kicker": "04    /    成蝶",
+        "annotations": {
+          "mark": {
+            "region": {
+              "x": 0.63,
+              "y": 0.25,
+              "width": 0.25,
+              "height": 0.23
+            },
+            "fromSide": "left",
+            "toSide": "right",
+            "color": "accentAlt",
+            "via": [
+              [
+                840,
+                536
+              ]
+            ]
+          }
+        },
+        "focus": [
+          {
+            "trigger": "zoom",
+            "target": "butterfly",
+            "crop": {
+              "x": 0.025,
+              "y": 0.025,
+              "width": 0.95,
+              "height": 0.95
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "展开翅膀"
+        },
+        {
+          "id": "butterfly",
+          "type": "object",
+          "asset": "assets/butterfly-parts.svg",
+          "fit": "contain",
+          "label": "成蝶"
+        },
+        {
+          "type": "node",
+          "id": "note",
+          "label": "飞去寻找配偶"
+        }
+      ],
+      "connections": [
+        {
+          "id": "mark",
+          "from": "butterfly",
+          "to": "note"
+        }
+      ],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 14
+        },
+        {
+          "id": "butterfly-reveal",
+          "target": "butterfly",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "zoom",
+          "target": "butterfly",
+          "action": "focus",
+          "start": 20,
+          "duration": 80
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 68,
+          "duration": 14
+        },
+        {
+          "id": "mark-draw",
+          "target": "mark",
+          "action": "draw",
+          "start": 102,
+          "duration": 24
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "statement",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "双翼围绕胸部两侧对称振动，翅面展开后标出翼纹"
+      },
+      "title": "展开翅膀",
+      "primaryClaim": "成蝶能飞行和寻找配偶"
+    },
+    {
+      "id": "ending",
+      "template": "graph-explainer",
+      "purpose": "closing",
+      "narration": "从卵到幼虫，再到蛹和成蝶。等雌蝶在叶子上产下卵，新一轮的变化就开始了。",
+      "durationFrames": 240,
+      "shot": {
+        "id": "annotated-image",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "eggs",
+            "caterpillar",
+            "chrysalis",
+            "butterfly",
+            "return"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 140,
+            "y": 188,
+            "width": 1640,
+            "height": 146,
+            "kind": "text",
+            "fontSize": 76,
+            "weight": "semibold",
+            "color": "ink",
+            "align": "center",
+            "entrance": "rise"
+          },
+          "eggs": {
+            "x": 127,
+            "y": 360,
+            "width": 382,
+            "height": 366,
+            "kind": "image",
+            "entrance": "settle"
+          },
+          "caterpillar": {
+            "x": 553,
+            "y": 360,
+            "width": 382,
+            "height": 366,
+            "kind": "image",
+            "entrance": "settle"
+          },
+          "chrysalis": {
+            "x": 979,
+            "y": 360,
+            "width": 382,
+            "height": 366,
+            "kind": "image",
+            "entrance": "settle"
+          },
+          "butterfly": {
+            "x": 1405,
+            "y": 360,
+            "width": 382,
+            "height": 366,
+            "kind": "image",
+            "carry": {
+              "x": 872,
+              "y": 170,
+              "width": 925,
+              "height": 715
+            },
+            "crop": {
+              "x": 0.025,
+              "y": 0.025,
+              "width": 0.95,
+              "height": 0.95
+            },
+            "parts": [
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 4,
+                "phase": 0,
+                "turn": 0,
+                "hinge": 67,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 4,
+                "phase": 0,
+                "turn": 0,
+                "hinge": -67,
+                "travel": [
+                  0,
+                  0
+                ]
+              },
+              {
+                "pivot": [
+                  0.5,
+                  0.5
+                ],
+                "cycles": 1,
+                "phase": 0,
+                "turn": 0,
+                "hinge": 0,
+                "travel": [
+                  0,
+                  0
+                ]
+              }
+            ]
+          },
+          "return": {
+            "x": 710,
+            "y": 765,
+            "width": 500,
+            "height": 99,
+            "kind": "text",
+            "fontSize": 56,
+            "weight": "semibold",
+            "color": "accent",
+            "align": "center",
+            "underline": true,
+            "entrance": "wipe"
+          }
+        },
+        "composition": "closing",
+        "kicker": "自然观察手册    /    一个循环",
+        "annotations": {},
+        "focus": [
+          {
+            "trigger": "land",
+            "target": "butterfly",
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "一片叶子上，新的生命又开始了"
+        },
+        {
+          "id": "eggs",
+          "type": "object",
+          "asset": "assets/eggs.png",
+          "fit": "contain",
+          "label": "卵"
+        },
+        {
+          "id": "caterpillar",
+          "type": "object",
+          "asset": "assets/caterpillar.png",
+          "fit": "contain",
+          "label": "幼虫"
+        },
+        {
+          "id": "chrysalis",
+          "type": "object",
+          "asset": "assets/chrysalis.png",
+          "fit": "contain",
+          "label": "蛹"
+        },
+        {
+          "id": "butterfly",
+          "type": "object",
+          "asset": "assets/butterfly-parts.svg",
+          "fit": "contain",
+          "label": "成蝶"
+        },
+        {
+          "type": "node",
+          "id": "return",
+          "label": "雌蝶产卵"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "butterfly-reveal",
+          "target": "butterfly",
+          "action": "reveal",
+          "start": 0,
+          "duration": 51
+        },
+        {
+          "id": "land",
+          "target": "butterfly",
+          "action": "focus",
+          "start": 0,
+          "duration": 94
+        },
+        {
+          "id": "eggs-reveal",
+          "target": "eggs",
+          "action": "reveal",
+          "start": 6,
+          "duration": 18
+        },
+        {
+          "id": "caterpillar-reveal",
+          "target": "caterpillar",
+          "action": "reveal",
+          "start": 30,
+          "duration": 18
+        },
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 48,
+          "duration": 14
+        },
+        {
+          "id": "chrysalis-reveal",
+          "target": "chrysalis",
+          "action": "reveal",
+          "start": 54,
+          "duration": 18
+        },
+        {
+          "id": "return-reveal",
+          "target": "return",
+          "action": "reveal",
+          "start": 95,
+          "duration": 14
+        },
+        {
+          "id": "return-highlight",
+          "target": "return",
+          "action": "highlight",
+          "start": 112,
+          "duration": 18
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "sequence",
+        "representation": "diagram",
+        "source": "source.md",
+        "explanation": "成蝶继续振翅并缩回右侧，依次补齐卵、幼虫和蛹。四个阶段并列后点出雌蝶产卵"
+      },
+      "title": "一片叶子上，新的生命又开始了",
+      "primaryClaim": "四个阶段组成循环"
+    }
+  ]
+}

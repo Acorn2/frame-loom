@@ -1,0 +1,475 @@
+{
+  "schemaVersion": "2.4",
+  "layoutPolicy": "content-first-v1",
+  "style": {
+    "id": "archive-grid",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-sans-sc",
+    "version": "2.005"
+  },
+  "shotRecipes": [
+    {
+      "id": "paper-title",
+      "version": "1.2.0"
+    },
+    {
+      "id": "compare-reveal",
+      "version": "1.0.0"
+    },
+    {
+      "id": "concept-matrix",
+      "version": "1.2.0"
+    },
+    {
+      "id": "document-write",
+      "version": "1.2.0"
+    },
+    {
+      "id": "list-reveal",
+      "version": "1.2.0"
+    }
+  ],
+  "project": {
+    "title": "雨天客人更多？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationFrames": 846,
+    "durationSec": 28.2,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "template": "statement",
+      "purpose": "opening",
+      "title": "雨天客人更多？",
+      "primaryClaim": "下雨天，小店的客人会更多吗？",
+      "visual": {
+        "kind": "statement",
+        "explanation": "提出雨天与客流的关系",
+        "representation": "diagram",
+        "source": "小店客流 · 示例记录"
+      },
+      "shot": {
+        "id": "paper-title",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1"
+        }
+      },
+      "narration": "下雨天，小店的客人会更多吗？",
+      "durationFrames": 111,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "雨天"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "客人更多？"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 10,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 32,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-0-0",
+          "start": 0,
+          "end": 111,
+          "text": "下雨天，小店的客人会更多吗？"
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "template": "metric-grid",
+      "purpose": "process",
+      "title": "两天的客流记录 · 示例",
+      "primaryClaim": "周六下雨，来了八十人。周一是晴天，来了四十人。",
+      "visual": {
+        "kind": "compare",
+        "explanation": "并排比较周六和周一的示例记录",
+        "representation": "diagram",
+        "source": "小店客流 · 示例记录"
+      },
+      "shot": {
+        "id": "compare-reveal",
+        "version": "1.0.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1"
+          ]
+        }
+      },
+      "narration": "周六下雨，来了八十人。周一是晴天，来了四十人。",
+      "durationFrames": 201,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "node",
+          "label": "周六　雨天",
+          "text": "80 人",
+          "glyph": "document"
+        },
+        {
+          "id": "i1",
+          "type": "node",
+          "label": "周一　晴天",
+          "text": "40 人",
+          "glyph": "document"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 44,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-1-0",
+          "start": 0,
+          "end": 96,
+          "text": "周六下雨，来了八十人。"
+        },
+        {
+          "id": "caption-1-1",
+          "start": 96,
+          "end": 149,
+          "text": "周一是晴天，"
+        },
+        {
+          "id": "caption-1-2",
+          "start": 149,
+          "end": 201,
+          "text": "来了四十人。"
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "template": "statement",
+      "purpose": "process",
+      "title": "还差一个条件 · 示例",
+      "primaryClaim": "正好多了一倍。可这两天，一个是周末，一个是工作日。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "在两列中同时比较星期和天气",
+        "representation": "diagram",
+        "source": "小店客流 · 示例记录"
+      },
+      "shot": {
+        "id": "concept-matrix",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2",
+            "i3"
+          ]
+        },
+        "variant": "bento-light-up"
+      },
+      "narration": "正好多了一倍。可这两天，一个是周末，一个是工作日。",
+      "durationFrames": 156,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "label": "周六",
+          "text": "周末"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "label": "周一",
+          "text": "工作日"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "label": "雨天",
+          "text": "80 人"
+        },
+        {
+          "id": "i3",
+          "type": "card",
+          "label": "晴天",
+          "text": "40 人"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 18,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 36,
+          "duration": 18
+        },
+        {
+          "id": "i3-enter",
+          "target": "i3",
+          "action": "enter",
+          "start": 54,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-2-0",
+          "start": 0,
+          "end": 44,
+          "text": "正好多了一倍。"
+        },
+        {
+          "id": "caption-2-1",
+          "start": 44,
+          "end": 112,
+          "text": "可这两天，一个是周末，"
+        },
+        {
+          "id": "caption-2-2",
+          "start": 112,
+          "end": 156,
+          "text": "一个是工作日。"
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "template": "statement",
+      "purpose": "process",
+      "title": "都选周六，再比一次 · 示例",
+      "primaryClaim": "换个晴天的周六比一比。那天来了七十八人。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "逐行写出两次周六的记录，框出相差人数",
+        "representation": "diagram",
+        "source": "小店客流 · 示例记录"
+      },
+      "shot": {
+        "id": "document-write",
+        "version": "1.2.0",
+        "slots": {
+          "blocks": [
+            "item1",
+            "item2",
+            "item3"
+          ]
+        }
+      },
+      "narration": "换个晴天的周六比一比。那天来了七十八人。",
+      "durationFrames": 204,
+      "layers": [
+        {
+          "id": "item1",
+          "type": "card",
+          "label": "第一个周六　雨天",
+          "text": "进店人数　80 人"
+        },
+        {
+          "id": "item2",
+          "type": "card",
+          "label": "第二个周六　晴天",
+          "text": "进店人数　78 人"
+        },
+        {
+          "id": "item3",
+          "type": "card",
+          "label": "两天相差 2 人",
+          "text": "同为周末，天气不同"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "item1-reveal",
+          "target": "item1",
+          "action": "reveal",
+          "start": 0,
+          "duration": 36
+        },
+        {
+          "id": "item2-reveal",
+          "target": "item2",
+          "action": "reveal",
+          "start": 42,
+          "duration": 36
+        },
+        {
+          "id": "item3-reveal",
+          "target": "item3",
+          "action": "reveal",
+          "start": 84,
+          "duration": 36
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-3-0",
+          "start": 0,
+          "end": 112,
+          "text": "换个晴天的周六比一比。"
+        },
+        {
+          "id": "caption-3-1",
+          "start": 112,
+          "end": 204,
+          "text": "那天来了七十八人。"
+        }
+      ]
+    },
+    {
+      "id": "scene-5",
+      "template": "statement",
+      "purpose": "closing",
+      "title": "这三天能说明什么？ · 示例",
+      "primaryClaim": "差距从四十人变成了两人。光看这几天，还说不清跟下雨有多大关系。",
+      "visual": {
+        "kind": "statement",
+        "explanation": "保留两次比较的差值和未解问题",
+        "representation": "diagram",
+        "source": "小店客流 · 示例记录"
+      },
+      "shot": {
+        "id": "list-reveal",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2"
+          ]
+        }
+      },
+      "narration": "差距从四十人变成了两人。光看这几天，还说不清跟下雨有多大关系。",
+      "durationFrames": 174,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "node",
+          "label": "换了日子",
+          "text": "相差 40 人",
+          "glyph": "document"
+        },
+        {
+          "id": "i1",
+          "type": "node",
+          "label": "同为周六",
+          "text": "相差 2 人",
+          "glyph": "document"
+        },
+        {
+          "id": "i2",
+          "type": "node",
+          "label": "还要再观察",
+          "text": "天气的影响有多大？",
+          "glyph": "document"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 38,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 76,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-4-0",
+          "start": 0,
+          "end": 67,
+          "text": "差距从四十人变成了两人。"
+        },
+        {
+          "id": "caption-4-1",
+          "start": 67,
+          "end": 101,
+          "text": "光看这几天，"
+        },
+        {
+          "id": "caption-4-2",
+          "start": 101,
+          "end": 174,
+          "text": "还说不清跟下雨有多大关系。"
+        }
+      ]
+    }
+  ]
+}

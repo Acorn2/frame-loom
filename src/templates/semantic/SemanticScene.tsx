@@ -1,4 +1,5 @@
 import React from 'react';
+import {MobileScene} from './MobileScene';
 import {AbsoluteFill, Img, useCurrentFrame, useVideoConfig} from 'remotion';
 import type {StoryboardLayer, StoryboardScene} from '../../schemas/storyboard';
 import type {StyleTokens} from '../../styles/style-loader';
@@ -355,6 +356,7 @@ export function SemanticScene({scene, tokens, appearance, showSceneCaptions, ext
   const portrait = width < height;
   const scale = portrait ? width / 1080 : width / 1920;
   const caption = showSceneCaptions ? scene.captions.flatMap((item) => splitCaptionWindow(item.text, item.start, item.end)).find((item) => frame >= item.start && frame < item.end) : undefined;
+  if (scene.mobile) return <MobileScene scene={scene} tokens={tokens} frame={frame} caption={caption?.text} />;
   const captionReserve = ((scene.captions.length > 0 && showSceneCaptions) || externalCaptions) ? (portrait ? 170 : 125) * scale : 0;
   const contentWidth = width - tokens.safeArea.left - tokens.safeArea.right;
   const contentHeight = height - tokens.safeArea.top - tokens.safeArea.bottom - captionReserve;

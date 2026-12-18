@@ -121,6 +121,11 @@ export const StoryboardSceneSchema = z.object({
   purpose: ScenePurposeSchema.optional(),
   title: z.string(),
   primaryClaim: z.string().min(1).optional(),
+  mobile: z.object({
+    column: z.string().trim().min(1).max(10),
+    section: z.string().trim().min(1).max(12),
+    panel: z.number().int().min(0).max(3).optional()
+  }).strict().optional(),
   visual: SceneVisualSchema.optional(),
   shot: ShotSchema.optional(),
   attentionTarget: z.string().min(1).optional(),
@@ -143,9 +148,27 @@ export const StoryboardSchema = z.object({
   videoTemplate: VideoTemplateRefSchema.optional(),
   shotRecipes: ShotSelectionSchema.optional(),
   layoutPolicy: z.literal('content-first-v1').optional(),
+  motionPolicy: z.literal('style-directed-v1').optional(),
   project: StoryboardProjectSchema,
   scenes: z.array(StoryboardSceneSchema).min(1).max(1000)
 }).strict().superRefine((board, ctx) => {
+  for (const [i, scene] of board.scenes.entries()) {
+    if (!scene.mobile) continue;
+    const fail = (message: string) => ctx.addIssue({code: 'custom', path: ['scenes', i, 'mobile'], message});
+    const kind = scene.visual?.kind;
+    if (!board.layoutPolicy || board.style.id !== 'archive-grid' || board.project.width !== 1080 ||
+        board.project.height !== 1920 || scene.shot?.id !== 'semantic-default' ||
+        !['media','compare','sequence'].includes(kind ?? '')) fail('手机编排仅支持瑞士蓝 1080×1920 内容优先语义镜头。');
+    if (scene.mobile.panel !== undefined && (kind !== 'media' || scene.layers[0]?.type !== 'object')) fail('四格取景只用于插画对象。');
+    if (scene.visual?.mediaFocus || scene.transitionIn || board.scenes[i+1]?.transitionIn ||
+        scene.beats.some(b => !['enter','draw','focus'].includes(b.action))) fail('手机编排使用独立入场、连线、聚焦，不叠加转场或媒体聚焦。');
+    if (scene.title.length > 18 || scene.title.split('\n').length > 2 || (scene.primaryClaim?.length ?? 0) > 20 ||
+        scene.layers.length > 3 || scene.layers.some(l => (l.label?.length ?? 0) > 12 || (l.text?.length ?? 0) > 16))
+      fail('手机镜头最多三项，标题最多两行共 18 字，结论 20 字，名称 12 字，说明 16 字。');
+  }
+  if (board.motionPolicy && (board.schemaVersion !== '2.4' || board.project.status !== 'draft' || !board.shotRecipes?.length)) {
+    ctx.addIssue({code: 'custom', path: ['motionPolicy'], message: '风格动作编排仅用于有明确配方集合的 2.4 草稿。'});
+  }
   if (board.layoutPolicy && board.schemaVersion !== '2.4') ctx.addIssue({code: 'custom', path: ['layoutPolicy'], message: '内容优先布局仅支持 2.4。'});
   if (board.layoutPolicy) for (const scene of board.scenes) {
     const native = scene.shot && ['semantic-default', 'compare-reveal', 'network-expand'].includes(scene.shot.id);

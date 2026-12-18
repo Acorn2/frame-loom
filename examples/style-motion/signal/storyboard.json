@@ -1,0 +1,476 @@
+{
+  "schemaVersion": "2.4",
+  "layoutPolicy": "content-first-v1",
+  "style": {
+    "id": "signal",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-sans-sc",
+    "version": "2.005"
+  },
+  "shotRecipes": [
+    {
+      "id": "blur-slide",
+      "version": "1.2.0"
+    },
+    {
+      "id": "source-converge",
+      "version": "1.2.0"
+    },
+    {
+      "id": "scroll-brake",
+      "version": "1.2.0"
+    },
+    {
+      "id": "odometer-roll",
+      "version": "1.2.0"
+    }
+  ],
+  "project": {
+    "title": "末班车去哪了？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationFrames": 654,
+    "durationSec": 21.8,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "scene-1",
+      "template": "statement",
+      "purpose": "opening",
+      "title": "末班车去哪了？",
+      "primaryClaim": "站牌上写着十点，末班车怎么就开走了？",
+      "visual": {
+        "kind": "statement",
+        "explanation": "先抛出末班车的疑问，再标出站牌时间",
+        "representation": "diagram",
+        "source": "城南线 · 虚构故事"
+      },
+      "shot": {
+        "id": "blur-slide",
+        "version": "1.2.0",
+        "slots": {
+          "phrases": [
+            "p0",
+            "p1"
+          ],
+          "emphasis": "p1",
+          "subtitle": "sub"
+        }
+      },
+      "narration": "站牌上写着十点，末班车怎么就开走了？",
+      "durationFrames": 108,
+      "layers": [
+        {
+          "id": "p0",
+          "type": "label",
+          "label": "末班车"
+        },
+        {
+          "id": "p1",
+          "type": "label",
+          "label": "去哪了？"
+        },
+        {
+          "id": "sub",
+          "type": "label",
+          "label": "站牌上明明写着 22:00"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "p0-enter",
+          "target": "p0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "p1-enter",
+          "target": "p1",
+          "action": "enter",
+          "start": 9,
+          "duration": 18
+        },
+        {
+          "id": "p1-highlight",
+          "target": "p1",
+          "action": "highlight",
+          "start": 36,
+          "duration": 12
+        },
+        {
+          "id": "sub-enter",
+          "target": "sub",
+          "action": "enter",
+          "start": 18,
+          "duration": 18
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-0-0",
+          "start": 0,
+          "end": 48,
+          "text": "站牌上写着十点，"
+        },
+        {
+          "id": "caption-0-1",
+          "start": 48,
+          "end": 108,
+          "text": "末班车怎么就开走了？"
+        }
+      ]
+    },
+    {
+      "id": "scene-2",
+      "template": "graph-explainer",
+      "purpose": "process",
+      "title": "把线索放到一起",
+      "primaryClaim": "把车票、站牌、到站提醒和群里的照片放到一起看看。",
+      "visual": {
+        "kind": "network",
+        "explanation": "四条线索汇入同一班车",
+        "representation": "diagram",
+        "source": "城南线 · 虚构故事",
+        "anchorId": "result",
+        "networkDirection": "inward"
+      },
+      "shot": {
+        "id": "source-converge",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "i0",
+            "i1",
+            "i2",
+            "i3"
+          ],
+          "result": "result"
+        }
+      },
+      "narration": "把车票、站牌、到站提醒和群里的照片放到一起看看。",
+      "durationFrames": 180,
+      "layers": [
+        {
+          "id": "i0",
+          "type": "card",
+          "label": "车票",
+          "text": "城南线"
+        },
+        {
+          "id": "i1",
+          "type": "card",
+          "label": "站牌",
+          "text": "末班 22:00"
+        },
+        {
+          "id": "i2",
+          "type": "card",
+          "label": "提醒",
+          "text": "已到站"
+        },
+        {
+          "id": "i3",
+          "type": "card",
+          "label": "照片",
+          "text": "周五拍摄"
+        },
+        {
+          "id": "result",
+          "type": "card",
+          "label": "城南线",
+          "text": "周五的末班车"
+        }
+      ],
+      "connections": [
+        {
+          "id": "e0",
+          "from": "i0",
+          "to": "result"
+        },
+        {
+          "id": "e1",
+          "from": "i1",
+          "to": "result"
+        },
+        {
+          "id": "e2",
+          "from": "i2",
+          "to": "result"
+        },
+        {
+          "id": "e3",
+          "from": "i3",
+          "to": "result"
+        }
+      ],
+      "beats": [
+        {
+          "id": "i0-enter",
+          "target": "i0",
+          "action": "enter",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "i1-enter",
+          "target": "i1",
+          "action": "enter",
+          "start": 18,
+          "duration": 18
+        },
+        {
+          "id": "i2-enter",
+          "target": "i2",
+          "action": "enter",
+          "start": 36,
+          "duration": 18
+        },
+        {
+          "id": "i3-enter",
+          "target": "i3",
+          "action": "enter",
+          "start": 54,
+          "duration": 18
+        },
+        {
+          "id": "result-enter",
+          "target": "result",
+          "action": "enter",
+          "start": 102,
+          "duration": 30
+        },
+        {
+          "id": "e0-draw",
+          "target": "e0",
+          "action": "draw",
+          "start": 81,
+          "duration": 12
+        },
+        {
+          "id": "e1-draw",
+          "target": "e1",
+          "action": "draw",
+          "start": 84,
+          "duration": 12
+        },
+        {
+          "id": "e2-draw",
+          "target": "e2",
+          "action": "draw",
+          "start": 87,
+          "duration": 12
+        },
+        {
+          "id": "e3-draw",
+          "target": "e3",
+          "action": "draw",
+          "start": 90,
+          "duration": 12
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-1-0",
+          "start": 0,
+          "end": 180,
+          "text": "把车票、站牌、到站提醒和群里的照片放到一起看看。"
+        }
+      ]
+    },
+    {
+      "id": "scene-3",
+      "template": "graph-explainer",
+      "purpose": "process",
+      "title": "群里漏看了一条通知",
+      "primaryClaim": "往回翻，找到了！周五的通知说，末班车提前了半小时。",
+      "visual": {
+        "kind": "sequence",
+        "explanation": "滚动到周五，在新发车时间处停住",
+        "representation": "diagram",
+        "source": "城南线 · 虚构故事"
+      },
+      "shot": {
+        "id": "scroll-brake",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "item1",
+            "item2",
+            "item3",
+            "item4",
+            "item5"
+          ]
+        },
+        "focusId": "item4"
+      },
+      "narration": "往回翻，找到了！周五的通知说，末班车提前了半小时。",
+      "durationFrames": 207,
+      "layers": [
+        {
+          "id": "item1",
+          "type": "card",
+          "label": "周一",
+          "text": "站点维护"
+        },
+        {
+          "id": "item2",
+          "type": "card",
+          "label": "周二",
+          "text": "失物招领"
+        },
+        {
+          "id": "item3",
+          "type": "card",
+          "label": "周四",
+          "text": "换乘提醒"
+        },
+        {
+          "id": "item4",
+          "type": "card",
+          "label": "周五　末班车提前",
+          "text": "城南线　21:30 发车"
+        },
+        {
+          "id": "item5",
+          "type": "card",
+          "label": "周六",
+          "text": "周末班次"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "item1-enter",
+          "target": "item1",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "item2-enter",
+          "target": "item2",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "item3-enter",
+          "target": "item3",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "item4-enter",
+          "target": "item4",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "item5-enter",
+          "target": "item5",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "item4-focus",
+          "target": "item4",
+          "action": "focus",
+          "start": 36,
+          "duration": 100
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-2-0",
+          "start": 0,
+          "end": 124,
+          "text": "往回翻，找到了！周五的通知说，"
+        },
+        {
+          "id": "caption-2-1",
+          "start": 124,
+          "end": 207,
+          "text": "末班车提前了半小时。"
+        }
+      ]
+    },
+    {
+      "id": "scene-4",
+      "template": "metric-grid",
+      "purpose": "closing",
+      "title": "站牌还没换",
+      "primaryClaim": "原来站牌还没换。下次出门前，记得看看通知上的日期。",
+      "visual": {
+        "kind": "metric",
+        "explanation": "把新旧发车时间放在计数器下方，滚动显示提前的分钟数",
+        "representation": "diagram",
+        "source": "城南线 · 虚构故事",
+        "unit": "分钟"
+      },
+      "shot": {
+        "id": "odometer-roll",
+        "version": "1.2.0",
+        "slots": {
+          "metric": "metric"
+        }
+      },
+      "narration": "原来站牌还没换。下次出门前，记得看看通知上的日期。",
+      "durationFrames": 159,
+      "layers": [
+        {
+          "id": "metric",
+          "type": "metric",
+          "label": "末班车提前了",
+          "value": "30",
+          "text": "原来 22:00　现在 21:30"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "metric-enter",
+          "target": "metric",
+          "action": "enter",
+          "start": 0,
+          "duration": 24
+        },
+        {
+          "id": "metric-count",
+          "target": "metric",
+          "action": "count",
+          "start": 36,
+          "duration": 66
+        }
+      ],
+      "captions": [
+        {
+          "id": "caption-3-0",
+          "start": 0,
+          "end": 51,
+          "text": "原来站牌还没换。"
+        },
+        {
+          "id": "caption-3-1",
+          "start": 51,
+          "end": 89,
+          "text": "下次出门前，"
+        },
+        {
+          "id": "caption-3-2",
+          "start": 89,
+          "end": 159,
+          "text": "记得看看通知上的日期。"
+        }
+      ]
+    }
+  ]
+}

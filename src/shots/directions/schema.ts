@@ -1,3 +1,4 @@
+import {Entrance} from '../choreography';
 import {z} from 'zod';
 
 export const DIRECTION_IDS = ['mechanism-map', 'product-showcase'] as const;
@@ -8,6 +9,8 @@ export const DirectionBoxSchema = z.object({
 }).strict();
 export const DirectionCropSchema = z.object({x: z.number().min(0).max(1), y: z.number().min(0).max(1), width: z.number().positive().max(1), height: z.number().positive().max(1)}).strict();
 export const DirectionElementSchema = DirectionBoxSchema.extend({
+  entrance: Entrance.optional(),
+  carry: z.literal(true).optional(),
   kind: z.enum(['text', 'panel', 'film', 'gate', 'plane', 'media']),
   fontSize: z.number().min(20).max(112).default(32), bodySize: z.number().min(20).max(48).default(24),
   weight: z.enum(['regular', 'medium', 'bold']).default('regular'),
@@ -16,7 +19,7 @@ export const DirectionElementSchema = DirectionBoxSchema.extend({
   emphasis: z.string().min(1).max(80).optional(),
   crop: DirectionCropSchema.optional()
 }).strict();
-const common = {version: z.literal('1.2.0'), slots: z.object({items: z.array(ref).min(2).max(40)}).strict(), elements: z.record(ref, DirectionElementSchema)};
+const common = { motionDetail: z.literal('continuous-v1').optional(),version: z.literal('1.2.0'), slots: z.object({items: z.array(ref).min(2).max(40)}).strict(), elements: z.record(ref, DirectionElementSchema)};
 export const DIRECTION_SCHEMAS = [
   z.object({id: z.literal('mechanism-map'), ...common,
     composition: z.enum(['layers', 'route', 'timeline', 'gate', 'summary']),
@@ -26,7 +29,8 @@ export const DIRECTION_SCHEMAS = [
   }).strict(),
   z.object({id: z.literal('product-showcase'), ...common,
     composition: z.enum(['hero', 'focus', 'detail', 'handoff', 'summary']),
-    focus: z.array(z.object({trigger: ref, target: ref, box: DirectionBoxSchema, crop: DirectionCropSchema,
+    focus: z.array(z.object({trigger: ref, target: ref, pace: z.literal('glide').optional(), box: DirectionBoxSchema, crop: DirectionCropSchema,
+      pointer: z.object({spotlight: DirectionCropSchema.optional(), mode: z.enum(['point', 'click']), x: z.number().min(0).max(1), y: z.number().min(0).max(1)}).strict().optional(),
       verticalDelay: z.number().min(0).max(.8).default(0)}).strict()).max(6)
   }).strict()
 ] as const;

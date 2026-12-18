@@ -1,0 +1,56 @@
+{
+  "format": "frame-loom/scene-plan",
+  "schemaVersion": "1.0",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "title": "雨天客人更多？",
+      "kind": "statement",
+      "visualIntent": "提出雨天与客流的关系",
+      "source": "小店客流 · 示例记录",
+      "estimatedSeconds": 3.7,
+      "takeaway": "下雨天，小店的客人会更多吗？",
+      "narration": "下雨天，小店的客人会更多吗？"
+    },
+    {
+      "id": "scene-2",
+      "title": "两天的客流记录 · 示例",
+      "kind": "compare",
+      "visualIntent": "并排比较周六和周一的示例记录",
+      "source": "小店客流 · 示例记录",
+      "estimatedSeconds": 6.7,
+      "takeaway": "周六下雨，来了八十人。周一是晴天，来了四十人。",
+      "narration": "周六下雨，来了八十人。周一是晴天，来了四十人。"
+    },
+    {
+      "id": "scene-3",
+      "title": "还差一个条件 · 示例",
+      "kind": "statement",
+      "visualIntent": "在两列中同时比较星期和天气",
+      "source": "小店客流 · 示例记录",
+      "estimatedSeconds": 5.2,
+      "takeaway": "正好多了一倍。可这两天，一个是周末，一个是工作日。",
+      "narration": "正好多了一倍。可这两天，一个是周末，一个是工作日。"
+    },
+    {
+      "id": "scene-4",
+      "title": "都选周六，再比一次 · 示例",
+      "kind": "statement",
+      "visualIntent": "逐行写出两次周六的记录，框出相差人数",
+      "source": "小店客流 · 示例记录",
+      "estimatedSeconds": 6.8,
+      "takeaway": "换个晴天的周六比一比。那天来了七十八人。",
+      "narration": "换个晴天的周六比一比。那天来了七十八人。"
+    },
+    {
+      "id": "scene-5",
+      "title": "这三天能说明什么？ · 示例",
+      "kind": "statement",
+      "visualIntent": "保留两次比较的差值和未解问题",
+      "source": "小店客流 · 示例记录",
+      "estimatedSeconds": 5.8,
+      "takeaway": "差距从四十人变成了两人。光看这几天，还说不清跟下雨有多大关系。",
+      "narration": "差距从四十人变成了两人。光看这几天，还说不清跟下雨有多大关系。"
+    }
+  ]
+}

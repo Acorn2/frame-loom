@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- 新增三条视觉故事公开样片（`examples/visual-stories/`：产品操作、AI 插画科普与数据纵轴对比），更新中英文 README 首屏展示与本地试跑入口；补充[让观众看清对象、操作和数字变化](references/visual-stories.md)。
+- 新增选题与编导复核流程（`review:content`、`content-brief.md` 策划模板与 `scene-plan.json` 的 `evidence` 证据核验），附同材料改稿对照样例（`examples/content-planning/`）。
+- 新增风格驱动的动作编排系统（`plan:motion`、`motionPolicy: style-directed-v1`、九套风格动作偏好、`continuous-v1` 连续运动及跨镜承接 `carry` / `growthDots`），附九套风格动作样片（`examples/style-motion/`）。
+- 新增瑞士蓝 9:16 竖屏栏目编排（`scene.mobile`）、旁白对齐聚焦（`scripts/mobile-focus.mjs`）与手机尺寸审片采样（`review:mobile`），详见[瑞士蓝竖屏栏目制作](references/mobile-production.md)。
+- 新增按单交付导出（`export:delivery`）并优化审片包生成（密集批量抽帧与 4:4:4 JPEG 质量参数），在不降低检查点覆盖的前提下缩减审片媒体体积。
+- 豆包 TTS 适配 Seed TTS 3.0 单向流式 HTTP 接口（`model: "doubao-seed-tts-3.0"`），返回字词级时间戳。
 - 共享 Skill 默认使用简洁易懂、自然顺口的旁白；新增[旁白写作与复核指南](references/narration-writing.md)，保留原文事实、必要条件和不确定性，将连续通读与逐场核对并入现有讲稿审阅，不新增确认步骤。
 - 新增可选 `project.language`（`zh`／`en`），只切换成片系统标签；缺省保持中文，渲染与来源文字预检共用字典，英文窄标签使用简短译文。方案与基础实现改编自 [PR #1](https://github.com/Acorn2/frame-loom/pull/1)，感谢 [19556523308ding-ship-it](https://github.com/19556523308ding-ship-it) 的贡献。
 - 新增只读 `workflow:status` 与文档交接记录；新建 2.4 项目从逐场计划导出讲稿和审阅表，正式分镜按场景 ID、顺序及内容核对。

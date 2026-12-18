@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "assets": [
+    {
+      "id": "eggs",
+      "path": "assets/eggs.png",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "蝴蝶生长阶段示意",
+      "source": "Original imagegen illustration, 2026-10-13, nature-museum-case/ASSET-NOTICE.md, eggs",
+      "license": "Original AI illustration, provider terms apply"
+    },
+    {
+      "id": "caterpillar",
+      "path": "assets/caterpillar.png",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "蝴蝶生长阶段示意",
+      "source": "Original imagegen illustration, 2026-10-13, nature-museum-case/ASSET-NOTICE.md, caterpillar",
+      "license": "Original AI illustration, provider terms apply"
+    },
+    {
+      "id": "chrysalis",
+      "path": "assets/chrysalis.png",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "蝴蝶生长阶段示意",
+      "source": "Original imagegen illustration, 2026-10-13, nature-museum-case/ASSET-NOTICE.md, chrysalis",
+      "license": "Original AI illustration, provider terms apply"
+    },
+    {
+      "id": "butterfly",
+      "path": "assets/butterfly.png",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "蝴蝶生长阶段示意",
+      "source": "Original imagegen illustration, 2026-10-13, nature-museum-case/ASSET-NOTICE.md, butterfly",
+      "license": "Original AI illustration, provider terms apply"
+    },
+    {
+      "id": "eggs-parts",
+      "path": "assets/eggs-parts.svg",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "叶片微动后推近到卵簇，圈出观察区域",
+      "source": "FrameLoom 原创矢量分层示意图 · eggs · 600 × 600 等宽透明单元",
+      "license": "MIT · FrameLoom"
+    },
+    {
+      "id": "caterpillar-parts",
+      "path": "assets/caterpillar-parts.svg",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "幼虫各体节依次起伏，头部随之摆动，落定后标出食物",
+      "source": "FrameLoom 原创矢量分层示意图 · caterpillar · 600 × 600 等宽透明单元",
+      "license": "MIT · FrameLoom"
+    },
+    {
+      "id": "chrysalis-parts",
+      "path": "assets/chrysalis-parts.svg",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "树枝保持固定，蛹绕悬挂点摆动，落定后讲解内部变化",
+      "source": "FrameLoom 原创矢量分层示意图 · chrysalis · 600 × 600 等宽透明单元",
+      "license": "MIT · FrameLoom"
+    },
+    {
+      "id": "butterfly-parts",
+      "path": "assets/butterfly-parts.svg",
+      "type": "image",
+      "usage": "scene-media",
+      "intendedUse": "双翼围绕胸部两侧对称振动，翅面展开后标出翼纹",
+      "source": "FrameLoom 原创矢量分层示意图 · butterfly · 600 × 600 等宽透明单元",
+      "license": "MIT · FrameLoom"
+    }
+  ]
+}

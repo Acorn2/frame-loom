@@ -1,6 +1,6 @@
 # 批注图解与情境叙事正式样片
 
-两条 30 秒、1920×1080、30fps 静音样片，复用 hresh 确认的原创插画，以正式配方重新渲染。相同主题、旁白文本及字幕见两个 storyboard。手绘白板保持原版。
+两条 30 秒、1920×1080、30fps 静音样片，复用 hresh 确认的原创插画，以正式配方重新渲染。相同主题、旁白文本及字幕见两个 storyboard。手绘白板沿用原创素材和 18 秒时长。三条样片都通过[动作编排](../style-motion/README.md)生成。
 
 - [批注图解](previews/annotated.mp4)：[分镜与来源](../shot-recipes/annotated-image/)
 - [情境叙事](previews/narrative.mp4)：[分镜与来源](../shot-recipes/scene-narrative/)

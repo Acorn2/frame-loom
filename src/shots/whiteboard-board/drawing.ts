@@ -65,7 +65,14 @@ export function strokeProgress(parts: StrokePart[], progress: number) {
     return {...part, p, secondProgress: clamp((p - .06) / .94), tip: p > 0 && p < 1 ? pointOnPath(part.points, p) : undefined};
   });
 }
-export function travelTip(frame: number, list: {start: number; duration: number; first: Point; last: Point}[], fps: number): Point | undefined {
+// Lift the same tip clear of the line on the return stroke. Limit the
+// height by both the travel distance and the available top margin.
+export function liftedTip(a: Point, b: Point, t: number): Point {
+  const u = clamp(t), p = u * u * (3 - 2 * u);
+  const lift = Math.max(0, Math.min(58, .17 * Math.hypot(b.x - a.x, b.y - a.y), Math.min(a.y, b.y) - 62));
+  return {x: a.x + (b.x - a.x) * p, y: a.y + (b.y - a.y) * p - 4 * p * (1 - p) * lift};
+}
+export function travelTip(frame: number, list: {start: number; duration: number; first: Point; last: Point}[], fps: number, continuous = false): Point | undefined {
   const ordered = [...list].sort((a, b) => a.start - b.start);
   for (let i = 0; i < ordered.length; i++) {
     const b = ordered[i]!;
@@ -74,9 +81,10 @@ export function travelTip(frame: number, list: {start: number; duration: number;
       const end = a.start + a.duration, gap = b.start - end;
       if (gap > 1.6 * fps) return frame < end + .35 * fps ? a.last : frame > b.start - .3 * fps ? b.first : undefined;
       const t = clamp((frame - end) / gap), eased = t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+      if (continuous) return liftedTip(a.last, b.first, t);
       return {x: a.last.x + (b.first.x - a.last.x) * eased, y: a.last.y + (b.first.y - a.last.y) * eased};
     }
-    if (frame < b.start + b.duration) return undefined;
+    if (frame < b.start + b.duration) return continuous && frame === b.start ? b.first : undefined;
   }
   const last = ordered.at(-1); return last && frame < last.start + last.duration + .3 * fps ? last.last : undefined;
 }

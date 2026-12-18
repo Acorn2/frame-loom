@@ -1,0 +1,1153 @@
+{
+  "schemaVersion": "2.4",
+  "style": {
+    "id": "studio-frame",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-sans-sc",
+    "version": "2.005"
+  },
+  "layoutPolicy": "content-first-v1",
+  "shotRecipes": [
+    {
+      "id": "product-showcase",
+      "version": "1.2.0"
+    }
+  ],
+  "palette": {
+    "schemaVersion": "1.1",
+    "source": "custom",
+    "referenceAssets": [],
+    "colors": {
+      "accent": "#c43042",
+      "accentAlt": "#234aa5",
+      "lightBackground": "#f6f3e8",
+      "darkBackground": "#151a1f",
+      "surface": "#fffefa",
+      "ink": "#242320",
+      "muted": "#58544e",
+      "captionInk": "#302c27"
+    }
+  },
+  "project": {
+    "title": "搜到零条视频，还能找到原片吗？",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 35.733333333333334,
+    "durationFrames": 1072,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "opening",
+      "template": "statement",
+      "purpose": "opening",
+      "narration": "只记得小约翰可汗讲过列支敦士登。到底是哪一期来着？",
+      "durationFrames": 158,
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "step",
+            "answer",
+            "screen"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 132,
+            "y": 292,
+            "width": 534,
+            "height": 118,
+            "kind": "text",
+            "fontSize": 72,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "step": {
+            "x": 132,
+            "y": 204,
+            "width": 534,
+            "height": 65,
+            "kind": "text",
+            "fontSize": 37,
+            "weight": "bold",
+            "color": "accentAlt",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 132,
+            "y": 456,
+            "width": 534,
+            "height": 275,
+            "kind": "text",
+            "fontSize": 74,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 686,
+            "y": 121,
+            "width": 1104,
+            "height": 720,
+            "fontSize": 23,
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          }
+        },
+        "composition": "hero",
+        "focus": [
+          {
+            "trigger": "look",
+            "target": "screen",
+            "box": {
+              "x": 686,
+              "y": 121,
+              "width": 1104,
+              "height": 720
+            },
+            "crop": {
+              "x": 0.44,
+              "y": 0,
+              "width": 0.56,
+              "height": 0.56
+            },
+            "pointer": {
+              "mode": "point",
+              "x": 0.77,
+              "y": 0.042,
+              "spotlight": {
+                "x": 0.71,
+                "y": 0.008,
+                "width": 0.216,
+                "height": 0.068
+              }
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "只记得国名"
+        },
+        {
+          "type": "node",
+          "id": "step",
+          "label": "搜索线索"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "列支敦士登"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "通辽宇宙知识库",
+          "asset": "assets/home.png",
+          "fit": "contain"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "step-reveal",
+          "target": "step",
+          "action": "reveal",
+          "start": 4,
+          "duration": 14
+        },
+        {
+          "id": "look",
+          "target": "screen",
+          "action": "focus",
+          "start": 15,
+          "duration": 103
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 94,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "source.md",
+        "explanation": "从主页推近右上角搜索框"
+      },
+      "title": "只记得国名",
+      "primaryClaim": "只记得国名也能查出处"
+    },
+    {
+      "id": "clue",
+      "template": "statement",
+      "purpose": "media",
+      "narration": "打开通辽宇宙知识库，在右上角输入列支敦士登，按回车。",
+      "durationFrames": 172,
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "step",
+            "answer",
+            "screen"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 132,
+            "y": 292,
+            "width": 534,
+            "height": 118,
+            "kind": "text",
+            "fontSize": 72,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "step": {
+            "x": 132,
+            "y": 204,
+            "width": 534,
+            "height": 65,
+            "kind": "text",
+            "fontSize": 37,
+            "weight": "bold",
+            "color": "accentAlt",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 132,
+            "y": 456,
+            "width": 534,
+            "height": 275,
+            "kind": "text",
+            "fontSize": 74,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 686,
+            "y": 121,
+            "width": 1104,
+            "height": 720,
+            "fontSize": 23,
+            "crop": {
+              "x": 0.52,
+              "y": 0,
+              "width": 0.48,
+              "height": 0.47
+            }
+          }
+        },
+        "composition": "focus",
+        "focus": [
+          {
+            "trigger": "look",
+            "target": "screen",
+            "box": {
+              "x": 686,
+              "y": 121,
+              "width": 1104,
+              "height": 720
+            },
+            "crop": {
+              "x": 0.603,
+              "y": 0,
+              "width": 0.36,
+              "height": 0.28
+            },
+            "pointer": {
+              "mode": "point",
+              "x": 0.79,
+              "y": 0.043,
+              "spotlight": {
+                "x": 0.705,
+                "y": 0.006,
+                "width": 0.227,
+                "height": 0.07
+              }
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "输入国名"
+        },
+        {
+          "type": "node",
+          "id": "step",
+          "label": "全站搜索"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "按回车检索"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "全站搜索 · 输入状态",
+          "asset": "assets/typed.png",
+          "fit": "contain"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "step-reveal",
+          "target": "step",
+          "action": "reveal",
+          "start": 4,
+          "duration": 14
+        },
+        {
+          "id": "look",
+          "target": "screen",
+          "action": "focus",
+          "start": 15,
+          "duration": 117
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 52,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "source.md",
+        "explanation": "定位已输入的列支敦士登"
+      },
+      "title": "输入国名",
+      "primaryClaim": "使用全站搜索查国名"
+    },
+    {
+      "id": "detail",
+      "template": "statement",
+      "purpose": "media",
+      "narration": "奇怪，视频这一栏显示零条。难道是记错了？",
+      "durationFrames": 139,
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "step",
+            "answer",
+            "screen"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 438,
+            "y": 115,
+            "width": 650,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 72,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "step": {
+            "x": 135,
+            "y": 146,
+            "width": 285,
+            "height": 74,
+            "kind": "text",
+            "fontSize": 38,
+            "weight": "bold",
+            "color": "accentAlt",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 1098,
+            "y": 106,
+            "width": 683,
+            "height": 123,
+            "kind": "text",
+            "fontSize": 76,
+            "weight": "bold",
+            "color": "accent",
+            "align": "right",
+            "entrance": "settle"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 131,
+            "y": 246,
+            "width": 1658,
+            "height": 600,
+            "fontSize": 23,
+            "crop": {
+              "x": 0,
+              "y": 0.26,
+              "width": 1,
+              "height": 0.62
+            }
+          }
+        },
+        "composition": "detail",
+        "focus": [
+          {
+            "trigger": "look",
+            "target": "screen",
+            "box": {
+              "x": 131,
+              "y": 246,
+              "width": 1658,
+              "height": 600
+            },
+            "crop": {
+              "x": 0.405,
+              "y": 0.364,
+              "width": 0.512,
+              "height": 0.179
+            },
+            "pointer": {
+              "mode": "point",
+              "x": 0.751,
+              "y": 0.465,
+              "spotlight": {
+                "x": 0.722,
+                "y": 0.414,
+                "width": 0.143,
+                "height": 0.08
+              }
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "视频有几条？"
+        },
+        {
+          "type": "node",
+          "id": "step",
+          "label": "检索结果"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "0 条"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "全站搜索 · 分类",
+          "asset": "assets/match.png",
+          "fit": "contain"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "step-reveal",
+          "target": "step",
+          "action": "reveal",
+          "start": 4,
+          "duration": 14
+        },
+        {
+          "id": "look",
+          "target": "screen",
+          "action": "focus",
+          "start": 15,
+          "duration": 84
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 83,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "source.md",
+        "explanation": "横向展开检索页，强调视频分类中的零条结果"
+      },
+      "title": "视频有几条？",
+      "primaryClaim": "视频分类显示零条"
+    },
+    {
+      "id": "change",
+      "template": "statement",
+      "purpose": "media",
+      "narration": "先别关掉网页，看看旁边。国家这一栏有一条结果，点开列支敦士登。",
+      "durationFrames": 207,
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "step",
+            "answer",
+            "screen"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 438,
+            "y": 115,
+            "width": 650,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 72,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "step": {
+            "x": 135,
+            "y": 146,
+            "width": 285,
+            "height": 74,
+            "kind": "text",
+            "fontSize": 38,
+            "weight": "bold",
+            "color": "accentAlt",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 1098,
+            "y": 106,
+            "width": 683,
+            "height": 123,
+            "kind": "text",
+            "fontSize": 76,
+            "weight": "bold",
+            "color": "accent",
+            "align": "right",
+            "entrance": "rise"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 131,
+            "y": 246,
+            "width": 1658,
+            "height": 600,
+            "fontSize": 23,
+            "crop": {
+              "x": 0.405,
+              "y": 0.364,
+              "width": 0.512,
+              "height": 0.179
+            },
+            "carry": true
+          }
+        },
+        "composition": "focus",
+        "focus": [
+          {
+            "trigger": "pullback",
+            "target": "screen",
+            "box": {
+              "x": 131,
+              "y": 246,
+              "width": 1658,
+              "height": 600
+            },
+            "crop": {
+              "x": 0.008,
+              "y": 0.37,
+              "width": 0.98,
+              "height": 0.49
+            },
+            "pace": "glide",
+            "pointer": {
+              "x": 0.342,
+              "y": 0.462,
+              "mode": "point",
+              "spotlight": {
+                "x": 0.303,
+                "y": 0.414,
+                "width": 0.143,
+                "height": 0.08
+              }
+            }
+          },
+          {
+            "trigger": "look",
+            "target": "screen",
+            "box": {
+              "x": 131,
+              "y": 246,
+              "width": 1658,
+              "height": 600
+            },
+            "crop": {
+              "x": 0.012,
+              "y": 0.566,
+              "width": 0.764,
+              "height": 0.344
+            },
+            "pointer": {
+              "mode": "click",
+              "x": 0.175,
+              "y": 0.73,
+              "spotlight": {
+                "x": 0.048,
+                "y": 0.68,
+                "width": 0.157,
+                "height": 0.074
+              }
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "点开国家档案"
+        },
+        {
+          "type": "node",
+          "id": "step",
+          "label": "换一条路"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "1 条结果"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "全站搜索 · 国家",
+          "asset": "assets/match.png",
+          "fit": "contain"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "step-reveal",
+          "target": "step",
+          "action": "reveal",
+          "start": 4,
+          "duration": 14
+        },
+        {
+          "id": "pullback",
+          "target": "screen",
+          "action": "focus",
+          "start": 14,
+          "duration": 83
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 77,
+          "duration": 14
+        },
+        {
+          "id": "look",
+          "target": "screen",
+          "action": "focus",
+          "start": 107,
+          "duration": 60
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "source.md",
+        "explanation": "保留筛选栏，先指向国家分类，再推近国名并点击"
+      },
+      "title": "点开国家档案",
+      "primaryClaim": "国家分类仍有一条结果"
+    },
+    {
+      "id": "result",
+      "template": "statement",
+      "purpose": "media",
+      "narration": "看，资料来源里写着奇葩小国第八期。点一下标题，就能去看原视频。",
+      "durationFrames": 223,
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "step",
+            "answer",
+            "screen"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 438,
+            "y": 115,
+            "width": 650,
+            "height": 120,
+            "kind": "text",
+            "fontSize": 72,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "step": {
+            "x": 135,
+            "y": 146,
+            "width": 285,
+            "height": 74,
+            "kind": "text",
+            "fontSize": 38,
+            "weight": "bold",
+            "color": "accentAlt",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 1098,
+            "y": 106,
+            "width": 683,
+            "height": 123,
+            "kind": "text",
+            "fontSize": 66,
+            "weight": "bold",
+            "color": "accent",
+            "align": "right",
+            "entrance": "rise"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 131,
+            "y": 246,
+            "width": 1658,
+            "height": 600,
+            "fontSize": 23,
+            "crop": {
+              "x": 0,
+              "y": 0,
+              "width": 1,
+              "height": 1
+            }
+          }
+        },
+        "composition": "detail",
+        "focus": [
+          {
+            "trigger": "look",
+            "target": "screen",
+            "box": {
+              "x": 131,
+              "y": 246,
+              "width": 1658,
+              "height": 600
+            },
+            "crop": {
+              "x": 0.032,
+              "y": 0.55,
+              "width": 0.703,
+              "height": 0.45
+            },
+            "pointer": {
+              "mode": "point",
+              "x": 0.646,
+              "y": 0.89,
+              "spotlight": {
+                "x": 0.49,
+                "y": 0.802,
+                "width": 0.181,
+                "height": 0.14
+              }
+            },
+            "pace": "glide"
+          },
+          {
+            "trigger": "link",
+            "target": "screen",
+            "pace": "glide",
+            "box": {
+              "x": 221,
+              "y": 251,
+              "width": 1478,
+              "height": 587
+            },
+            "crop": {
+              "x": 0.338,
+              "y": 0.577,
+              "width": 0.409,
+              "height": 0.421
+            },
+            "pointer": {
+              "x": 0.646,
+              "y": 0.89,
+              "mode": "point",
+              "spotlight": {
+                "x": 0.49,
+                "y": 0.802,
+                "width": 0.181,
+                "height": 0.14
+              }
+            }
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "找到出处"
+        },
+        {
+          "type": "node",
+          "id": "step",
+          "label": "资料来源"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "奇葩小国 第 8 期"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "国家档案 · 来源链接",
+          "asset": "assets/source.png",
+          "fit": "contain"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "step-reveal",
+          "target": "step",
+          "action": "reveal",
+          "start": 4,
+          "duration": 14
+        },
+        {
+          "id": "look",
+          "target": "screen",
+          "action": "focus",
+          "start": 14,
+          "duration": 113
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 76,
+          "duration": 14
+        },
+        {
+          "id": "link",
+          "target": "screen",
+          "action": "focus",
+          "start": 130,
+          "duration": 53
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "source.md",
+        "explanation": "展开来源截图，先指明期数，再推近原始链接"
+      },
+      "title": "找到出处",
+      "primaryClaim": "资料来源标明第八期"
+    },
+    {
+      "id": "ending",
+      "template": "statement",
+      "purpose": "closing",
+      "narration": "下次忘了视频标题，只要还记得国名，就可以试试这条路。",
+      "durationFrames": 173,
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "slots": {
+          "items": [
+            "title",
+            "step",
+            "answer",
+            "screen"
+          ]
+        },
+        "elements": {
+          "title": {
+            "x": 1316,
+            "y": 292,
+            "width": 478,
+            "height": 118,
+            "kind": "text",
+            "fontSize": 72,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "step": {
+            "x": 1316,
+            "y": 204,
+            "width": 478,
+            "height": 65,
+            "kind": "text",
+            "fontSize": 37,
+            "weight": "bold",
+            "color": "accentAlt",
+            "align": "left",
+            "entrance": "wipe"
+          },
+          "answer": {
+            "x": 1316,
+            "y": 456,
+            "width": 478,
+            "height": 275,
+            "kind": "text",
+            "fontSize": 74,
+            "weight": "bold",
+            "color": "accent",
+            "align": "left",
+            "entrance": "rise"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 126,
+            "y": 119,
+            "width": 1140,
+            "height": 724,
+            "fontSize": 23,
+            "crop": {
+              "x": 0,
+              "y": 0.22,
+              "width": 1,
+              "height": 0.45
+            }
+          }
+        },
+        "composition": "handoff",
+        "focus": [
+          {
+            "trigger": "look",
+            "target": "screen",
+            "box": {
+              "x": 126,
+              "y": 119,
+              "width": 1140,
+              "height": 724
+            },
+            "crop": {
+              "x": 0.49,
+              "y": 0.39,
+              "width": 0.313,
+              "height": 0.194
+            },
+            "pointer": {
+              "mode": "point",
+              "x": 0.713,
+              "y": 0.51,
+              "spotlight": {
+                "x": 0.652,
+                "y": 0.461,
+                "width": 0.074,
+                "height": 0.083
+              }
+            },
+            "pace": "glide"
+          }
+        ]
+      },
+      "layers": [
+        {
+          "type": "node",
+          "id": "title",
+          "label": "回到原片"
+        },
+        {
+          "type": "node",
+          "id": "step",
+          "label": "档案页底部"
+        },
+        {
+          "type": "node",
+          "id": "answer",
+          "label": "查看原视频"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "国家档案 · 页面下方",
+          "asset": "assets/watch.png",
+          "fit": "contain"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 21
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 0,
+          "duration": 10
+        },
+        {
+          "id": "step-reveal",
+          "target": "step",
+          "action": "reveal",
+          "start": 4,
+          "duration": 14
+        },
+        {
+          "id": "look",
+          "target": "screen",
+          "action": "focus",
+          "start": 15,
+          "duration": 118
+        },
+        {
+          "id": "answer-reveal",
+          "target": "answer",
+          "action": "reveal",
+          "start": 54,
+          "duration": 14
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "source.md",
+        "explanation": "将原视频入口放在左侧特写，指示查看原视频的位置"
+      },
+      "title": "回到原片",
+      "primaryClaim": "档案下方也有原视频链接"
+    }
+  ]
+}

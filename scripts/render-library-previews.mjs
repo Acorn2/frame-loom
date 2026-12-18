@@ -1,3 +1,4 @@
+import {composeShowcase} from '../examples/style-motion/compose.mjs';
 import {hydrateLibraryAssets} from './lib/library-assets.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,11 +47,14 @@ await Promise.all(Array.from({length: 3}, async () => {
   while (queue.length) {
     const [index, fixture] = queue.shift();
     const storyboardPath = path.join(projectRoot, fixture.source);
-    const storyboard = JSON.parse(fs.readFileSync(storyboardPath, 'utf8'));
+    let storyboard = JSON.parse(fs.readFileSync(storyboardPath, 'utf8'));
     storyboard.style.id = fixture.styleId;
     // Preview the independent style + shot combination, not the optional preset.
     delete storyboard.videoTemplate;
     storyboard.layoutPolicy = 'content-first-v1';
+    if (['whiteboard-board', 'annotated-image', 'scene-narrative', 'editorial-explainer', 'mechanism-map', 'product-showcase'].includes(fixture.recipeId)) {
+      storyboard = composeShowcase(storyboard).board;
+    }
     const styleRoot = path.join(projectRoot, 'styles');
     const issues = checkStoryboardInput(storyboard, {storyboardPath, styleRoot, executionMode: 'fast'});
     const visual = checkVisualInput(storyboard);
@@ -60,7 +64,7 @@ await Promise.all(Array.from({length: 3}, async () => {
     const style = StylePackSchema.parse(JSON.parse(fs.readFileSync(path.join(styleRoot, storyboard.style.id, 'style.json'), 'utf8')));
     const motion = MotionPackSchema.parse(JSON.parse(fs.readFileSync(path.join(styleRoot, storyboard.style.id, 'motion.json'), 'utf8')));
     const layout = layoutCollector(storyboard);
-    const inputProps = {storyboard: hydrateLibraryAssets(storyboard, storyboardPath), styleTokens: createStyleTokens(style, motion, storyboard.project.width, storyboard.project.height, storyboard.font, storyboard.palette), renderProfile: {purpose: 'visual-preview', showReviewMarker: false, layoutCheckFrames: layout.frames}};
+    const inputProps = {storyboard: hydrateLibraryAssets(storyboard, storyboardPath), styleTokens: createStyleTokens(style, motion, storyboard.project.width, storyboard.project.height, storyboard.font, storyboard.palette), renderProfile: {purpose: 'visual-preview', showReviewMarker: false, publicSample: true, layoutCheckFrames: layout.frames}};
     const composition = (await getCompositions(serveUrl, {inputProps, puppeteerInstance: browser})).find(item => item.id === 'StoryboardV2');
     if (!composition) throw new Error('缺少 StoryboardV2 composition。');
     console.log(`[${index + 1}/${pending.length}] ${fixture.id}`);

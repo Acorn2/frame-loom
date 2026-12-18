@@ -2,7 +2,7 @@
 
 [English](installation.en.md) · [返回 README](../README.md#快速开始)
 
-FrameLoom 在本机渲染视频。你需要 Git、Node.js 24+、FFmpeg（含 ffprobe）；制作自己的文档视频还需要一个可用的 Coding Agent。推荐 Node.js 24 LTS，仓库 CI 使用此版本。
+FrameLoom 在本机渲染视频。你需要 Git、Node.js 24+、FFmpeg（含 ffprobe，推荐 5.1+ 以启用批量审片抽帧）；制作自己的文档视频还需要一个可用的 Coding Agent。推荐 Node.js 24 LTS，仓库 CI 使用此版本。
 
 ## 1. 准备环境
 

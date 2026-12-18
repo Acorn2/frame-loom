@@ -22,6 +22,7 @@ export function validateDirection(scene: StoryboardScene, shot: Shot, fps: numbe
   const box = (b: DirectionBox) => {if (b.x < 120 || b.y < 96 || b.x + b.width > 1800 || b.y + b.height > 850) fail('内容几何超出安全区或进入字幕保留区。');};
   for (const id of shot.slots.items) {
     const layer = get(id), el = shot.elements[id]!;
+    if (el.carry && (shot.id !== 'product-showcase' || el.kind !== 'media' || el.entrance)) fail('只有连续的真实截图可以承接，不能重复入场。');
     if (el.emphasis && (!layer.label?.includes(el.emphasis) || layer.label.indexOf(el.emphasis) !== layer.label.lastIndexOf(el.emphasis))) fail('强调短语必须在对应文字中唯一出现。');
     box(el); if (el.crop) crop(el.crop);
     if (layer.type !== (el.kind === 'media' ? 'screenshot' : 'node')) fail('真实界面使用 screenshot，文字和工程节点使用 node。');
@@ -47,6 +48,16 @@ export function validateDirection(scene: StoryboardScene, shot: Shot, fps: numbe
       const b = scene.beats.find(b => b.id === focus.trigger);
       if (!shot.slots.items.includes(focus.target) || shot.elements[focus.target]?.kind !== 'media' || !b || b.action !== 'focus' || b.target !== focus.target || triggers.has(b.id) || b.start < (previous.get(focus.target) ?? end(entry(focus.target)))) fail('取景需要唯一且顺序执行的媒体 focus。');
       triggers.add(b.id); previous.set(focus.target, end(b)); box(focus.box); crop(focus.crop);
+      if (focus.pointer) {
+        const {x, y} = focus.pointer, c = focus.crop;
+        if (x <= c.x || x >= c.x + c.width || y <= c.y || y >= c.y + c.height) fail('指针必须落在最终取景内的真实界面上。');
+        const r = focus.pointer.spotlight;
+        if (r && (r.x < c.x || r.y < c.y || r.x + r.width > c.x + c.width + 1e-6 || r.y + r.height > c.y + c.height + 1e-6 ||
+            x < r.x || x > r.x + r.width || y < r.y || y > r.y + r.height || b.duration < fps)) {
+          fail('聚光区域必须包含指针、完整位于最终取景内，并留出至少一秒。');
+        }
+        if (b.duration < Math.ceil(fps * .5)) fail('指针取景至少需要半秒供观众跟随。');
+      }
     }
     if (scene.beats.some(b => b.action === 'focus' && !triggers.has(b.id))) fail('focus 必须绑定实现过的取景阶段。');
   }

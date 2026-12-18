@@ -6,7 +6,7 @@
 
 <h1>FrameLoom</h1>
 
-**From source documents to scripts, storyboards, review, and video delivery**
+**Turn articles, screenshots and data into video explainers**
 
 A local video production workflow for Codex, Claude Code, and other coding agents
 
@@ -19,13 +19,24 @@ A local video production workflow for Codex, Claude Code, and other coding agent
 
 </div>
 
-**FrameLoom is a local video production workflow run by a coding agent.** Supply an article, script, or product material. The agent prepares a scene plan, script, and storyboard, adds voiceover when requested, and gives you a video to review. Leave feedback at a timecode, confirm revised shot previews, then generate the updated full video. Deliver a silent preview, clean visuals for an external editor, or a narrated video.
-
-You install and invoke the workflow through a **Skill**. Remotion renders diagrams and animation locally from the storyboard. Each project keeps its creative plan, asset sources, review feedback, and delivery records so you can continue in another chat. A shared series profile supports recurring episodes.
+Give Codex or Claude Code the material and the one thing your viewer needs to understand. FrameLoom builds a script, storyboard and video locally. Ask to slow down the click on the country listing, for example, and review the revised shot before rendering the whole video again.
 
 ## See the results
 
-**Start with what you want to explain.** The editorial, mechanism and product samples use registered production recipes. All three are 40-second, 1080p silent videos for reviewing composition, information reveals and framing.
+| Product walkthrough | AI illustration | Data explanation |
+| --- | --- | --- |
+| [![Follow the pointer to a country listing](examples/visual-stories/search/preview.gif)](examples/visual-stories/search/preview.mp4) | [![Four stages of a butterfly’s life](examples/visual-stories/butterfly/preview.gif)](examples/visual-stories/butterfly/preview.mp4) | [![Move the baseline while keeping the same numbers](examples/visual-stories/scale/preview.gif)](examples/visual-stories/scale/preview.mp4) |
+| [No video results. Can we still find the original?](examples/visual-stories/search/preview.mp4) | [Where do a caterpillar’s wings come from?](examples/visual-stories/butterfly/preview.mp4) | [Twice as tall, just ten apart?](examples/visual-stories/scale/preview.mp4) |
+| 36s · Find the original video link | 42s · Watch the caterpillar crawl and the wings unfold | 39s · Watch the bars split into dots to reveal the gain |
+
+Click any animation for the full silent video with Chinese captions. The chart uses illustrative numbers. Screenshots show the actual interface at capture time.
+
+[Watch a narrated whiteboard example · 68s](examples/nature-museum-case/previews/nature-museum-narrated.mp4) · [See the materials, storyboards and reproduction steps](examples/visual-stories/README.md) · [Watch all nine style previews](examples/style-motion/README.md) · [Try it locally](#quick-start)
+
+<details>
+<summary>More examples and style comparisons</summary>
+
+The following silent 40-second, 1080p videos show composition, information reveals and framing.
 
 | Articles, arguments and data | Mechanisms, processes and systems | Product demos and tutorials |
 | --- | --- | --- |
@@ -40,6 +51,8 @@ More visual references:
 - **Knowledge and storytelling:** [Children’s nature museum case · 68 seconds · narrated](examples/nature-museum-case/previews/nature-museum-narrated.mp4), combining whiteboard writing, illustrations and a four-stage diagram. [Materials and sources](examples/nature-museum-case/README.en.md)
 
 [Browse by use case](https://acorn2.github.io/frame-loom/) · [Recipe samples and asset sources](examples/scenario-directions/README.md). Product screenshots retain the interface at capture time; navigation may change between versions. Mechanism timestamps and scene numbers, and the editorial sample’s values 90 and 100, are explicitly illustrative rather than observed business data. Public samples do not constitute delivery approval; finished work still requires full playback review. The live site receives these entry points when this version is published.
+
+</details>
 
 ## What can you make?
 
@@ -86,7 +99,15 @@ cd frame-loom
 npm ci
 ```
 
-Open the entire `frame-loom` repository in your coding agent:
+**Try the bundled walkthrough first.** The screenshots and storyboard are included. This command needs no agent, TTS setup or API key. The first render may download a browser.
+
+```bash
+npm run render:storyboard -- examples/visual-stories/search/storyboard.json .tmp/search.mp4 --mode fast
+```
+
+Open `.tmp/search.mp4` and follow the pointer from the search box to the original video link. Expect a silent landscape review preview of about 36 seconds. Use a new output filename for subsequent runs.
+
+To make a new video, open the entire `frame-loom` repository in your coding agent. Access and charges depend on your chosen service.
 
 | Agent | How to use it |
 | --- | --- |
@@ -94,31 +115,14 @@ Open the entire `frame-loom` repository in your coding agent:
 | Claude Code | Run `claude --plugin-dir .` from the repository root, then invoke `/frame-loom:frame-loom` |
 | Other coding agents | Ask it to read the root [SKILL.md](SKILL.md) and execute commands from this directory |
 
-The first silent preview needs no TTS configuration or API key. The first render may download a browser. Prepare access to your chosen coding agent separately; its charges depend on that service.
-
-<details>
-<summary>Check rendering first: use the prepared sample without an agent</summary>
-
-Run in your terminal:
-
-```bash
-npm run render:storyboard -- examples/creator-production-pilot/storyboard.json .tmp/quick-start/preview-silent.mp4 --mode fast
-npm run inspect:output -- .tmp/quick-start/preview-silent.mp4 examples/creator-production-pilot/storyboard.json
-```
-
-After `OUTPUT OK`, open `.tmp/quick-start/preview-silent.mp4` in a local player. Expect a 1920×1080, 30 fps, 20-second silent video. The output directory is created automatically. Use a new filename when repeating this run. This route uses an existing storyboard; continue below to try document planning.
-
-</details>
-
 ### 2. Try the bundled document
 
 You do not need your own source file yet. Paste this into the **agent chat**:
 
 ```text
-Use the frame-loom Skill to read examples/creator-production-pilot/source/source.md.
-Make a 16:9 silent preview in Editorial Ink style (retro-zine).
-Use fast mode, recommend shots from the document, and continue production directly.
-Give me a working local review-player link, the actual video path, duration, check results, and next action.
+Use the frame-loom Skill to turn examples/visual-stories/scale/source.md into a silent landscape preview.
+Show why the bar for 100 can look twice as tall as the bar for 90. Keep both values and move the axis baseline to zero.
+Use fast mode. Give me a working local review link first.
 ```
 
 The agent creates a `projects/YYYYMMDD-topic/` project, preserves the source, writes a scene plan, exports the script and review sheet, then prepares the storyboard, renders, and runs QA. **The preview result is that project's `output/preview-silent.mp4`, a working local review-player link, and its actual duration and check results.** The video has a review marker and no audio; its content and duration depend on the agent's plan.
@@ -140,6 +144,10 @@ Attach product screenshots if available, or provide an exact URL for the agent t
 ## Choose a style
 
 Start in the library with **product tutorials, mechanisms and processes, articles and arguments, or knowledge and stories**. Watch the corresponding sample, then choose the visual direction, font and production settings. Use-case filters only affect browsing and preserve production choices.
+
+For new 2.4 projects the agent considers the viewer's question, compares viable angles, and checks that the ending delivers what the opening promises. An assigned topic or locked script takes precedence. [Compare two edits of one story](examples/content-planning/README.md) · [Editorial workflow in Chinese](references/content-planning.md)
+
+With a recipe pool, the agent picks shots based on the source. When promoting a draft, the [motion planner](references/motion-planning.md) coordinates entrances, supported secondary actions and continuity within that pool. Existing storyboards stay intact.
 
 The original six text and graphics styles form three main directions:
 

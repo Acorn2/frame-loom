@@ -1,3 +1,4 @@
+import {glide, smoothStep} from '../choreography';
 import {p2CardType} from './layout';
 import React from 'react';
 import {useCurrentFrame} from 'remotion';
@@ -16,6 +17,17 @@ export function freezeProgress(frame: number, motion: StoryboardBeat, freeze?: S
   const activeDuration = motion.duration - freeze.duration;
   const elapsed = frame - motion.start - Math.min(freeze.duration, Math.max(0, frame - freeze.start));
   return clamp(elapsed / activeDuration);
+}
+export function brakePosition(frame: number, motion: StoryboardBeat, freeze?: StoryboardBeat, index = 0) {
+  if (!freeze) return smoothStep(progress(motion, frame));
+  const before = freeze.start - motion.start;
+  const after = motion.duration - before - freeze.duration;
+  // Hold the actual target inside the viewport even for a long list.
+  const distance = index * 100 - 190;
+  const stop = Math.max(before / (before + after), 1 - 112 / Math.max(1, Math.abs(distance)));
+  if (frame < freeze.start) return stop * glide((frame - motion.start) / before);
+  if (frame <= freeze.start + freeze.duration) return stop;
+  return stop + (1 - stop) * glide((frame - freeze.start - freeze.duration) / after);
 }
 export function scrubPosition(p: number) {
   if (p < .2) return mix(.08, .76, cubic(p / .2));
@@ -69,10 +81,14 @@ export function P2Scene(props: ShotRenderProps & {plan: ShotPlan}) {
     body = <Graph shot={shot} connections={scene.connections} get={get} p={p} card={card} accent={accent} ink={ink} uid={uid} activeBoil={effect?.id === 'line-boil' && active} frame={frame} />;
   } else if (shot.id === 'scroll-brake') {
     const ids = shot.slots.items, focus = beat(shot.focusId, 'focus')!;
-    const k = cubic(freezeProgress(frame, focus, effect?.id === 'speed-ramp-freeze' ? effectBeat : undefined));
-    const prev = cubic(freezeProgress(frame - 1, focus, effect?.id === 'speed-ramp-freeze' ? effectBeat : undefined));
-    const index = ids.indexOf(shot.focusId), shift = mix(0, 190 - index * 100, k);
-    body = <><defs><clipPath id={`${uid}-scroll`}><rect x={100} y={12} width={800} height={416} rx={18}/></clipPath></defs><g clipPath={`url(#${uid}-scroll)`}>{ids.map((id, i) => <g key={id} opacity={cubic(p(id)) * (id === shot.focusId ? 1 : mix(1, .38, k))} transform={`translate(0,${shift})`} style={{filter: `blur(${Math.abs(k - prev) * 110}px)`}}>{card(get(id), 120, i * 100, 760, 90)}</g>)}</g>{active && effect?.id === 'speed-ramp-freeze' ? <g><path d="M80 228H116" stroke={accent} strokeWidth={4}/><text x={18} y={211} fill={accent} fontSize={16}>{ui.holdReview}</text></g> : null}<rect x={113} y={190} width={774} height={90} rx={16} fill="none" stroke={accent} strokeWidth={2} opacity={k}/></>;
+    const freeze = effect?.id === 'speed-ramp-freeze' ? effectBeat : undefined;
+    const index = ids.indexOf(shot.focusId);
+    const position = (f: number) => shot.motionDetail ? brakePosition(f, focus, freeze, index) : cubic(freezeProgress(f, focus, freeze));
+    const k = position(frame), prev = position(frame - 1);
+    const shift = mix(0, 190 - index * 100, k);
+    const targetY = shot.motionDetail ? index * 100 + shift : 190;
+    const opacity = shot.motionDetail ? glide((targetY - 12) / 24) * glide((338 - targetY) / 24) * glide(k * 2) : k;
+    body = <><defs><clipPath id={`${uid}-scroll`}><rect x={100} y={12} width={800} height={416} rx={18}/></clipPath></defs><g clipPath={`url(#${uid}-scroll)`}>{ids.map((id, i) => <g key={id} opacity={cubic(p(id)) * (id === shot.focusId ? 1 : mix(1, .38, k))} transform={`translate(0,${shift})`} style={{filter: `blur(${Math.abs(k - prev) * 110}px)`}}>{card(get(id), 120, i * 100, 760, 90)}</g>)}</g>{active && effect?.id === 'speed-ramp-freeze' ? <g transform={`translate(0,${targetY - 190})`}><path d="M80 228H116" stroke={accent} strokeWidth={4}/><text x={18} y={211} fill={accent} fontSize={16}>{ui.holdReview}</text></g> : null}<rect x={113} y={targetY} width={774} height={90} rx={16} fill="none" stroke={accent} strokeWidth={2} opacity={opacity}/></>;
   } else if (shot.id === 'chart-live') {
     const values = shot.samples, k = p(shot.slots.series, 'focus'), position = k * (values.length - 1), max = Math.max(...values.map(v => v.value)) * 1.1;
     const sx = (i: number) => 900 - (position - i) * (780 / Math.min(7, values.length - 1)); const sy = (v: number) => 390 - v / max * 300;
@@ -98,7 +114,7 @@ export function P2Scene(props: ShotRenderProps & {plan: ShotPlan}) {
     body = <g opacity={Math.min(cubic(p(a.id)), cubic(p(b.id)))}><defs><clipPath id={`${uid}-after`}><rect x={x} y={y} width={cut - x} height={h}/></clipPath></defs><image href={a.assetDataUri} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid meet"/><image href={b.assetDataUri} x={x} y={y} width={w} height={h} preserveAspectRatio="xMidYMid meet" clipPath={`url(#${uid}-after)`}/><path d={`M${cut} ${y}V${y+h}`} stroke={accent} strokeWidth={3}/><circle cx={cut} cy={y+h/2} r={20} fill="#ffffff" stroke={accent}/><path d={`M${cut-8} ${y+h/2}h16`} stroke={accent} strokeWidth={2}/><text x={x} y={431} fill={ink} fontSize={21}>{b.label}</text><text x={x+w} y={431} textAnchor="end" fill={ink} fontSize={21}>{a.label}</text></g>;
   } else if (shot.id === 'document-write') {
     const ids = shot.slots.blocks, h = 340 / ids.length;
-    body = <><rect x={180} y={10} width={640} height={422} rx={14} fill={tokens.palette ? tokens.paper : "#ffffff"} stroke={tokens.palette ? tokens.grid : "#d4dce6"}/><text x={214} y={49} fontSize={14} fill="#718096">DOCUMENT / SOURCE TEXT</text>{ids.map((id, i) => {const k = p(id), l = get(id), y = 70 + i * h;return <g key={id}><defs><clipPath id={`${uid}-${i}`}><rect x={214} y={y} width={570 * k} height={h - 8}/></clipPath></defs><g clipPath={`url(#${uid}-${i})`}><foreignObject x={214} y={y} width={570} height={h - 8}><div style={{color:tokens.paperInk ?? '#192330',fontFamily:tokens.bodyFont,fontSize:18,lineHeight:1.4,whiteSpace:'pre-wrap'}}><strong style={{fontSize:22}}>{l.label}</strong><div>{l.text}</div></div></foreignObject></g>{k > 0 && k < 1 ? <path d={`M${214+570*k} ${y}v${h-12}`} stroke={accent} strokeWidth={2}/> : null}</g>;})}{effect && effectBeat ? <DocumentEffect id={uid} effect={effect.id} targetIndex={ids.indexOf(effect.target)} count={ids.length} targetLabel={get(effect.target).label!} progress={ep} active={active} accent={accent}/> : null}</>;
+    body = <><rect x={180} y={10} width={640} height={422} rx={14} fill={tokens.palette ? tokens.paper : "#ffffff"} stroke={tokens.palette ? tokens.grid : "#d4dce6"}/><text x={214} y={49} fontSize={14} fill="#718096">DOCUMENT / SOURCE TEXT</text>{ids.map((id, i) => {const k = shot.motionDetail ? glide(p(id)) : p(id), l = get(id), y = 70 + i * h;return <g key={id}><defs><clipPath id={`${uid}-${i}`}><rect x={214} y={y} width={570 * k} height={h - 8}/></clipPath></defs><g clipPath={`url(#${uid}-${i})`}><foreignObject x={214} y={y} width={570} height={h - 8}><div style={{color:tokens.paperInk ?? '#192330',fontFamily:tokens.bodyFont,fontSize:18,lineHeight:1.4,whiteSpace:'pre-wrap'}}><strong style={{fontSize:22}}>{l.label}</strong><div>{l.text}</div></div></foreignObject></g>{k > 0 && k < 1 ? <path d={`M${214+570*k} ${y}v${h-12}`} stroke={accent} strokeWidth={2}/> : null}</g>;})}{effect && effectBeat ? <DocumentEffect continuous={Boolean(shot.motionDetail)} id={uid} effect={effect.id} targetIndex={ids.indexOf(effect.target)} count={ids.length} targetLabel={get(effect.target).label!} progress={ep} active={active} accent={accent}/> : null}</>;
   } else if (shot.id === 'code-reveal') {
     const carryIn = scene.transitionIn?.type === 'overlap-line-carry';
     const carryOut = props.chapterTransitionOut && get(shot.slots.code).semanticRole?.startsWith('carry:');
@@ -142,10 +158,20 @@ function Graph({shot,connections,get,p,card,accent,ink,uid,activeBoil,frame}:{sh
     {shot.id==='cycle-mechanism'&&k>0&&k<1?<path d={`M${mix(70,900,k)} 10l180 400`} stroke={ink} strokeWidth={2} opacity={Math.sin(k*Math.PI)*.3}/>:null}
   </>;
 }
-function DocumentEffect({id,effect,targetIndex,count,targetLabel,progress:k,active,accent}:{id:string;effect:string;targetIndex:number;count:number;targetLabel:string;progress:number;active:boolean;accent:string}) {
+function DocumentEffect({continuous,id,effect,targetIndex,count,targetLabel,progress:k,active,accent}:{continuous:boolean;id:string;effect:string;targetIndex:number;count:number;targetLabel:string;progress:number;active:boolean;accent:string}) {
   const ui = useUiText();
   const y=70+targetIndex*340/count,h=340/count-8;
   if(effect==='scanline-annotate-focus')return <>{active?<path d={`M195 ${mix(60,418,k)}H804`} stroke={accent} strokeWidth={2}/>:null}{k>clamp((y+h-60)/358)?<g><rect x={204} y={y-5} width={590} height={h+8} rx={5} fill="none" stroke={accent} strokeWidth={2}/><path d={`M794 ${y+h/2}H839`} stroke={accent}/><foreignObject x={848} y={y} width={125} height={h}><div style={{color:accent,fontSize:16,lineHeight:1.4}}>{ui.annotatedLabel}<br/>{targetLabel}</div></foreignObject></g>:null}</>;
+  if (continuous) {
+    const line = mix(60, y + h / 2, glide(k / .7));
+    const lock = glide((k - .52) / .48), edge = 202 + 95 * (1 - lock);
+    const top = line - (h / 2 + 4) * lock, bottom = line + (h / 2 + 4) * lock;
+    return <g fill="none" stroke={accent} opacity={glide(k / .18)}>
+      <path d={`M202 ${line}H798`} opacity={.45 * (1 - lock)} strokeWidth={2}/>
+      {[edge, 1000 - edge].map(x => <path key={x} strokeWidth={3} strokeLinejoin="round"
+        d={`M${x + (x < 500 ? 18 : -18)} ${top}H${x}V${bottom}h${x < 500 ? 18 : -18}`}/>)}
+    </g>;
+  }
   const phase=k*5,pass=Math.min(4,Math.floor(phase)), t=clamp((phase-pass)/.88), s=(1-Math.cos(t*Math.PI))/2, sy=mix(pass%2?418:60,pass%2?60:418,s);
   return <>{active?<><defs><clipPath id={`${id}-scan`}><rect x={181} y={11} width={638} height={420} rx={14}/></clipPath></defs><g clipPath={`url(#${id}-scan)`}><rect x={182} y={sy-(pass%2?0:18)} width={636} height={18} fill={`${accent}22`}/><path d={`M182 ${sy}H819`} stroke={accent} strokeWidth={2}/></g>{[0,1,2,3].map(i=><path key={i} d={['M170 50V0H210','M790 0H830V50','M170 390V440H210','M790 440H830V390'][i]} stroke={accent} strokeWidth={3} fill="none" opacity={clamp((k-i*.035)/.12)}/>)}</>:null}</>;
 }

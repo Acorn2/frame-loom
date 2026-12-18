@@ -6,6 +6,11 @@ import {StoryboardSceneSchema, VisualKindSchema} from '../../src/schemas/storybo
 import {assertProjectOutput, writeProjectFile} from './project-files.mjs';
 
 const text = z.string().regex(/\S/u, '不能为空');
+const evidence = z.object({
+  type: z.enum(['illustration', 'screen', 'interaction', 'rescale']),
+  subject: text,
+  layers: z.array(text).min(1).refine(ids => new Set(ids).size === ids.length, '展示图层不可重复')
+}).strict();
 const format = 'frame-loom/scene-plan';
 export const emptyScenePlan = () => ({format, schemaVersion: '1.0', scenes: []});
 export const ScenePlanSchema = z.object({
@@ -13,7 +18,7 @@ export const ScenePlanSchema = z.object({
   scenes: z.array(z.object({
     id: StoryboardSceneSchema.shape.id, title: text, source: text, kind: VisualKindSchema,
     visualIntent: text, takeaway: text, narration: StoryboardSceneSchema.shape.narration,
-    estimatedSeconds: z.number().positive().optional(), assets: z.array(text).optional()
+    estimatedSeconds: z.number().positive().optional(), assets: z.array(text).optional(), evidence: evidence.optional()
   }).strict()).max(1000)
 }).strict().superRefine((plan, ctx) => {
   const seen = new Set();
@@ -77,6 +82,10 @@ export function scenePlanDocuments(plan) {
     '| --- | --- | --- | --- | --- | --- | --- | --- | --- |',
     ...plan.scenes.map(s => '| ' + [s.id, s.title, s.narration || '（无旁白）', s.source, s.kind,
       s.visualIntent, s.takeaway, s.estimatedSeconds ?? '待定', (s.assets ?? []).join('\n')].map(cell).join(' | ') + ' |')];
+  const shown = plan.scenes.filter(s => s.evidence);
+  if (shown.length) review.push('', '## 静音看画面', '', '| 场景 | 要辨认的对象或变化 | 呈现方式 | 画面图层 |',
+    '| --- | --- | --- | --- |', ...shown.map(({id, evidence: e}) =>
+      '| ' + [id, e.subject, e.type, e.layers.join('、')].map(cell).join(' | ') + ' |'));
   return {'script.md': script.join('\n') + '\n', 'scene-review.md': review.join('\n') + '\n'};
 }
 
@@ -97,6 +106,43 @@ export function stalePlanDocuments(root, plan) {
   return Object.entries(scenePlanDocuments(plan)).filter(([name, content]) => read(projectFile(root, name)) !== content).map(([name]) => name);
 }
 
+function checkEvidence(row, scene, next, nextRow, fail) {
+  const {layers, type} = row.evidence;
+  const {shot} = scene;
+  const assets = new Set();
+  for (const id of layers) {
+    const layer = scene.layers.find(l => l.id === id);
+    if (!layer || !shot?.slots?.items?.includes(id)) {
+      fail(`找不到在本镜头展示的图层 ${id}。`);
+      continue;
+    }
+    if (type === 'rescale') {
+      const chart = shot.id === 'editorial-explainer' && shot.charts[id];
+      const to = chart?.rescale?.domain;
+      if (!to || (to.min === chart.domain.min && to.max === chart.domain.max)) fail(`${id} 需要实际改变图表量程。`);
+      continue;
+    }
+    const illustration = type === 'illustration';
+    if (!layer.asset || !row.assets?.includes(layer.asset) ||
+        (illustration ? layer.type !== 'object' || !['whiteboard-board', 'annotated-image', 'scene-narrative'].includes(shot.id)
+          : layer.type !== 'screenshot' || shot.id !== 'product-showcase')) {
+      fail(`${id} 需要引用本场计划中的${illustration ? '主体插画' : '真实界面截图'}。`);
+      continue;
+    }
+    assets.add(layer.asset);
+    if (type === 'interaction' && !shot.focus.some(f => f.target === id && f.pointer?.mode === 'click')) {
+      fail(`${id} 需要绑定真实点击位置的 focus。`);
+    }
+  }
+  if (type === 'interaction') {
+    const result = nextRow?.evidence;
+    if (!['screen', 'interaction'].includes(result?.type) || !next?.layers.some(l =>
+      result.layers.includes(l.id) && l.type === 'screenshot' && l.asset && !assets.has(l.asset))) {
+      fail('紧接点击的下一场需要标明操作结果，并展示另一张真实状态截图。');
+    }
+  }
+}
+
 export function checkScenePlan(root, board) {
   if (!usesScenePlan(root)) return [];
   const issues = [];
@@ -114,6 +160,12 @@ export function checkScenePlan(root, board) {
       actual.delete(s.id);
       if (entry.index !== index) error(s.id, `计划第 ${index + 1} 场，分镜第 ${entry.index + 1} 场。`);
       const b = entry.scene;
+      if (b.shot?.id === 'product-showcase' && b.shot.focus?.some(f => f.pointer?.mode === 'click' &&
+          (s.evidence?.type !== 'interaction' || !s.evidence.layers.includes(f.target)))) {
+        error(`${s.id}.evidence`, '请在逐场计划中以 interaction 标明点击及后续结果。');
+      }
+      if (s.evidence) checkEvidence(s, b, board.scenes[index + 1], plan.scenes[index + 1],
+        message => error(`${s.id}.evidence`, message));
       const fields = {title: b.title, narration: b.narration, kind: b.visual?.kind, visualIntent: b.visual?.explanation, source: b.visual?.source, takeaway: b.primaryClaim};
       for (const [field, value] of Object.entries(fields)) {
         if (s[field] !== value) error(`${s.id}.${field}`, `第 ${index + 1} 场 ${s.id} 的 ${field} 与计划不一致。`);

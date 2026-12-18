@@ -128,6 +128,25 @@ describe('project artifact lifecycle', () => {
     expect(fs.readFileSync(path.join(root, 'output/candidate.mp4'), 'utf8')).toBe('original video');
   });
 
+  it.skipIf(!hasFfmpeg)('matches individually sought JPEGs for dense constant-rate review frames', () => {
+    const root = temp(), video = path.join(root, 'video.mp4'), board = path.join(root, 'storyboard.json'), output = path.join(root, 'review');
+    const generated = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=320x180:r=30:d=4',
+      '-c:v', 'libx264', '-pix_fmt', 'yuv420p', video], {encoding: 'utf8'});
+    expect(generated.status, generated.stderr).toBe(0);
+    write(root, 'storyboard.json', {schemaVersion: '2.3', project: {fps: 30, durationFrames: 120},
+      scenes: Array.from({length: 4}, (_, index) => ({id: `scene-${index}`, durationFrames: 30, beats: [], outro: {fadeFrames: 0}}))});
+    const messages = vi.spyOn(console, 'log').mockImplementation(() => {});
+    const review = extractReviewFrames(video, board, output);
+    expect(messages.mock.calls.flat().find(message => message.startsWith('REVIEW FRAME TIMING'))).toContain('"strategy":"batch"');
+    for (const frame of new Map(review.frames.map(entry => [entry.frameNumber, entry])).values()) {
+      const expected = path.join(root, 'expected.jpg');
+      const seek = spawnSync('ffmpeg', ['-v', 'error', '-y', '-ss', frame.timeSec.toFixed(6), '-i', video, '-frames:v', '1',
+        '-q:v', '4', '-pix_fmt', 'yuvj444p', expected], {encoding: 'utf8'});
+      expect(seek.status, seek.stderr).toBe(0);
+      expect(fs.readFileSync(path.join(output, frame.file)).equals(fs.readFileSync(expected))).toBe(true);
+    }
+  }, 30000);
+
   it.skipIf(!hasFfmpeg)('shares images across labels, keeps full resolution, bounds bytes and preserves old evidence on failure', () => {
     const root = temp(), video = path.join(root, 'video.mp4'), board = path.join(root, 'storyboard.json'), output = path.join(root, 'review');
     const generated = spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i', 'color=c=white:s=640x360:r=30:d=2', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', video], {encoding: 'utf8'});

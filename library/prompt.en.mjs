@@ -39,7 +39,7 @@ export function englishProductionPrompt(catalog, state, {purpose, audioMode, mod
     review ? `First show ${fixed ? 'the built-in visual plan' : automatic ? 'the recommended pool' : 'the scene plan within the specified pool'}, the script, storyboard and timing. Wait for my approval before rendering.`
       : 'Briefly show the scene plan, then complete production and QA. Do not introduce an extra pool-confirmation step.');
   lines.push('', '[Delivery and review]', `Ask for missing documents or required assets; do not create placeholders or invent facts${goal === 'master' ? '.' : ', or fall back to silence.'}`,
-    'At each handoff, provide a clickable script or video review link and one next action.',
+    'Give me delivery file links first. For review, give me the review link and one next action.',
     'For revisions, show the shot preview and wait for my confirmation before producing the full video.');
   return lines.join('\n');
 }
