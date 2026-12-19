@@ -48,7 +48,8 @@
 
 | 入口 | 用途 |
 | --- | --- |
-| [共享 Skill](../SKILL.md) | Codex、Claude Code 和其他 Coding Agent 的生产流程 |
+| [共享 Skill](../SKILL.md) | Codex、Claude Code 和其他 Coding Agent 的核心路由与硬门禁 |
+| [Skill 阶段操作细则](skill-operations.md) | 首用步骤、交接检查点、白板细则、节奏估算与统一 CLI 对照表 |
 | [生产管线](production-pipeline.md) | 项目文件、阶段、恢复和交付 |
 | [风格选择](style-selection.md) | 渐进加载风格定义与兼容能力 |
 | [Storyboard 契约](storyboard-schema.md) | 当前 2.4 和历史 2.1–2.3 输入规范 |

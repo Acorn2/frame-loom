@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
 import {afterEach, beforeEach, expect, it, vi} from 'vitest';
 import {exportDelivery} from '../scripts/export-delivery.mjs';
 import {fingerprintFiles, fingerprintProjectInputs} from '../scripts/lib/input-fingerprint.mjs';
@@ -49,6 +50,25 @@ function prepareOrder(master) {
   json('run.json', run);
   return run;
 }
+
+it.each(['master', 'video'])('prepares a fresh %s review through the CLI without approving it', type => {
+  const run = prepareOrder(type === 'master');
+  const review = 'output/manual-review.json';
+  const cli = (...args) => spawnSync(process.execPath, [path.resolve('scripts/frameloom.mjs'), ...args],
+    {cwd: project, encoding: 'utf8'});
+  const result = cli('review', 'prepare', '.', review);
+  expect(result.status, result.stderr).toBe(0);
+  const record = read(review);
+  expect(record).toMatchObject({inputFingerprint: run.inputFingerprint, outputFingerprint: run.outputFingerprint,
+    reviewer: '', notes: '', fullPlaybackPassed: false});
+  expect(record[type === 'master' ? 'overlaySafeAreaPassed' : 'audioQualityPassed']).toBe(false);
+  expect(cli('review', 'prepare', '.', review).status).toBe(1);
+  const denied = cli('deliver', 'approve-' + type, '.', review);
+  expect(denied.status).toBe(1);
+  expect(denied.stderr).toContain('fullPlaybackPassed');
+  expect(read('run.json')).toEqual(run);
+  expect(read(review)).toEqual(record);
+}, 20000);
 
 it('exports one verified master, the matching script and a spreadsheet-safe frame table', () => {
   const run = prepareOrder(true);

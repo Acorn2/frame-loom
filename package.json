@@ -5,10 +5,14 @@
   "description": "An open-source Agent Skill for turning structured documents into style-driven, reviewable videos.",
   "license": "MIT",
   "type": "module",
+  "bin": {
+    "frameloom": "./scripts/frameloom.mjs"
+  },
   "engines": {
     "node": ">=24"
   },
   "scripts": {
+    "frameloom": "node scripts/frameloom.mjs",
     "dev": "remotion studio src/index.ts",
     "build": "remotion bundle src/index.ts --out-dir dist",
     "typecheck": "tsc --noEmit",
@@ -86,6 +90,7 @@
     "react-dom": "18.3.1",
     "remotion": "4.0.550",
     "roughjs": "4.6.6",
+    "tsx": "4.22.4",
     "zod": "4.6.6"
   },
   "overrides": {
@@ -96,7 +101,6 @@
     "@types/react": "18.3.20",
     "@types/react-dom": "18.3.7",
     "eslint": "9.39.4",
-    "tsx": "4.22.4",
     "typescript": "5.9.3",
     "vitest": "4.1.12"
   }

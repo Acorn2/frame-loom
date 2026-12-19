@@ -99,6 +99,8 @@ cd frame-loom
 npm ci
 ```
 
+在仓库根目录运行 `npm run frameloom -- --help` 查看统一命令入口，或用 `npm run frameloom -- init --help` 查看初始化示例。完整命令与审核步骤见[阶段操作指南](references/skill-operations.md)。
+
 **想先跑出一条视频？** 用自带截图和分镜在本地试跑，无需 Agent、TTS 或 API Key。首次渲染可能下载浏览器。
 
 ```bash

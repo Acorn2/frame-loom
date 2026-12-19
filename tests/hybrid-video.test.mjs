@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {Buffer} from 'node:buffer';
 import os from 'node:os';
 import path from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -141,6 +142,41 @@ it('serves local video clips with Range support and stabilizes scene cache keys 
   }
 });
 
+it('serves exact suffixes, clamps ranges and returns matching HEAD metadata without a body', async () => {
+  const bytes = Buffer.from('0123456789');
+  fs.writeFileSync(path.join(project, 'clip.mp4'), bytes);
+  const board = makeBoard({layer: {asset: 'clip.mp4'}});
+  const media = await prepareMediaAssets(board, path.join(project, 'storyboard.json'));
+  try {
+    const url = media.storyboard.scenes[0].layers[0].assetDataUri;
+    const request = (range, method = 'GET') => globalThis.fetch(url, {method, headers: range ? {Range: range} : {}});
+    for (const [range, start, end] of [
+      ['bytes=-1', 9, 9], ['bytes=-6', 4, 9], ['bytes=-10', 0, 9], ['bytes=-20', 0, 9],
+      ['bytes=7-', 7, 9], ['bytes=8-20', 8, 9], ['bytes=2-4', 2, 4]
+    ]) {
+      const response = await request(range);
+      expect(response.status, range).toBe(206);
+      expect(response.headers.get('content-range')).toBe(`bytes ${start}-${end}/10`);
+      expect(response.headers.get('content-length')).toBe(String(end - start + 1));
+      expect(Buffer.from(await response.arrayBuffer())).toEqual(bytes.subarray(start, end + 1));
+    }
+    for (const range of ['bytes=-', 'bytes=-0', 'bytes=10-', 'bytes=5-2', 'bytes=1-2,4-5', 'bytes=abc']) {
+      const response = await request(range);
+      expect(response.status, range).toBe(416);
+      expect(response.headers.get('content-range')).toBe('bytes */10');
+    }
+    for (const range of [undefined, 'bytes=-3']) {
+      const head = await request(range, 'HEAD');
+      expect(head.status).toBe(range ? 206 : 200);
+      expect(head.headers.get('content-length')).toBe(range ? '3' : '10');
+      expect(head.headers.get('content-range')).toBe(range ? 'bytes 7-9/10' : null);
+      expect((await head.arrayBuffer()).byteLength).toBe(0);
+    }
+  } finally {
+    await media.close();
+  }
+});
+
 it('renders a hybrid video layer end-to-end with layout QA and hits scene cache on rerun', () => {
   const boardPath = writeProject(makeBoard());
   const out1 = path.join(project, 'output/hybrid-1.mp4');
@@ -155,9 +191,30 @@ it('renders a hybrid video layer end-to-end with layout QA and hits scene cache 
   inspectOutput(out1, JSON.parse(fs.readFileSync(boardPath, 'utf8')), {expectAudio: false});
   const receipt = JSON.parse(fs.readFileSync(`${out1}.render.json`, 'utf8'));
   expect(receipt.profile.layoutQa.issues.filter(item => item.severity === 'error')).toEqual([]);
-  expect(receipt.profile.layoutQa.checks.some(sample => sample.checks.some(c => c.images.some(img => img.source.width === 640 && img.source.height === 360)))).toBe(true);
+  const stable = receipt.profile.layoutQa.checks.flatMap(sample => sample.checks).filter(check => check.stable);
+  expect(stable.length).toBeGreaterThan(0);
+  for (const check of stable) {
+    expect(check.images, 'frame ' + check.frame).toMatchObject([{source: {width: 640, height: 360}}]);
+  }
 
   const second = runRender(out2);
   expect(second.status, second.stderr || second.stdout).toBe(0);
   expect(second.stdout).toContain('SCENE CACHE HIT demo');
+  expect(JSON.parse(fs.readFileSync(`${out2}.render.json`, 'utf8')).profile.layoutQa.checks).toEqual(receipt.profile.layoutQa.checks);
+}, 60000);
+
+it('renders a hybrid feedback clip through the CLI without waiting for images in the WAV pass', () => {
+  const board = makeBoard();
+  const boardPath = writeProject(board);
+  const output = path.join(project, 'feedback.mp4');
+  const audio = path.join(project, 'audio-config.json');
+  const tone = spawnSync('ffmpeg', ['-v', 'error', '-nostdin', '-f', 'lavfi', '-i', 'sine=duration=3', path.join(project, 'tone.wav')], {encoding: 'utf8'});
+  expect(tone.status, tone.stderr).toBe(0);
+  fs.writeFileSync(audio, JSON.stringify({schemaVersion: '1.0', voiceover: {
+    enabled: true, path: 'tone.wav', volume: 1, source: 'synthetic test tone', license: 'test only'
+  }}));
+  const result = spawnSync(process.execPath, ['scripts/frameloom.mjs', 'produce', 'shot', boardPath, 'demo', output,
+    '--mode', 'fast', '--output-purpose', 'in-project-video', '--audio-config', audio], {encoding: 'utf8'});
+  expect(result.status, result.stderr || result.stdout).toBe(0);
+  inspectOutput(output, board, {expectAudio: true});
 }, 60000);

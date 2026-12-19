@@ -107,15 +107,15 @@ export async function prepareMediaAssets(storyboard, storyboardPath) {
           res.end();
           return;
         }
-        let start = match[1] === '' ? size - Number(match[2]) : Number(match[1]);
-        let end = match[2] === '' ? size - 1 : Number(match[2]);
-        if (match[1] === '' && match[2] === '') start = NaN;
+        // In "-N" the second number is a byte count, not an end offset.
+        const suffix = match[1] === '';
+        const start = suffix ? Math.max(0, size - Number(match[2])) : Number(match[1]);
+        const end = suffix || match[2] === '' ? size - 1 : Math.min(Number(match[2]), size - 1);
         if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end < start || start >= size) {
           res.writeHead(416, {'Content-Range': `bytes */${size}`});
           res.end();
           return;
         }
-        end = Math.min(end, size - 1);
         res.writeHead(206, {
           'Content-Type': mime,
           'Content-Length': String(end - start + 1),

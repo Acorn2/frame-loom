@@ -4,6 +4,10 @@
 
 运行版本与依赖以 [package.json](package.json) 和锁文件为准。本文说明当前实现选型；带日期的扩展段落保留当时范围。
 
+## 统一命令行入口
+
+`scripts/frameloom.mjs` 同时服务于 npm 脚本和 `frameloom` 可执行入口。Node.js 子进程沿用调用目录解析用户路径，加载 TypeScript 的命令从 FrameLoom 自身解析 `tsx/esm`。因此 `tsx` 列在运行依赖中。命令示例见[阶段操作指南](references/skill-operations.md)。
+
 ## 混合视频素材层
 
 基于 Node.js 原生 `node:http` 回环只读 Range 服务、`ffprobe` 元数据探查与 Remotion 内置 `OffthreadVideo` 实现本地视频片段逐帧确定性渲染，不增加外部 npm 依赖。

@@ -12,14 +12,15 @@ FrameLoom 坚持 **Coding Agent + 确定性代码渲染** 路线，服务需要�
 - 范围：九套可选风格、57 个注册场景配方、逐场计划与选题复核、风格动作编排、瑞士蓝 9:16 竖屏栏目、时码审片返工、按单交付、豆包 Seed TTS 3.0 与双语在线配方库。
 - 发布核对清单见 [v0.5.0 发布说明草稿](references/release-notes-v0.5.md)。
 
-## 阶段一｜v0.5.x 体验收口与混合媒体（进行中）
+## 阶段一｜v0.5.x 体验收口与混合媒体（已完成基础落地）
 
-1. **混合视频素材层（`video` layer）** —— *已落地基础闭环（待随下版本提交）*
+1. **混合视频素材层（`video` layer）** —— *已落地并推送（`b281808`）*
    - 已在受控图层与 `asset-manifest.json` 中支持本地 `.mp4` / `.mov` / `.webm` 片段（`trimStartSec`、`trimEndSec`、`playbackRate`、`muted` 与 `fit`），并通过 `ffprobe` 校验视频流与可用时长覆盖。
    - 已通过回环只读 Range HTTP 服务与 Remotion `OffthreadVideo` 接入整片渲染、分场缓存、局部预览（`preview:shot`）与 `LayoutDiagnostics` 实测 QA。
-2. **统一 CLI 入口与 `SKILL.md` 瘦身**（下一步）
-   - 将零散的高频脚本收口为少量语义清晰的子命令（`init` / `plan` / `produce` / `review` / `deliver` / `status`），底层现有 `npm run` 脚本保持向后兼容。
-   - 将 [SKILL.md](SKILL.md) 精简为核心状态机路由与不可违背红线，把细则按阶段下沉到按需加载的 `references/`，降低 Agent 上下文负担与试错成本。
+2. **统一 CLI 入口与 `SKILL.md` 瘦身** —— *已落地*
+   - 新增统一入口 `scripts/frameloom.mjs`（注册 `bin.frameloom` 与 `npm run frameloom`），将高频操作收口为 `status` / `init` / `plan` / `produce` / `review` / `deliver` 六组语义命令，全部现有 `npm run` 脚本保持向后兼容。
+   - 各级命令支持 `--help` 查看参数、示例与指南。可从仓库外调用已有安装的 CLI，通过 `--projects-dir` 指定初始化目录。
+   - [SKILL.md](SKILL.md) 保留任务路由与审核边界，阶段步骤和命令对照移至按需加载的[操作指南](references/skill-operations.md)。
 
 ## 阶段二｜v0.6–v0.8 开放上限与轻量分发（规划中）
 

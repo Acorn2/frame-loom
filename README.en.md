@@ -99,6 +99,8 @@ cd frame-loom
 npm ci
 ```
 
+From the repository root, run `npm run frameloom -- --help` to list commands or `npm run frameloom -- init --help` for initialization options and an example. The [operations guide in Chinese](references/skill-operations.md) covers command mappings and review steps.
+
 **Try the bundled walkthrough first.** The screenshots and storyboard are included. This command needs no agent, TTS setup or API key. The first render may download a browser.
 
 ```bash

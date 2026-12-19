@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- 修复 npm 符号链接入口静默退出、仓库外找不到 `tsx` 和子命令误读 `--help` 的问题。补齐分镜批准与整片复核的参数及示例。
+- 修复本地视频服务读取文件末尾时错误返回 416 或截短内容的问题。混合视频的布局检查等待实际视频帧加载，避免漏记素材尺寸。
+- 新增统一 CLI 入口 `frameloom`（`scripts/frameloom.mjs`、`bin.frameloom` 与 `npm run frameloom`），将高频工作流收口为 `status` / `init` / `plan` / `produce` / `review` / `deliver` 六组命令，保留全部现有 `npm run` 脚本兼容；同时瘦身 [SKILL.md](SKILL.md) 约 80% 体积，将阶段操作细则下沉至 [references/skill-operations.md](references/skill-operations.md)。
 - 新增受控混合视频素材层（`layer.type: "video"`，支持本地 `.mp4` / `.mov` / `.webm` 录屏或 AI 短片片段、`trimStartSec` / `trimEndSec` / `playbackRate` / 默认 `muted`、`ffprobe` 时长覆盖校验、回环只读 Range HTTP 服务、`OffthreadVideo` 确定性逐帧渲染与分场缓存复用）。
 - 新增三条视觉故事公开样片（`examples/visual-stories/`：产品操作、AI 插画科普与数据纵轴对比），更新中英文 README 首屏展示与本地试跑入口；补充[让观众看清对象、操作和数字变化](references/visual-stories.md)。
 - 新增选题与编导复核流程（`review:content`、`content-brief.md` 策划模板与 `scene-plan.json` 的 `evidence` 证据核验），附同材料改稿对照样例（`examples/content-planning/`）。

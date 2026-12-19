@@ -1,5 +1,5 @@
 import {useEffect} from 'react';
-import {continueRender, delayRender, cancelRender, useCurrentFrame} from 'remotion';
+import {continueRender, delayRender, cancelRender, Internals, useCurrentFrame} from 'remotion';
 import type {Storyboard} from '../schemas/storyboard';
 import {compileStoryboardShots} from '../shots/compile-shot';
 import {getSceneTimeline} from '../timeline/scene-timeline';
@@ -37,8 +37,10 @@ function clippedRect(value: Rect, element: Element, root: Element, rect: (r: DOM
 // Runs inside the same Chromium frame as the video, after font/image loading.
 export function LayoutDiagnostics({board, tokens, frames, captions}: {board: Storyboard; tokens: StyleTokens; frames: number[]; captions: boolean}) {
   const frame = useCurrentFrame();
+  // Match OffthreadVideo's per-frame setting, including audio-only padding frames.
+  const videoEnabled = Internals.useVideoEnabled();
   useEffect(() => {
-    if (!frames.includes(frame)) return;
+    if (!frames.includes(frame) || !videoEnabled) return;
     const handle = delayRender('Measure actual scene layout');
     let cancelled = false;
     const measure = async () => {
@@ -50,7 +52,22 @@ export function LayoutDiagnostics({board, tokens, frames, captions}: {board: Sto
       await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
       if (cancelled) return;
       const timeline = getSceneTimeline(board), plans = compileStoryboardShots(board);
-      const checks = Array.from(document.querySelectorAll<HTMLElement>('[data-layout-scene]')).map(root => {
+      const roots = Array.from(document.querySelectorAll<HTMLElement>('[data-layout-scene]'));
+      // OffthreadVideo mounts its image only after the frame request resolves.
+      // The first decode pass can therefore finish before the image even exists.
+      const videoRoots = roots.filter(root => board.scenes.some(scene =>
+        scene.id === root.dataset.layoutScene && scene.layers.some(layer => layer.type === 'video')));
+      const ready = (root: HTMLElement) => {
+        const media = root.querySelector<HTMLImageElement | HTMLVideoElement>('[data-layout-media] img, [data-layout-media] video');
+        return media instanceof HTMLImageElement ? media.complete && media.naturalWidth > 0 : Boolean(media?.videoWidth);
+      };
+      const deadline = performance.now() + 20000;
+      while (!videoRoots.every(ready)) {
+        if (performance.now() >= deadline) throw new Error(`视频帧 ${frame} 未加载，无法实测布局。`);
+        await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+        if (cancelled) return;
+      }
+      const checks = roots.map(root => {
         const index = timeline.findIndex(item => item.scene.id === root.dataset.layoutScene);
         const item = timeline[index]!, plan = plans[index]!;
         const localFrame = frame - item.startFrame;
@@ -119,6 +136,6 @@ export function LayoutDiagnostics({board, tokens, frames, captions}: {board: Sto
     };
     measure().then(() => continueRender(handle)).catch(error => cancelRender(error));
     return () => {cancelled = true; continueRender(handle);};
-  }, [board, tokens, frames, frame, captions]);
+  }, [board, tokens, frames, frame, captions, videoEnabled]);
   return null;
 }
