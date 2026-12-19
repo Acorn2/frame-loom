@@ -2,7 +2,7 @@ import {scenarioItems, scenarioStyles, variantStyles, expressionTasks, recipeHas
 /* global document, window, localStorage, navigator, fetch, setTimeout, clearTimeout, HTMLElement, URLSearchParams, URL */
 import {startLibraryI18n, getLocale, translateUI} from './i18n.mjs';
 import {localizeCatalog} from './catalog.en.mjs';
-import {compatible, normalizeSelection, createExports, shotSelectionWarning} from './selection.mjs';
+import {supportsVideo, compatible, normalizeSelection, createExports, shotSelectionWarning} from './selection.mjs';
 import {isFixedStyle, recipeLibraryItems} from './style-policy.mjs';
 import {enhanceDropdowns, syncDropdowns} from './dropdown.mjs';
 import {styleCardInfo, createStyleCardPlayback} from './style-cards.mjs';
@@ -75,6 +75,28 @@ function renderStyles() {
   const variants = candidates.filter(style => variantStyles.includes(style.id));
   $('styles').innerHTML = cards(candidates.filter(style => !variantStyles.includes(style.id))) + (variants.length ? `<details id="more-style-variants" class="style-variants" ${expanded ? 'open' : ''}><summary>更多外观与旧风格</summary><p class="section-note">暗场信号作为深色外观，瑞士蓝归入编辑讲解，手绘便签归入手绘讲解；保留各自 ID 和既有项目能力。</p><div class="styles">${cards(variants)}</div></details>` : '');
 }
+function setupRecording() {
+  const video = $('recording-video');
+  if (!video) return;
+  video.poster = catalog.demo.poster;
+  video.src = catalog.demo.video;
+  const chapters = [...document.querySelectorAll('.recording-chapters button')];
+  function updateChapter() {
+    const active = chapters.findLast(button => video.currentTime >= Number(button.dataset.start));
+    for (const button of chapters) button.setAttribute('aria-current', button === active ? 'time' : 'false');
+  }
+  for (const button of chapters) button.addEventListener('click', () => {
+    const rect = video.getBoundingClientRect();
+    if (rect.top < document.querySelector('.masthead').offsetHeight || rect.bottom > window.innerHeight) {
+      video.scrollIntoView({block: 'center'});
+    }
+    video.currentTime = Number(button.dataset.start);
+    video.play().catch(error => {if (error.name !== 'AbortError') toast('无法播放样片，请重试。');});
+  });
+  video.addEventListener('timeupdate', updateChapter);
+  updateChapter();
+}
+
 function renderScenarios() {
   if (!$('scenarios')) return;
   const items = scenarioItems(getLocale());
@@ -194,6 +216,9 @@ function renderExports() {
     : `当前：仅使用已选的 ${state.selected.length} 个配方。可重复或只用其中一部分，不会自动添加其他配方。`;
   $('copy-status').textContent = '';
   $('installation-guide').href = `https://github.com/Acorn2/frame-loom/blob/main/references/installation${getLocale() === 'en' ? '.en' : ''}.md`;
+  $('clip-note').textContent = supportsVideo(catalog, state)
+    ? '可将本地录屏或视频交给 Agent，注明起止时间和播放速度。片段默认静音。'
+    : '当前镜头组合不支持视频片段。需要录屏时，可选横屏「产品实演」并由 Agent 推荐镜头。';
   $('handoff-materials').textContent = goal !== 'master' && audio === 'external' ? '同时附上旁白音频与时间信息' : '有参考图片时一起附上';
   $('handoff-result').textContent = review ? '打开审稿入口，确认内容与画面安排' : goal === 'master' ? '打开审片入口，检查底片和后期预留' : '打开审片入口，检查内容与声音';
   $('copy-prompt-label').textContent = fixed ? '复制制作指令' : state.shotSelection === 'auto' ? '复制自动编排指令' : '复制指定镜头指令';
@@ -355,7 +380,7 @@ async function start() {
     state = normalizeSelection(catalog, {...state, font, fontMode: 'manual'}); renderSelection();
   });
   $('font-recommended')?.addEventListener('click', () => {state = normalizeSelection(catalog, {...state, fontMode: 'recommended'}); renderSelection();});
-  renderScenarios(); renderStyles(); renderExpressionTasks(); renderCategories(); renderCards(); renderSelection();
+  setupRecording(); renderScenarios(); renderStyles(); renderExpressionTasks(); renderCategories(); renderCards(); renderSelection();
   updateBrowseUrl();
   enhanceDropdowns();
   if (window.location.hash === '#search') $('search')?.focus();
@@ -428,9 +453,16 @@ async function start() {
   });
   $('clear')?.addEventListener('click', () => {state.selected = []; renderCards(); renderSelection();});
   $('copy-prompt')?.addEventListener('click', () => copy('prompt'));
-  // Restore font deep links after the async catalog has filled the style grid.
-  if (['#font-section', '#font-preview-media'].includes(window.location.hash)) {
-    window.requestAnimationFrame(() => $(window.location.hash.slice(1))?.scrollIntoView({block: 'start'}));
+  // Restore deep links below the sticky navigation after the catalog has loaded.
+  if (['#recording', '#font-section', '#font-preview-media'].includes(window.location.hash)) {
+    window.requestAnimationFrame(() => {
+      const target = $(window.location.hash.slice(1));
+      if (target?.id === 'recording') {
+        const header = document.querySelector('.masthead').offsetHeight;
+        target.style.scrollMarginTop = `max(0px, ${header + 12}px - 6rem)`;
+      }
+      target?.scrollIntoView({block: 'start'});
+    });
   }
   document.addEventListener('fullscreenchange', () => {if (!document.fullscreenElement) shotPlayback?.stop();});
   document.addEventListener('keydown', event => {if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k' && !$('detail').open) {event.preventDefault(); if (!$('search')) {window.location.href = `${document.querySelector('.page-nav a[href^="shots.html"]').getAttribute('href')}#search`; return;} $('search').focus();}});

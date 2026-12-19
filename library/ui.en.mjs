@@ -1,5 +1,14 @@
 // Chinese UI copy is the source dictionary. Translate exact labels, never arbitrary content.
 export const ui = {
+  '把真实操作剪进动效': 'Screen recordings in motion',
+  '用 FrameLoom 制作设置页演示。点击时间点，查看截图与录屏如何衔接。': 'Jump to a chapter to see how screenshots and live actions fit together on the FrameLoom settings page.',
+  '截图聚焦 · 找到交付选项': 'Zoom in on output options',
+  '原速录屏 · 设置分镜确认': 'Live capture of review settings',
+  '结果特写 · 核对制作指令': 'Inspect the generated prompt',
+  '中文原片 · 静音 · 横屏': 'Original Chinese video · Silent · Landscape',
+  '无法播放样片，请重试。': 'Could not play the demo. Please try again.',
+  '可将本地录屏或视频交给 Agent，注明起止时间和播放速度。片段默认静音。': 'Give your agent local recordings or videos with start and end times and playback speed. Clips are muted by default.',
+  '当前镜头组合不支持视频片段。需要录屏时，可选横屏「产品实演」并由 Agent 推荐镜头。': 'These shots do not support video clips. For recordings, choose landscape Product Showcase with agent-recommended shots.',
   '来源分栏 · 证据并置 · 比较推演': 'Source columns · Evidence comparisons · Visual reasoning',
   '文章、观点、报告与数据': 'Articles, arguments, reports and data',
   '原始字体 · 样片配色': 'Original fonts · Sample colors',

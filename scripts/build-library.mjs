@@ -11,11 +11,14 @@ import {prepareLibraryPosters} from './lib/library-posters.mjs';
 
 function mediaEntries(catalog) {
   const recipes = [...catalog.recipes, ...catalog.recipes.flatMap(item => item.previewVariants ?? [])];
-  return [...catalog.styles, ...(catalog.fontPreviews ?? []), ...recipes, ...recipes.flatMap(item => item.stylePreviews ?? [])];
+  return [...(catalog.demo ? [catalog.demo] : []), ...catalog.styles, ...(catalog.fontPreviews ?? []), ...recipes, ...recipes.flatMap(item => item.stylePreviews ?? [])];
 }
 export function assertLibraryPreviews(catalog) {
+  assertMediaFiles(mediaEntries(catalog));
+}
+function assertMediaFiles(entries) {
   const missing = [];
-  for (const entry of mediaEntries(catalog)) {
+  for (const entry of entries) {
     for (const type of ['poster', 'video']) {
       const source = entry[`${type}Source`];
       const file = source && path.join(projectRoot, source);
@@ -27,6 +30,8 @@ export function assertLibraryPreviews(catalog) {
 
 export async function buildLibrary(output = path.join(projectRoot, 'dist/library'), {requirePreviews = false} = {}) {
   const catalog = {...buildLibraryCatalog(), ttsPresets: publicTtsPresets()};
+  const demoRoot = 'examples/scenario-directions/hybrid';
+  catalog.demo = {kind: 'demo', id: 'recording', videoSource: `${demoRoot}/demo.mp4`, posterSource: `${demoRoot}/poster.png`};
   verifyAllFonts();
   const fontSampleRoot = path.join(projectRoot, 'library/font-samples');
   const fontSamples = JSON.parse(fs.readFileSync(path.join(fontSampleRoot, 'manifest.json'), 'utf8'));
@@ -58,6 +63,7 @@ export async function buildLibrary(output = path.join(projectRoot, 'dist/library
     style.displayColors = ['background', 'ink', 'accent'].map((key, index) => ({role: ['背景', '文字', '强调'][index], color: tokens[key]}));
   }
   if (requirePreviews) assertLibraryPreviews(catalog);
+  else assertMediaFiles([catalog.demo]);
   const posters = await prepareLibraryPosters(mediaEntries(catalog).map(entry => entry.posterSource));
   fs.mkdirSync(output, {recursive: true});
   fs.mkdirSync(path.join(output, 'font-samples'), {recursive: true});

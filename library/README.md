@@ -66,6 +66,10 @@
 
 ## 真实预览
 
+首页的[录屏与动效示例](../examples/scenario-directions/hybrid/README.md)可从 `index.html#recording` 打开。点击章节可跳到截图聚焦、原速操作或结果特写，不会改变制作选择。九套风格样片保持独立。
+
+制作设置页按画幅、风格和镜头集合检查能否使用 `semantic-default`。支持时可把录屏、起止时间与播放速度交给 Agent，片段默认静音。手动集合不含该镜头时不会自动补入。网页不接收录屏文件。
+
 [九条完整样片与观看时间点](../examples/style-motion/README.md)对应风格卡的播放入口。运行 `npm run preview:style-motion` 生成 1080p 候选，追加 `-- --checks` 可换用第二组材料。确认更新时运行 `npm run preview:style-motion -- --force`，通过自动 QA 后覆盖本地公开样片，同时更新风格卡封面。各风格的样片使用对应的推荐字体，用户的字体选择独立保留。
 
 三套 AI 插画入口为手绘白板、批注图解与情境叙事。手绘白板保留[原创18秒样片](../examples/whiteboard-original/README.md)、逐行书写、贴纸、Rough.js线条和同步铅笔。另两套展示同主题、同旁白文本的30秒静音样片：大幅主体与源图区域批注，以及完整场景与连贯人物，见[正式样片](../examples/illustration-directions/README.md)。旧文字样片及配方在[兼容示例](../examples/text-led-video/README.md)保留。封面与样片来自所选风格的实际 renderer，公开样片使用 Your Brand。场景与附属能力来自 `examples/shot-recipes/` 的公开契约样例：

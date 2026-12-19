@@ -66,6 +66,39 @@ const base = `http://127.0.0.1:${server.address().port}`;
 afterAll(async () => {await new Promise(resolve => server.close(resolve));});
 
 describe('local library capabilities and selection', () => {
+  it('keeps the recording chapters aligned with the actual shot timeline', () => {
+    const board = JSON.parse(fs.readFileSync(path.join(projectRoot, 'examples/scenario-directions/hybrid/storyboard.json'), 'utf8'));
+    const html = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
+    const chapters = [...html.matchAll(/data-start="(\d+)"/gu)].map(match => Number(match[1]));
+    let frames = 0;
+    expect(chapters).toEqual(board.scenes.map(scene => {
+      const start = frames / board.project.fps;
+      frames += scene.durationFrames;
+      return start;
+    }));
+    expect(frames / board.project.fps).toBe(27);
+    expect(board.scenes[1].layers).toContainEqual(expect.objectContaining({type: 'video', muted: true, playbackRate: 1}));
+    expect(fs.readdirSync(path.join(output, 'media'))).not.toContain('selection.mp4');
+  });
+  it('offers recordings only when a compatible video host is available', () => {
+    for (const locale of ['zh', 'en']) {
+      const prompt = selection => createExports(catalog, selection, locale).prompt;
+      for (const selection of [
+        {style: 'studio-frame'}, {style: 'annotated-reasoning'},
+        {style: 'studio-frame', selected: ['semantic-default'], canvas: 'portrait'}
+      ]) {
+        const text = prompt(selection);
+        expect(text).toContain('document-images');
+        expect(text).toContain('semantic-default');
+        expect(text).toContain(locale === 'zh' ? '默认静音' : 'mute by default');
+      }
+      for (const selection of [{style: 'whiteboard'}, {style: 'studio-frame', selected: ['product-showcase']}]) {
+        const text = prompt(selection);
+        expect(text).not.toContain('semantic-default');
+        expect(text).toContain(locale === 'zh' ? '不支持视频片段' : 'Video clips are unsupported');
+      }
+    }
+  });
   it('resolves language independently from production settings', () => {
     expect(resolveLocale({query: 'en', saved: 'zh', languages: ['zh-CN']})).toBe('en');
     expect(resolveLocale({saved: 'zh', languages: ['en-US']})).toBe('zh');
@@ -480,7 +513,9 @@ describe('read-only library serving', () => {
       expect(license.status).toBe(200);
       expect(await license.text()).toContain('SIL OPEN FONT LICENSE');
     }
-    for (const item of [...data.styles, ...data.recipes, ...data.recipes.flatMap(recipe => [...(recipe.stylePreviews ?? []), ...(recipe.previewVariants ?? []).flatMap(variant => [variant, ...(variant.stylePreviews ?? [])])])]) {
+    expect(data.demo.video).toBe('media/demo-recording.mp4');
+    expect(data.demo.poster).toBeTruthy();
+    for (const item of [data.demo, ...data.styles, ...data.recipes, ...data.recipes.flatMap(recipe => [...(recipe.stylePreviews ?? []), ...(recipe.previewVariants ?? []).flatMap(variant => [variant, ...(variant.stylePreviews ?? [])])])]) {
       if (item.poster) {
         expect(item.poster).toMatch(/^media\//u);
         expect((await fetch(new URL(item.poster, pageUrl), {method: 'HEAD'})).status).toBe(200);

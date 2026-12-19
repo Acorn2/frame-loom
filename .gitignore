@@ -54,3 +54,5 @@ examples/template-families/previews/whiteboard-original.png.render.json
 !examples/illustration-directions/previews/narrative.mp4
 examples/illustration-directions/previews/*-review/
 examples/illustration-directions/previews/*.png.render.json
+!examples/scenario-directions/hybrid/assets/selection.mp4
+!examples/scenario-directions/hybrid/demo.mp4

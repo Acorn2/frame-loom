@@ -21,6 +21,20 @@
     <section class="page-heading"><div><p class="eyebrow">01 / VISUAL LANGUAGE</p><h1>你想做什么视频？</h1><p class="page-description">先按用途看实际效果，再选择画法、字体与制作设置。</p></div><div class="page-tools"><a class="text-button" href="#font-section">选择全片字体 <span aria-hidden="true">↓</span></a><div class="canvas-label"><label for="canvas">制作画幅</label><select id="canvas"><option value="landscape">16:9 横屏</option><option value="portrait">9:16 竖屏</option></select></div></div></section>
     <details class="library-note"><summary><span class="note-label">样片说明</span><span>原始字体 · 样片配色</span></summary><p>墨白、机制与产品样片分别展示证据比较、流程图解和真实界面；批注图解与情境叙事采用相同的30秒旁白文本，手绘白板保留原版。样片均为静音。全片字体在下方单独选择；有主体截图时，制作配色优先参考截图。镜头数量按所选画幅计算。</p></details>
     <section class="scenario-section" aria-label="按使用场景浏览"><div class="scenario-heading"><p class="section-note">用途样片 · 点击画面可播放</p><button id="scenario-all" class="text-button" data-scenario="all" aria-pressed="true">查看所有画法</button></div><div id="scenarios" class="scenario-grid"></div><p class="section-note">用途筛选只影响浏览，制作选择保持不变。以下样片为横屏；竖屏按实际兼容能力选型。</p></section>
+    <section id="recording" class="recording" aria-labelledby="recording-title">
+      <div class="recording-copy">
+        <p class="eyebrow">STUDIO FRAME &nbsp; / &nbsp; 00:27</p>
+        <h2 id="recording-title">把真实操作剪进动效</h2>
+        <p class="section-note">用 FrameLoom 制作设置页演示。点击时间点，查看截图与录屏如何衔接。</p>
+        <div class="recording-chapters">
+          <button data-start="0"><span>00:00</span>截图聚焦 · 找到交付选项</button>
+          <button data-start="6"><span>00:06</span>原速录屏 · 设置分镜确认</button>
+          <button data-start="21"><span>00:21</span>结果特写 · 核对制作指令</button>
+        </div>
+        <p class="section-note">中文原片 · 静音 · 横屏</p>
+      </div>
+      <video id="recording-video" aria-labelledby="recording-title" controls muted playsinline preload="metadata" width="1280" height="720"></video>
+    </section>
     <section aria-label="视频风格"><div id="styles" class="styles" role="group" aria-label="选择视频风格"></div></section>
     <section id="font-section" class="font-section" aria-labelledby="font-heading">
       <div class="font-section-heading"><div><h2 id="font-heading">选择全片字体</h2><p>一次选择一个字体家族，用于标题、正文、图解与旁白字幕。</p></div><button id="font-recommended" class="button secondary">使用当前风格推荐字体</button></div>

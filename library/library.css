@@ -467,3 +467,25 @@ body[data-page="selection"] .export-main {display: grid; gap: 1rem; align-conten
 .expression-tasks .category {width: auto; min-height: 2.75rem; border: 1px solid var(--line); padding: .5rem .65rem;}
 @media (min-width: 640px) {.scenario-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}}
 @media (min-width: 1280px) {.scenario-grid {grid-template-columns: repeat(4, minmax(0, 1fr));}}
+
+.recording {
+  display: grid; grid-template-columns: minmax(18rem, 1fr) minmax(0, 2fr); align-items: center;
+  gap: clamp(1.25rem, 3vw, 3rem); margin: 0 0 3rem; padding: clamp(1rem, 2.5vw, 2.25rem);
+  border: 1px solid var(--line); border-radius: 1rem; background: var(--paper);
+}
+.recording h2 {font-size: clamp(1.4rem, 2vw, 2rem); margin: .4rem 0; line-height: 1.25;}
+.recording video {display: block; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: .65rem; background: var(--bg);}
+.recording-chapters {display: grid; gap: .25rem; margin: 1rem 0;}
+.recording-chapters button {
+  display: flex; align-items: baseline; gap: .8rem; padding: .65rem .75rem; border: 0;
+  background: transparent; border-radius: .45rem; text-align: left; font-size: .9rem; line-height: 1.5;
+}
+.recording-chapters span {font: .8rem var(--mono); color: var(--accent);}
+.recording-chapters button:hover {background: var(--bg);}
+.recording-chapters [aria-current="time"] {color: var(--accent); background: var(--accent-soft); font-weight: 600;}
+@media (max-width: 800px) {
+  .recording {grid-template-columns: minmax(0, 1fr); gap: .75rem;}
+  .recording-copy {display: contents;}
+  .recording h2, .recording .eyebrow, .recording-chapters {margin: 0;}
+  .recording video {grid-row: 4;}
+}

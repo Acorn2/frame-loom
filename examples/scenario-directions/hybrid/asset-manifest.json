@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "assets": [
+    {
+      "id": "before",
+      "path": "assets/before.png",
+      "type": "screenshot",
+      "source": "FrameLoom local selection.html, studio-frame, Chrome at 1100 × 760",
+      "license": "MIT",
+      "intendedUse": "Public recording demonstration",
+      "usage": "scene-media"
+    },
+    {
+      "id": "selection",
+      "path": "assets/selection.mp4",
+      "type": "video",
+      "source": "FrameLoom local selection.html, studio-frame, Chrome at 1100 × 760",
+      "license": "MIT",
+      "intendedUse": "Public recording demonstration",
+      "usage": "scene-media"
+    },
+    {
+      "id": "after",
+      "path": "assets/after.png",
+      "type": "screenshot",
+      "source": "FrameLoom local selection.html, studio-frame, Chrome at 1100 × 760",
+      "license": "MIT",
+      "intendedUse": "Public recording demonstration",
+      "usage": "scene-media"
+    }
+  ]
+}

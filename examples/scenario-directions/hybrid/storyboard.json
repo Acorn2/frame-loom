@@ -1,0 +1,471 @@
+{
+  "schemaVersion": "2.4",
+  "style": {
+    "id": "studio-frame",
+    "version": "1.0.0"
+  },
+  "font": {
+    "id": "source-han-sans-sc",
+    "version": "2.005"
+  },
+  "layoutPolicy": "content-first-v1",
+  "shotRecipes": [
+    {
+      "id": "product-showcase",
+      "version": "1.2.0"
+    },
+    {
+      "id": "semantic-default",
+      "version": "1.0.0"
+    }
+  ],
+  "palette": {
+    "schemaVersion": "1.1",
+    "source": "custom",
+    "referenceAssets": [],
+    "colors": {
+      "accent": "#2855d9",
+      "accentAlt": "#2855d9",
+      "lightBackground": "#f5f7fa",
+      "darkBackground": "#151a1f",
+      "surface": "#ffffff",
+      "ink": "#202835",
+      "muted": "#526478",
+      "captionInk": "#334155"
+    }
+  },
+  "project": {
+    "title": "从制作设置到剪辑底片指令",
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "durationSec": 27,
+    "durationFrames": 810,
+    "status": "generated"
+  },
+  "scenes": [
+    {
+      "id": "before",
+      "template": "statement",
+      "purpose": "process",
+      "title": "准备交给剪辑师？",
+      "narration": "准备交给剪辑师？",
+      "durationFrames": 180,
+      "layers": [
+        {
+          "id": "title",
+          "type": "node",
+          "label": "准备交给剪辑师？"
+        },
+        {
+          "id": "kicker",
+          "type": "node",
+          "label": "FRAMELOOM   /   01    OUTPUT"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "制作设置",
+          "asset": "assets/before.png",
+          "fit": "contain"
+        },
+        {
+          "id": "benefit",
+          "type": "node",
+          "label": "选择「仅画面」"
+        },
+        {
+          "id": "note",
+          "type": "node",
+          "label": "保留标题与图解\n配音和字幕留给后期"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "kicker-reveal",
+          "target": "kicker",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 8,
+          "duration": 18
+        },
+        {
+          "id": "benefit-reveal",
+          "target": "benefit",
+          "action": "reveal",
+          "start": 85,
+          "duration": 18
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 105,
+          "duration": 18
+        },
+        {
+          "id": "camera",
+          "target": "screen",
+          "action": "focus",
+          "start": 36,
+          "duration": 42
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "README.md",
+        "explanation": "准备交给剪辑师？"
+      },
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "composition": "focus",
+        "slots": {
+          "items": [
+            "title",
+            "kicker",
+            "screen",
+            "benefit",
+            "note"
+          ]
+        },
+        "elements": {
+          "title": {
+            "kind": "text",
+            "x": 120,
+            "y": 172,
+            "width": 800,
+            "height": 110,
+            "fontSize": 62,
+            "bodySize": 24,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left"
+          },
+          "kicker": {
+            "kind": "text",
+            "x": 120,
+            "y": 96,
+            "width": 1000,
+            "height": 32,
+            "fontSize": 21,
+            "bodySize": 24,
+            "weight": "regular",
+            "color": "muted",
+            "align": "left"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 120,
+            "y": 322,
+            "width": 1660,
+            "height": 528,
+            "fontSize": 21,
+            "bodySize": 24,
+            "weight": "regular",
+            "color": "ink",
+            "align": "left",
+            "crop": {
+              "x": 0.31,
+              "y": 0.39,
+              "width": 0.69,
+              "height": 0.245
+            }
+          },
+          "benefit": {
+            "kind": "text",
+            "x": 120,
+            "y": 360,
+            "width": 760,
+            "height": 125,
+            "fontSize": 43,
+            "bodySize": 24,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left"
+          },
+          "note": {
+            "kind": "text",
+            "x": 120,
+            "y": 565,
+            "width": 760,
+            "height": 105,
+            "fontSize": 28,
+            "bodySize": 24,
+            "weight": "regular",
+            "color": "muted",
+            "align": "left"
+          }
+        },
+        "focus": [
+          {
+            "trigger": "camera",
+            "target": "screen",
+            "box": {
+              "x": 1040,
+              "y": 145,
+              "width": 740,
+              "height": 705
+            },
+            "crop": {
+              "x": 0.64,
+              "y": 0.37,
+              "width": 0.33,
+              "height": 0.31
+            },
+            "verticalDelay": 0.55
+          }
+        ]
+      },
+      "primaryClaim": "选择「仅画面」"
+    },
+    {
+      "id": "demo",
+      "template": "interaction-flow",
+      "purpose": "media",
+      "title": "选好画面，再确认分镜",
+      "primaryClaim": "勾选制作前确认，查看完整指令",
+      "visual": {
+        "kind": "media",
+        "explanation": "本地制作设置页连续操作录屏",
+        "representation": "source-media"
+      },
+      "shot": {
+        "id": "semantic-default",
+        "version": "1.0.0",
+        "slots": {}
+      },
+      "durationFrames": 450,
+      "narration": "选好画面，再确认分镜",
+      "layers": [
+        {
+          "id": "clip",
+          "type": "video",
+          "asset": "assets/selection.mp4",
+          "fit": "contain",
+          "trimStartSec": 0.6,
+          "muted": true,
+          "playbackRate": 1
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "enter",
+          "target": "clip",
+          "action": "enter",
+          "start": 0,
+          "duration": 8
+        }
+      ],
+      "captions": []
+    },
+    {
+      "id": "after",
+      "template": "statement",
+      "purpose": "process",
+      "title": "指令里写了什么？",
+      "narration": "指令里写了什么？",
+      "durationFrames": 180,
+      "layers": [
+        {
+          "id": "title",
+          "type": "node",
+          "label": "指令里写了什么？"
+        },
+        {
+          "id": "kicker",
+          "type": "node",
+          "label": "FRAMELOOM   /   03    HANDOFF"
+        },
+        {
+          "id": "screen",
+          "type": "screenshot",
+          "label": "制作设置",
+          "asset": "assets/after.png",
+          "fit": "contain"
+        },
+        {
+          "id": "benefit",
+          "type": "node",
+          "label": "先审讲稿和分镜\n确认后再制作"
+        },
+        {
+          "id": "note",
+          "type": "node",
+          "label": "将指令和素材交给 Agent\n网页只保存制作选项"
+        }
+      ],
+      "connections": [],
+      "beats": [
+        {
+          "id": "title-reveal",
+          "target": "title",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "kicker-reveal",
+          "target": "kicker",
+          "action": "reveal",
+          "start": 0,
+          "duration": 18
+        },
+        {
+          "id": "screen-reveal",
+          "target": "screen",
+          "action": "reveal",
+          "start": 8,
+          "duration": 18
+        },
+        {
+          "id": "benefit-reveal",
+          "target": "benefit",
+          "action": "reveal",
+          "start": 85,
+          "duration": 18
+        },
+        {
+          "id": "note-reveal",
+          "target": "note",
+          "action": "reveal",
+          "start": 105,
+          "duration": 18
+        },
+        {
+          "id": "camera",
+          "target": "screen",
+          "action": "focus",
+          "start": 36,
+          "duration": 42
+        }
+      ],
+      "captions": [],
+      "visual": {
+        "kind": "media",
+        "representation": "source-media",
+        "source": "README.md",
+        "explanation": "指令里写了什么？"
+      },
+      "shot": {
+        "id": "product-showcase",
+        "version": "1.2.0",
+        "composition": "focus",
+        "slots": {
+          "items": [
+            "title",
+            "kicker",
+            "screen",
+            "benefit",
+            "note"
+          ]
+        },
+        "elements": {
+          "title": {
+            "kind": "text",
+            "x": 120,
+            "y": 172,
+            "width": 650,
+            "height": 110,
+            "fontSize": 62,
+            "bodySize": 24,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left"
+          },
+          "kicker": {
+            "kind": "text",
+            "x": 120,
+            "y": 96,
+            "width": 1000,
+            "height": 32,
+            "fontSize": 21,
+            "bodySize": 24,
+            "weight": "regular",
+            "color": "muted",
+            "align": "left"
+          },
+          "screen": {
+            "kind": "media",
+            "x": 120,
+            "y": 322,
+            "width": 1660,
+            "height": 528,
+            "fontSize": 21,
+            "bodySize": 24,
+            "weight": "regular",
+            "color": "ink",
+            "align": "left",
+            "crop": {
+              "x": 0.34,
+              "y": 0.389,
+              "width": 0.625,
+              "height": 0.275
+            }
+          },
+          "benefit": {
+            "kind": "text",
+            "x": 120,
+            "y": 360,
+            "width": 760,
+            "height": 125,
+            "fontSize": 43,
+            "bodySize": 24,
+            "weight": "bold",
+            "color": "ink",
+            "align": "left"
+          },
+          "note": {
+            "kind": "text",
+            "x": 120,
+            "y": 565,
+            "width": 760,
+            "height": 105,
+            "fontSize": 28,
+            "bodySize": 24,
+            "weight": "regular",
+            "color": "muted",
+            "align": "left"
+          }
+        },
+        "focus": [
+          {
+            "trigger": "camera",
+            "target": "screen",
+            "box": {
+              "x": 925,
+              "y": 184,
+              "width": 854,
+              "height": 562
+            },
+            "crop": {
+              "x": 0.34,
+              "y": 0.29,
+              "width": 0.625,
+              "height": 0.53
+            },
+            "verticalDelay": 0.72
+          }
+        ]
+      },
+      "primaryClaim": "先审讲稿和分镜，确认后再制作"
+    }
+  ]
+}
